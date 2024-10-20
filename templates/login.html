@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Login</title>
+   <!-- <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">-->
+    <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body>
+
+        <!-- 背景图 -->
+        <div class="background-image"></div>
+
+        <!-- 登录表单部分 -->
+        <div class="container">
+            <div class="logo-container">
+            <!--后续再启用<img src="{{ url_for('static', filename='images/ucd.png') }}" alt="University Logo" class="logo">-->
+           <img src="../static/images/ucd.png" alt="University Logo" class="logo">
+            <span class="uni-name">University College Dublin</span>
+            </div>
+
+
+            <h2>Library Room Reservation System</h2>
+
+            <form method="POST">
+                <div class="input-group">
+                    <label for="username">Username:</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <div class="actions">
+                    <button type="submit">Login</button>
+                </div>
+                <div class="options">
+                    <a href="#">Forgot Password</a> |
+                    <a href="#">Guest Access</a>
+                </div>
+            </form>
+
+
+          <!-- 页脚部分 -->
+            <div class="footer">
+                <p>University of Technology, Beijing</p>
+                <p>Browser supported: Chrome, 360 Browser</p>
+                <p>Group 22:Shuhan Wang, Ruixin Gu, Zitong Wan</p>
+            </div>
+        </div>
+</body>
+</html>
