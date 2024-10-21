@@ -1,0 +1,259 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #e8f5f8;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* 页头样式 */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    background-image: url('../images/background-login.png');
+    padding: 10px 60px;
+    border-bottom: 2px solid #ccc;
+    background-size: cover;
+    background-position: center;
+    height: 150px;
+}
+
+.logo-container {
+    display: flex;
+    align-items: flex-start; /* 确保 logo 和名称向上对齐 */
+}
+
+.logo {
+    width: 100px;
+    height: auto;
+    margin-top: 0; /* 恢复默认 */
+}
+
+.uni-name {
+    font-size: 38px;
+    font-weight: bold;
+    margin-left: 10px;
+    color: #2c97de;
+    margin-top: 40px; /* 调整向上移动的距离 */
+    line-height: 1;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+}
+
+.search-bar input {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+/* 主内容容器 */
+.main-container {
+    display: flex;
+    margin-top: 20px;
+}
+
+/* 左侧导航栏样式 */
+.sidebar {
+    width: 15%;
+    background-color: #2d8cae;
+    color: #fff;
+    padding: 20px;
+    margin-right: 20px;
+    border-radius: 8px;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar li {
+    margin: 40px 0;
+}
+
+.sidebar a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+/* 右侧主要内容 */
+.right-content {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+/* 用户和通知栏、活动栏的布局 */
+.user-notification-event-container {
+    display: flex;
+    width: 100%;
+}
+
+/* 左侧用户模块 */
+.user-module {
+    background-color: #007A5E; /* 更深的都柏林风情的绿色 */
+    padding: 20px;
+    border-radius: 10px;
+    width: 40%; /* 左边占40% */
+    margin-right: 20px;
+}
+
+.user-icon {
+    width: 100px;
+    height: auto;
+    border-radius: 50%;
+    display: block;
+    margin: 0 auto;
+}
+
+.user-info {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.user-name {
+    font-size: 20px;
+    font-weight: bold;
+    color: #fff;
+}
+
+.user-department, .last-login {
+    color: #fff;
+    font-size: 14px;
+}
+
+.user-stats {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.user-stats div {
+    display: flex;
+    align-items: center;
+    background-color: #fff;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.user-stats img {
+    width: 30px;
+    height: auto;
+    margin-right: 10px;
+}
+
+/* 日历模块样式 */
+.calendar {
+    margin-top: 20px;
+    background-color: rgba(255, 255, 255, 0.8); /* 添加透明背景色 */
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* 添加轻微阴影 */
+}
+
+/* 日历标题 */
+.calendar h3 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #333;
+    text-align: center;
+}
+
+/* 日历按钮样式 */
+#calendar-container .fc-button {
+    padding: 3px 8px; /* 缩小按钮大小 */
+    font-size: 12px; /* 调整字体大小 */
+    border-radius: 5px;
+    background-color: #2d8cae;
+    color: white;
+    border: none;
+    margin: 5px;
+}
+
+#calendar-container .fc-button:hover {
+    background-color: #1c6b8e; /* 悬停时的按钮颜色 */
+}
+
+/* 日历导航栏样式（上一月、下一月、今天等按钮） */
+#calendar-container .fc-toolbar .fc-button-group {
+    margin-bottom: 10px; /* 调整导航按钮的间距 */
+    display: flex; /* 确保导航按钮在一行 */
+    flex-wrap: wrap; /* 当空间不足时换行 */
+}
+
+/* 调整日历的布局 */
+#calendar-container .fc {
+    font-size: 14px; /* 调整日历的字体大小 */
+}
+
+/* 日历日期样式 */
+#calendar-container .fc-daygrid-day {
+    background-color: rgba(255, 255, 255, 0.8); /* 日期块透明背景 */
+    border: 1px solid #e0e0e0;
+}
+
+#calendar-container .fc-daygrid-day:hover {
+    background-color: rgba(45, 140, 174, 0.2); /* 日期块悬停时的背景色 */
+}
+
+/* 日历月份和年份文字颜色 */
+#calendar-container .fc-toolbar h2 {
+    color: #2c3e50; /* 深绿色 */
+}
+
+/* 右侧通知栏和活动栏容器 */
+.notification-event-container {
+    display: flex;
+    flex-direction: column;
+    width: 60%; /* 右边占60% */
+    gap: 20px; /* 添加间距 */
+}
+
+/* 通知栏 */
+.notification-module {
+    background-color: #f0f0f0;
+    padding: 20px;
+    border-radius: 10px;
+    width: 100%;
+}
+
+/* 活动栏 */
+.event-module {
+    background-color: #f0f0f0;
+    padding: 20px;
+    border-radius: 10px;
+    width: 100%;
+}
+
+/* 突出表头 */
+.notification-module h2, .event-module h2 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    background-color: #d9edf7; /* 淡蓝色 */
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.notification-module ul, .event-module ul {
+    list-style: none;
+}
+
+.notification-module li, .event-module li {
+    font-size: 14px;
+    margin-bottom: 10px;
+}

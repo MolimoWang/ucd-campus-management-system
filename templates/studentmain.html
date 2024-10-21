@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal</title>
+    <link rel="stylesheet" href="../static/css/studentmain.css">
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.0/main.min.css" rel="stylesheet">
+<!-- FullCalendar JS -->
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.0/main.min.js"></script>
+</head>
+<body>
+    <!-- 页头 -->
+    <div class="header">
+        <div class="logo-container">
+        <img src="../static/images/ucd.png" alt="University Logo" class="logo">
+        <span class="uni-name">University College Dublin</span>
+    </div>
+        <div class="search-bar">
+            <input type="text" placeholder="Search..." />
+        </div>
+    </div>
+
+    <div class="main-container">
+        <!-- 左侧导航栏 -->
+        <div class="sidebar">
+            <ul>
+                <li><a href="#">Comprehensive</a></li>
+                <li><a href="#">Applications</a></li>
+                <li><a href="#">Personal Center</a></li>
+            </ul>
+        </div>
+
+        <!-- 用户和通知栏、活动栏容器 -->
+    <div class="user-notification-event-container">
+        <!-- 用户模块 -->
+        <div class="user-module">
+            <img src="../static/images/profile.png" alt="User Icon" class="user-icon">
+            <div class="user-info">
+                <p class="user-name">Student Name</p>
+                <p class="user-department">Department: Computer Science</p>
+                <p class="last-login">Last login: 2024-10-19 10:30 AM</p>
+            </div>
+            <div class="user-stats">
+                <div class="book-stats">
+                    <img src="../static/images/book.png" alt="Books Icon">
+                    <span>0 books to return</span>
+                </div>
+                <div class="email-stats">
+                    <img src="../static/images/email.png" alt="Email Icon">
+                    <span>0 unread emails</span>
+                </div>
+            </div>
+            <!-- 日历 -->
+            <div class="calendar">
+                <h3>My Schedule</h3>
+                <div id="calendar-container"></div>
+            </div>
+        </div>
+
+        <!-- 右侧通知栏和活动栏 -->
+        <div class="notification-event-container">
+            <!-- 通知栏 -->
+            <div class="notification-module">
+                <h2>Notifications <a href="#">(More >)</a></h2>
+                <ul>
+                    <li><strong>System Maintenance:</strong> 2024-10-22 09:00 AM</li>
+                    <li><strong>Course Registration:</strong> 2024-10-25 14:00 PM</li>
+                </ul>
+            </div>
+
+            <!-- 活动栏 -->
+            <div class="event-module">
+                <h2>Campus Events <a href="#">(More >)</a></h2>
+                <ul>
+                    <li><strong>Sports Day:</strong> 2024-11-01 10:00 AM</li>
+                    <li><strong>Music Festival:</strong> 2024-11-05 18:00 PM</li>
+                    <li><strong>Job Fair:</strong> 2024-11-10 09:00 AM</li>
+                    <li><strong>Art Exhibition:</strong> 2024-11-15 16:00 PM</li>
+                </ul>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <!-- 添加日历功能的脚本 -->
+   <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var calendarEl = document.getElementById('calendar-container');
+        var calendar = new FullCalendar.Calendar(calendarEl, {
+            initialView: 'dayGridMonth',
+            headerToolbar: {
+                left: 'prev,next today',
+                center: 'title',
+                right: 'dayGridMonth,timeGridWeek,timeGridDay'
+            }
+        });
+        calendar.render();
+    });
+</script>
+</body>
+</html>
