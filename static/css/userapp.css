@@ -1,0 +1,127 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex; /* 让主容器成为flex布局 */
+}
+
+/* 页头样式 */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    background-image: url('../images/background-login.png');
+    padding: 10px 60px;
+    border-bottom: 2px solid #ccc;
+    background-size: cover;
+    background-position: center;
+    height: 150px;
+}
+
+.logo-container {
+    display: flex;
+    align-items: flex-start;
+}
+
+.logo {
+    width: 100px;
+    height: auto;
+    margin-top: 0;
+}
+
+.uni-name {
+    font-size: 28px;
+    font-weight: bold;
+    margin-left: 10px;
+    color: #2c97de;
+    margin-top: 40px;
+    line-height: 1;
+}
+
+/* 左侧导航栏样式 */
+.sidebar {
+    width: 15%;
+    background-color: #2d8cae;
+    color: #fff;
+    padding: 20px;
+    margin-right: 20px;
+    border-radius: 8px;
+    height: fit-content;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar li {
+    margin: 40px 0;
+}
+
+.sidebar a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+/* 应用模块样式 */
+.apps-section {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* 让应用模块占据剩余的宽度 */
+    margin-left: 20px; /* 左侧导航栏和应用模块之间的间隔 */
+}
+
+/* 应用模块标题样式 */
+.apps-title {
+    background-color: #d9f9d9; /* 浅绿色背景 */
+    padding: 10px;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 20px 0; /* 分隔导航栏和应用模块 */
+    border-radius: 5px;
+}
+
+/* 应用模块容器样式 */
+.apps-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: flex-start;
+}
+
+.app-box {
+    width: 150px;
+    height: 150px;
+    background-color: #e0f7fa; /* 很浅的浅蓝色 */
+    color:  #2c97de;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.app-box img {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 10px;
+}
+
+.app-box span {
+    font-size: 16px;
+    font-weight: bold;
+}
