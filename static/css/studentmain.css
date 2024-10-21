@@ -41,7 +41,7 @@ body {
 }
 
 .uni-name {
-    font-size: 38px;
+    font-size: 28px;
     font-weight: bold;
     margin-left: 10px;
     color: #2c97de;
@@ -52,6 +52,7 @@ body {
 .search-bar {
     display: flex;
     align-items: center;
+    margin-top: 40px;
 }
 
 .search-bar input {
