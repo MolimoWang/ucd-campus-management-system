@@ -1,0 +1,77 @@
+user {
+	id integer pk
+	username varchar(150) unique
+	email varchar(150) unique
+	password_hash varchar(200)
+	role varchar(50)
+	created_at datetime def(current_timestamp)
+}
+
+student {
+	id integer pk > user.id
+	timetable varchar(200)
+	dorm varchar(100)
+}
+
+teacher {
+	id integer pk > user.id
+	office_location varchar(100)
+	office_hours varchar(100)
+	modules_taught varchar(200)
+}
+
+cafeteria_menu {
+	id integer pk
+	date date
+	dishes text
+	staff_id integer > user.id
+}
+
+event {
+	id integer pk
+	title varchar(200)
+	location varchar(200)
+	start_time datetime
+	end_time datetime
+	description text
+	created_by integer > user.id
+}
+
+event_participants {
+	event_id integer > event.id
+	participant_id integer > user.id
+	primary key (event_id, participant_id)
+}
+
+book {
+	id integer pk
+	title varchar(200)
+	description text
+	author varchar(100)
+	published_year integer
+}
+
+book_type {
+	id integer pk
+	type_name varchar(100)
+}
+
+book_to_type {
+	book_id integer > book.id
+	type_id integer > book_type.id
+	primary key (book_id, type_id)
+}
+
+borrowing_record {
+	id integer pk
+	user_id integer > user.id
+	book_id integer > book.id
+	borrowed_at datetime
+}
+
+returning_record {
+	id integer pk
+	user_id integer > user.id
+	book_id integer > book.id
+	returned_at datetime
+}
