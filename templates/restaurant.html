@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Restaurant</title>
+    <link rel="stylesheet" href="../static/css/restaurant.css">
+</head>
+<style>
+
+</style>
+<body>
+<div class="header">
+    <div class="logo-container">
+        <img src="../static/images/ucd.png" alt="University Logo" class="logo">
+        <span class="uni-name">University College Dublin</span>
+    </div>
+</div>
+
+<div class="main_container">
+    <!-- 左侧导航栏 -->
+    <div class="sidebar">
+        <ul>
+            <li><a href="#">Comprehensive</a></li>
+            <li><a href="#">Applications</a></li>
+            <li><a href="#">Personal Center</a></li>
+        </ul>
+    </div>
+
+    <div class="restaurant_display">
+        <div class="search-dishes">
+            <input type="text" placeholder="Search for dishes..." class="search-input">
+            <button class="search-btn">Search</button>
+        </div>
+
+        <div class="food_display">
+            <p class="recommendation">Popular dishes</p>
+            <div class="image-slider">
+                <p class="prev" onclick="plusSlides(-1)">❮</p>
+                <img src="../static/images/food1.png" class="center-image" id="food-image">
+                <p class="next" onclick="plusSlides(1)">❯</p>
+            </div>
+            <p class="image-description" id="food-description"></p>
+        </div>
+    </div>
+
+</div>
+</body>
+<script src="../static/js/restaurant.js"></script>
+</html>

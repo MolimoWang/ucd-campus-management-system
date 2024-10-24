@@ -39,7 +39,7 @@ class Menu(db.Model):
 
     staff = db.relationship('Staff', backref='menus')
 
-@app.route('/login')
+@app.route('/')
 def login():
     return render_template('login.html')
 

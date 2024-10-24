@@ -1,0 +1,150 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #e8f5f8;
+}
+
+.main_container {
+    display: flex;
+    margin-top: 20px;
+    margin-left: 20px;
+}
+
+/* 页头样式 */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    background-image: url('../images/background-login.png');
+    padding: 10px 60px;
+    border-bottom: 2px solid #ccc;
+    background-size: cover;
+    background-position: center;
+    height: 150px;
+    overflow: hidden;
+}
+
+.logo-container {
+    display: flex;
+    align-items: flex-start; /* 确保 logo 和名称向上对齐 */
+}
+
+.logo {
+    width: 100px;
+    height: auto;
+    margin-top: 20px; /* 恢复默认 */
+}
+
+.uni-name {
+    font-size: 28px;
+    font-weight: bold;
+    margin-left: 10px;
+    color: #2c97de;
+    margin-top: 50px; /* 调整向上移动的距离 */
+    line-height: 1;
+}
+
+/* 左侧导航栏 */
+.sidebar {
+    width: 15%;
+    background-color: #2d8cae;
+    color: #fff;
+    padding: 20px;
+    margin-right: 20px;
+    border-radius: 8px;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar li {
+    margin: 40px 0;
+}
+
+.sidebar a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+/* 搜索食物 */
+.restaurant_display{
+    width: 100%;
+    background-color: #2d8cae;
+    color: #fff;
+    padding: 20px;
+    margin-right: 20px;
+    border-radius: 8px;
+}
+.search-dishes {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.search-input {
+    width: 70%;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.search-btn {
+    padding: 10px 20px;
+    background-color: #2c97de;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+.search-btn:hover {
+    background-color: #1a73b8;
+}
+
+/* 食物的图片和描述 */
+
+.restaurant_display{
+    text-align: center;
+}
+
+
+.image-slider {
+    display: flex; /* 使用Flexbox来布局子元素 */
+    align-items: center; /* 垂直居中所有子元素 */
+    justify-content: center; /* 水平居中所有子元素 */ /* 子元素之间的间隔 */
+}
+
+.prev, .next {
+    font-size: 24px; /* 设置图标的大小 */
+    cursor: pointer; /* 鼠标悬浮时显示指针形状 */
+    user-select: none; /* 防止文字被选中 */
+}
+
+.center-image {
+    width: 40%; /* 限制图片的最大宽度为容器宽度 */
+    height: 80%; /* 自动调整高度，保持宽高比 */
+    max-height: 350px; /* 限制图片的最大高度 */
+    margin: 20px 20px; /* 增加水平居中 */
+    display: block; /* 确保图片不显示为行内元素 */
+}
+
+.recommendation{
+    color: #fff; /* 文本颜色 */
+    font-size: 20px; /* 文本大小 */
+    text-align: center;
+}
+
+.image-description {
+    color: #fff; /* 文本颜色 */
+    font-size: 20px; /* 文本大小 */
+    text-align: center;
+}

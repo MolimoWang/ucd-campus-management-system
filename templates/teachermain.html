@@ -40,7 +40,7 @@
             <div class="user-info">
                 <p class="user-name">Teacher Name</p>
                 <p class="user-department">Department: Computer Science</p>
-                <p class="last-login">Last login: 2024-10-19 10:30 AM</p>
+                <p class="last-login">JS code to fill the time</p>
             </div>
             <div class="user-stats">
                 <div class="book-stats">
@@ -85,19 +85,8 @@
     </div>
 
     <!-- 添加日历功能的脚本 -->
-   <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        var calendarEl = document.getElementById('calendar-container');
-        var calendar = new FullCalendar.Calendar(calendarEl, {
-            initialView: 'dayGridMonth',
-            headerToolbar: {
-                left: 'prev,next today',
-                center: 'title',
-                right: 'dayGridMonth,timeGridWeek,timeGridDay'
-            }
-        });
-        calendar.render();
-    });
+   <script src="../static/js/calendar.js">
+    
 </script>
 </body>
 </html>
