@@ -3,12 +3,11 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-
 }
 
 body {
     font-family: Arial, sans-serif;
-   background-color: #005B43;
+    background-color: #e8f5f8;
 }
 
 .container {
@@ -22,12 +21,18 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    background-image: url('../images/background-login.png');
+    background-image: url('../images/background-login.png'); /* 添加背景图片 */
     padding: 10px 60px;
     border-bottom: 2px solid #ccc;
     background-size: cover;
     background-position: center;
     height: 150px;
+    position: fixed;
+    top: 0;
+    left: 80px; /* 确保页头和左侧导航栏无缝衔接 */
+    width: calc(100% - 80px); /* 留出导航栏宽度 */
+    z-index: 10;
+
 }
 
 .logo-container {
@@ -42,10 +47,10 @@ body {
 }
 
 .uni-name {
-    font-size: 28px;
+    font-size: 30px;
     font-weight: bold;
     margin-left: 10px;
-    color: #2c97de;
+    color: #003366;
     margin-top: 40px; /* 调整向上移动的距离 */
     line-height: 1;
 }
@@ -66,18 +71,61 @@ body {
 /* 主内容容器 */
 .main-container {
     display: flex;
-    margin-top: 20px;
+    margin-left: 220px; /* 调整主内容位置以适应导航栏宽度 */
+    margin-top: 170px;
+    padding: 20px;
 }
 
 /* 左侧导航栏样式 */
 .sidebar {
-    width: 15%;
-    background-color: #2d8cae;
-    color: #fff;
-    padding: 20px;
-    margin-right: 20px;
-    border-radius: 8px;
+ width: 120px;
+     background: linear-gradient(to bottom, #003366, #66a3cc); /* 从深蓝到浅蓝的渐变 */
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 20px;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    z-index: 11;
 }
+.sidebar img {
+    width: 120px;  /* 调整logo的宽度 */
+    height: auto; /* 保持比例 */
+    margin-bottom: 20px;
+}
+
+/* 导航栏中的按钮 */
+.nav-button {
+    width: 120px; /* 调整宽度以适应更宽的导航栏 */
+    height: 120px;
+    background-color: transparent;
+    border: none;
+    margin-bottom: 20px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 导航栏 logo 的样式 */
+.sidebar-logo {
+    width: 100px; /* 调整 logo 的宽度 */
+    height: 100px; /* 调整 logo 的高度 */
+    margin-bottom: 20px;
+}
+
+/* 导航按钮图标的样式 */
+.nav-button img {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 5px;
+    filter: brightness(0) invert(1); /* 将黑色图标变为白色 */
+}
+
 
 .sidebar ul {
     list-style: none;
@@ -90,7 +138,7 @@ body {
 .sidebar a {
     color: #fff;
     text-decoration: none;
-    font-size: 18px;
+    font-size: 14px;
 }
 
 /* 右侧主要内容 */
@@ -108,11 +156,15 @@ body {
 
 /* 左侧用户模块 */
 .user-module {
-    background-color: rgba(255, 255, 255, 0.8);
+    background-image: url('../images/background-main-teacher.png'); /* 背景图 */
+    background-size: cover;
+    background-position: center;
     padding: 20px;
     border-radius: 10px;
-    width: 40%; /* 左边占40% */
+    width: 50%; /* 左边占50% */
     margin-right: 20px;
+    margin-left: -80px;
+    color: #8ABAD3;
 }
 
 .user-icon {
@@ -131,7 +183,6 @@ body {
 .user-name {
     font-size: 20px;
     font-weight: bold;
-    color: #fff;
 }
 
 .user-department, .last-login {
@@ -226,36 +277,40 @@ body {
     gap: 20px; /* 添加间距 */
 }
 
-/* 通知栏 */
-.notification-module {
-    background-color: #f0f0f0;
+/* 通知栏和活动栏主样式 */
+.notification-module, .event-module {
+    background-color: #e0e0e0; /* 灰色主色调 */
     padding: 20px;
     border-radius: 10px;
     width: 100%;
+    border: 1px solid #c0c0c0; /* 外围边框 */
 }
 
-/* 活动栏 */
-.event-module {
-    background-color: #f0f0f0;
-    padding: 20px;
-    border-radius: 10px;
-    width: 100%;
-}
-
-/* 突出表头 */
+/* 表头样式 */
 .notification-module h2, .event-module h2 {
     font-size: 18px;
     margin-bottom: 10px;
-    background-color: #d9edf7; /* 淡蓝色 */
+    background-color: #c4c4c4; /* 浅灰色表头 */
     padding: 10px;
     border-radius: 5px;
+    color: #333;
+    text-align: center;
 }
 
+/* 列表样式 */
 .notification-module ul, .event-module ul {
     list-style: none;
+    padding: 0;
+    border-top: 1px solid #c0c0c0; /* 顶部边框，封闭表格 */
 }
-
 .notification-module li, .event-module li {
     font-size: 14px;
-    margin-bottom: 10px;
+    padding: 10px;
+    border-bottom: 1px solid #c0c0c0; /* 下方边框，形成表格行 */
+}
+
+/* 偶数行的浅灰色背景 */
+.notification-module li:nth-child(even),
+.event-module li:nth-child(even) {
+    background-color: #f3f3f3;
 }
