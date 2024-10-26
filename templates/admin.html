@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Management</title>
+    <link rel="stylesheet" href="../static/css/admin-account.css">
+</head>
+<body>
+    <!-- 页头 -->
+    <div class="header">
+        <div class="logo-container">
+            <span class="uni-name">Amazing University College Dublin</span>
+        </div>
+        <div class="welcome-message">
+            <span>Hello, dear administrator Ruixin!</span>
+        </div>
+    </div>
+
+    <!-- 主容器 -->
+    <div class="container">
+       <!-- 左侧导航栏 -->
+        <div class="sidebar">
+            <img src="../static/images/ucd.png" alt="University Logo" class="sidebar-logo"> <!-- 将 logo 放在导航栏顶部 -->
+            <ul>
+                <li class="nav-button">
+                    <img src="../static/images/home.png" alt="Account Management Icon">
+                    <a href="#">Account Management</a>
+                </li>
+                <li class="nav-button">
+                    <img src="../static/images/book.png" alt="Library Management Icon">
+                    <a href="#">Library Management</a>
+                </li>
+                <li class="nav-button">
+                    <img src="../static/images/event.png" alt="Event Management Icon">
+                    <a href="#">Event Management</a>
+                </li>
+                <li class="nav-button">
+                    <img src="../static/images/dining.png" alt="Restaurant Management Icon">
+                    <a href="#">Restaurant Management</a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- 右侧内容 -->
+        <div class="manage_display">
+             <h2 class="section-title">Account Management</h2>
+            <!-- 搜索栏 -->
+            <div class="search-bar">
+                <input type="text" placeholder="Search all users by keyword...">
+                <p class="search-tip"></p>
+            </div>
+
+            <!-- 账号管理部分 -->
+            <div class="user-management">
+                <ul class="user-types">
+                    <li><a href="#">Admin Account Management</a></li>
+                    <li class="selected"><a href="#">Student</a></li>
+                    <li><a href="#">Teacher</a></li>
+                    <li><a href="#">Restaurant Staff</a></li>
+                    <li><a href="#">Library Staff</a></li>
+                </ul>
+
+                <!-- 表格 -->
+                <table class="user-table">
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Student Department</th>
+                            <th>Account Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>John Doe</td>
+                            <td><p class="user-department">Department: Computer Science</p></td>
+                            <td>Available</td>
+                            <td><a href="#" class="delete-link">Delete</a></td>
+                        </tr>
+                        <tr>
+                            <td>Jane Smith</td>
+                            <td><p class="user-department">Department: Literature</p></td>
+                            <td>Unavailable</td>
+                            <td><a href="#" class="delete-link">Delete</a></td>
+                        </tr>
+                        <tr>
+                            <td>Tom Johnson</td>
+                            <td><p class="user-department">Department: Engineering</p></td>
+                            <td>Available</td>
+                            <td><a href="#" class="delete-link">Delete</a></td>
+                        </tr>
+                        <tr>
+                            <td>Alice Brown</td>
+                            <td><p class="user-department">Department: Mathematics</p></td>
+                            <td>Unavailable</td>
+                            <td><a href="#" class="delete-link">Delete</a></td>
+                        </tr>
+                        <tr>
+                            <td>Michael Green</td>
+                            <td><p class="user-department">Department: Biology</p></td>
+                            <td>Available</td>
+                            <td><a href="#" class="delete-link">Delete</a></td>
+                        </tr>
+                        <tr>
+                            <td>Emily White</td>
+                            <td><p class="user-department">Department: Chemistry</p></td>
+                            <td>Unavailable</td>
+                            <td><a href="#" class="delete-link">Delete</a></td>
+                        </tr>
+                        <tr>
+                            <td>Chris Black</td>
+                            <td><p class="user-department">Department: Physics</p></td>
+                            <td>Available</td>
+                            <td><a href="#" class="delete-link">Delete</a></td>
+                        </tr>
+                        <tr>
+                            <td>Emma Wilson</td>
+                            <td><p class="user-department">Department: Law</p></td>
+                            <td>Unavailable</td>
+                            <td><a href="#" class="delete-link">Delete</a></td>
+                        </tr>
+                        <tr>
+                            <td>James Gray</td>
+                            <td><p class="user-department">Department: Medicine</p></td>
+                            <td>Available</td>
+                            <td><a href="#" class="delete-link">Delete</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

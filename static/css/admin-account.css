@@ -1,0 +1,192 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #e8f5f8;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* 页头样式 */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    background-image: url('../images/background-login.png'); /* 添加背景图片 */
+    padding: 10px 60px;
+    border-bottom: 2px solid #ccc;
+    background-size: cover;
+    background-position: center;
+    height: 150px;
+    position: fixed;
+    top: 0;
+    left: 120px; /* 确保页头和左侧导航栏无缝衔接 */
+    width: calc(100% - 120px); /* 留出导航栏宽度 */
+    z-index: 10;
+}
+
+.logo-container {
+    display: flex;
+    align-items: flex-start; /* 确保 logo 和名称向上对齐 */
+}
+
+.logo {
+    width: 100px;
+    height: auto;
+    margin-top: 0; /* 恢复默认 */
+}
+
+.uni-name {
+    font-size: 30px;
+    font-weight: bold;
+    margin-left: 10px;
+    color: #003366;
+    margin-top: 40px; /* 调整向上移动的距离 */
+    line-height: 1;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    margin-top: 40px;
+}
+
+.search-bar input {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+.welcome-message {
+    margin-top: 45px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #34a853;
+}
+
+/* 左侧导航栏样式 */
+.sidebar {
+    width: 120px;
+    background: linear-gradient(to bottom, #000000, #003366); /* 黑色到深蓝渐变 */
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 20px;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    z-index: 11;
+}
+
+.sidebar img {
+    width: 120px;  /* 调整logo的宽度 */
+    height: auto; /* 保持比例 */
+    margin-bottom: 20px;
+}
+
+/* 导航栏中的按钮 */
+.nav-button {
+    width: 120px; /* 调整宽度以适应更宽的导航栏 */
+    height: 100px;
+    background-color: transparent;
+    border: none;
+    margin-bottom: 20px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* 导航按钮图标的样式 */
+.nav-button img {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 5px;
+    filter: brightness(0) invert(1); /* 将黑色图标变为白色 */
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar li {
+    margin: 20px 0;
+}
+
+.sidebar a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+/* 右侧内容样式 */
+.manage_display {
+    padding: 30px;
+    margin-left: 80px; /* 避免被导航栏遮挡 */
+    margin-right: 10px;
+    background-color: rgba(255, 255, 255, 0.8); /* 添加透明白色背景 */
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    margin-top: 170px; /* 确保不被页头遮盖 */
+}
+
+/* 搜索栏样式 */
+.search-bar input {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.search-tip {
+    font-size: 14px;
+    color: gray;
+}
+
+/* 用户类型选项样式 */
+.user-types {
+    display: flex;
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.user-types li {
+    list-style: none;
+    padding: 5px 10px;
+}
+
+.user-types li.selected {
+    border-bottom: 2px solid #0000ff; /* 选中项加下划线 */
+}
+
+/* 表格样式 */
+.user-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.user-table th, .user-table td {
+    padding: 10px;
+    text-align: left;
+    border: 1px solid #ccc;
+}
+
+.delete-link {
+    color: red;
+    text-decoration: none;
+}
