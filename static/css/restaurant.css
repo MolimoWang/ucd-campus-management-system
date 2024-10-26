@@ -10,10 +10,10 @@ body {
     background-color: #e8f5f8;
 }
 
-.main_container {
-    display: flex;
-    margin-top: 20px;
-    margin-left: 20px;
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
 }
 
 /* 页头样式 */
@@ -21,13 +21,18 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    background-image: url('../images/background-login.png');
+    background-image: url('../images/background-login.png'); /* 添加背景图片 */
     padding: 10px 60px;
     border-bottom: 2px solid #ccc;
     background-size: cover;
     background-position: center;
     height: 150px;
-    overflow: hidden;
+    position: fixed;
+    top: 0;
+    left: 80px; /* 确保页头和左侧导航栏无缝衔接 */
+    width: calc(100% - 80px); /* 留出导航栏宽度 */
+    z-index: 10;
+
 }
 
 .logo-container {
@@ -38,27 +43,68 @@ body {
 .logo {
     width: 100px;
     height: auto;
-    margin-top: 20px; /* 恢复默认 */
+    margin-top: 0; /* 恢复默认 */
 }
 
 .uni-name {
-    font-size: 28px;
+    font-size: 30px;
     font-weight: bold;
     margin-left: 10px;
-    color: #2c97de;
-    margin-top: 50px; /* 调整向上移动的距离 */
+    color: #003366;
+    margin-top: 40px; /* 调整向上移动的距离 */
     line-height: 1;
 }
 
-/* 左侧导航栏 */
+/* 左侧导航栏样式 */
 .sidebar {
-    width: 15%;
-    background-color: #2d8cae;
-    color: #fff;
-    padding: 20px;
-    margin-right: 20px;
-    border-radius: 8px;
+ width: 120px;
+     background: linear-gradient(to bottom, #003366, #66a3cc); /* 从深蓝到浅蓝的渐变 */
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 20px;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    z-index: 11;
 }
+.sidebar img {
+    width: 120px;  /* 调整logo的宽度 */
+    height: auto; /* 保持比例 */
+    margin-bottom: 20px;
+}
+
+/* 导航栏中的按钮 */
+.nav-button {
+    width: 120px; /* 调整宽度以适应更宽的导航栏 */
+    height: 120px;
+    background-color: transparent;
+    border: none;
+    margin-bottom: 20px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 导航栏 logo 的样式 */
+.sidebar-logo {
+    width: 100px; /* 调整 logo 的宽度 */
+    height: 100px; /* 调整 logo 的高度 */
+    margin-bottom: 20px;
+}
+
+/* 导航按钮图标的样式 */
+.nav-button img {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 5px;
+    filter: brightness(0) invert(1); /* 将黑色图标变为白色 */
+}
+
 
 .sidebar ul {
     list-style: none;
@@ -71,18 +117,25 @@ body {
 .sidebar a {
     color: #fff;
     text-decoration: none;
-    font-size: 18px;
+    font-size: 14px;
 }
 
 /* 搜索食物 */
 .restaurant_display{
     width: 100%;
-    background-color: #2d8cae;
+     background-image: url('../images/background-res.jpg');
+     background-size: cover; /* 确保背景图片不拉伸 */
+    background-repeat: no-repeat;
     color: #fff;
     padding: 20px;
-    margin-right: 20px;
+    margin-right: 40px;
     border-radius: 8px;
+    margin-left: 60px; /* 调整主内容位置以适应导航栏宽度 */
+    margin-top: 150px;
+    padding: 20px
+
 }
+
 .search-dishes {
     display: flex;
     justify-content: center;
