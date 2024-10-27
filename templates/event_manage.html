@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Management</title>
+    <link rel="stylesheet" href="../static/css/event-management.css">
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="logo-container">
+            <span class="uni-name">Amazing University College Dublin</span>
+        </div>
+        <div class="welcome-message">
+            <span>Hello, dear Event Manager!</span>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <img src="../static/images/ucd.png" alt="University Logo" class="sidebar-logo">
+            <ul>
+                <li class="nav-button">
+                    <img src="../static/images/home.png" alt="Account Management Icon">
+                    <a href="#">Account Management</a>
+                </li>
+                <li class="nav-button">
+                    <img src="../static/images/book.png" alt="Library Management Icon">
+                    <a href="#">Library Management</a>
+                </li>
+                <li class="nav-button">
+                    <img src="../static/images/event.png" alt="Event Management Icon">
+                    <a href="#">Event Management</a>
+                </li>
+                <li class="nav-button">
+                    <img src="../static/images/dining.png" alt="Restaurant Management Icon">
+                    <a href="#">Restaurant Management</a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Right Content -->
+        <div class="manage_display">
+            <h2 class="section-title">Event Management</h2>
+            <!-- Search Bar -->
+            <div class="search-bar">
+                <input type="text" placeholder="Search events by keyword...">
+                <p class="search-tip">Search for upcoming or past events</p>
+            </div>
+
+            <!-- Event Management Section -->
+            <div class="event-management">
+                <ul class="event-types">
+                    <li class="selected"><a href="#">Upcoming Events</a></li>
+                    <li><a href="#">Past Events</a></li>
+                    <li><a href="#">Create New Event</a></li>
+                </ul>
+
+                <!-- Event Table -->
+                <table class="event-table">
+                    <thead>
+                        <tr>
+                            <th>Event Name</th>
+                            <th>Date</th>
+                            <th>Location</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Open Day</td>
+                            <td>2024-11-01</td>
+                            <td>Main Hall</td>
+                            <td>Scheduled</td>
+                            <td><a href="#" class="edit-link">Edit</a> | <a href="#" class="delete-link">Delete</a></td>
+                        </tr>
+                        <tr>
+                            <td>Music Festival</td>
+                            <td>2024-11-05</td>
+                            <td>Outdoor Stage</td>
+                            <td>Scheduled</td>
+                            <td><a href="#" class="edit-link">Edit</a> | <a href="#" class="delete-link">Delete</a></td>
+                        </tr>
+                        <tr>
+                            <td>Job Fair</td>
+                            <td>2024-11-10</td>
+                            <td>Conference Center</td>
+                            <td>Scheduled</td>
+                            <td><a href="#" class="edit-link">Edit</a> | <a href="#" class="delete-link">Delete</a></td>
+                        </tr>
+                        <tr>
+                            <td>Art Exhibition</td>
+                            <td>2024-11-15</td>
+                            <td>Art Gallery</td>
+                            <td>Scheduled</td>
+                            <td><a href="#" class="edit-link">Edit</a> | <a href="#" class="delete-link">Delete</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
