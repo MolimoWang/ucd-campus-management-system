@@ -1,0 +1,166 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #e8f5f8;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* 页头样式 */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    background-image: url('../images/background-login.png');
+    padding: 10px 60px;
+    border-bottom: 2px solid #ccc;
+    background-size: cover;
+    background-position: center;
+    height: 150px;
+    position: fixed;
+    top: 0;
+    left: 120px;
+    width: calc(100% - 120px);
+    z-index: 10;
+    place-items: center;
+}
+
+.welcome-message {
+    margin-top: 5px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #34a853;
+}
+
+.uni-name {
+    font-size: 28px; /* 根据需要调整字体大小 */
+    font-weight: bold; /* 使字体加粗 */
+    margin-left: 10px; /* 调整logo与文字之间的间距 */
+    color: #2c97de;
+}
+
+/* 左侧导航栏样式 */
+.sidebar {
+    width: 120px;
+    background: linear-gradient(to bottom, #000000, #003366);
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 20px;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    z-index: 11;
+}
+
+.sidebar img {
+    width: 120px;
+    height: auto;
+    margin-bottom: 20px;
+}
+
+.nav-button {
+    width: 120px;
+    height: 100px;
+    background-color: transparent;
+    border: none;
+    margin-bottom: 20px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.nav-button img {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 5px;
+    filter: brightness(0) invert(1);
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar li {
+    margin: 20px 0;
+}
+
+.sidebar a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+/* 管理部分页面 */
+.restaurant_manage{
+    width: 100%;
+    background-size: cover;
+    background-repeat: no-repeat;
+    color: #333;
+    padding: 20px;
+    margin-right: 40px;
+    border-radius: 8px;
+    margin-left: 0px;
+    margin-top: 150px;
+    padding: 20px;
+}
+
+.greeting-message span {
+    font-size: 20px;
+    color: #1a73b8;
+    display: block;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* 管理部分样式 */
+.management-section {
+    margin-left: 80px;
+    margin-top: 20px;
+    flex: 1;
+    min-width: 300px;
+    padding: 20px;
+    background-color: #f5f5f5;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.management-section h2 {
+    margin-bottom: 10px;
+    color: #2c97de;
+    font-size: 20px;
+}
+
+.management-section ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.management-section li {
+    margin-bottom: 10px;
+}
+
+.management-section a {
+    color: #1a73b8;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.management-section a:hover {
+    text-decoration: underline;
+}

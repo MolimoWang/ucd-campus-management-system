@@ -1,0 +1,167 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #e8f5f8;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* 页头样式 */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-image: url('../images/background-login.png');
+    padding: 10px 60px;
+    border-bottom: 2px solid #ccc;
+    background-size: cover;
+    background-position: center;
+    height: 150px; /* 增加页头的高度 */
+}
+
+
+.logo-container {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    width: 120px;
+    margin-right: 10px;
+    height: auto;
+}
+
+.uni-name {
+    font-size: 28px; /* 根据需要调整字体大小 */
+    font-weight: bold; /* 使字体加粗 */
+    margin-left: 10px; /* 调整logo与文字之间的间距 */
+    color: #2c97de;
+}
+
+.welcome-message {
+    font-size: 24px; /* 根据需要调整字体大小 */
+    font-weight: bold;
+    color: #34a853;
+}
+
+/* 搜索功能样式 */
+.search-bar {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.search-input {
+    width: 70%;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.search-btn {
+    padding: 10px 20px;
+    background-color: #2c97de;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+.search-btn:hover {
+    background-color: #1a73b8;
+}
+
+/* 展示著名事件 */
+.events-display {
+    display: flex;
+    flex-direction: row;
+    width: 80%;
+    height: 380px;
+    background-color: #8ABAD3;
+    background-size: cover; /* 确保背景图片不拉伸 */
+    background-repeat: no-repeat;
+    color: #fff;
+    padding: 20px;
+    margin-right: 40px;
+    border-radius: 10px;
+    margin-left: 120px; /* 调整主内容位置以适应导航栏宽度 */
+    margin-top: 10px;
+}
+
+.famous_events {
+    width: 40%;
+    height: 40%;
+    margin: 0 20px 20px 30px;
+}
+
+.center-image, .today-center-image {
+    width: 320px;
+    height: 250px;
+    max-height: 250px;
+    margin: 20px 20px;
+    display: block;
+}
+
+.event-description {
+    width: 60%;
+    height: auto;
+    font-size: 20px; /* 文本大小 */
+    text-align: center;
+    margin-top: 100px;
+    margin-bottom: 85px;
+    display: grid;
+    place-items: center;
+}
+
+.recommendation, .name, .context {
+    color: #fff; /* 文本颜色 */
+    font-size: 20px; /* 文本大小 */
+    text-align: center;
+}
+
+/* Upcoming 和 Past Event*/
+.content-lists {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.Upcoming-list, .Past-list {
+    width: 48%;
+    background-color: lavender;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.Upcoming-list h2, .Past-list h2 {
+    margin-bottom: 10px;
+    color: #34a853;
+}
+
+.Upcoming-list ul, .Past-list ul {
+    list-style: none;
+}
+
+.Upcoming-list li, .Past-list li {
+    margin-bottom: 10px;
+}
+
+.Upcoming-list a, .Past-list a {
+    color: #1a73b8;
+    text-decoration: none;
+}
+
+.Upcoming-list a:hover, .Past-list a:hover {
+    text-decoration: underline;
+}

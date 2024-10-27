@@ -48,7 +48,8 @@
             <button class="search-btn">Search</button>
         </div>
 
-        <div class="food_display">
+        <div class="restaurant_food_display">
+            <div class="food_display">
             <p class="recommendation">Popular dishes</p>
             <div class="image-slider">
                 <p class="prev" onclick="plusSlides(-1)">❮</p>
@@ -57,9 +58,22 @@
             </div>
             <p class="image-description" id="food-description"></p>
         </div>
+
+        <div class="today_display">
+            <p class="today_dishes">Today dishes</p>
+            <div class="image-today-slider">
+                <p class="prev" onclick="plusTodaySlides(-1)">❮</p>
+                <img src="../static/images/food4.png" class="today-center-image" id="today-food-image">
+                <p class="next" onclick="plusTodaySlides(1)">❯</p>
+            </div>
+            <p class="today-image-description" id="today-food-description"></p>
+        </div>
+        </div>
+
     </div>
 
 </div>
 </body>
-<script src="../static/js/restaurant.js"></script>
+<script src="../static/js/popular_food.js"></script>
+<script src="../static/js/today_food.js"></script>
 </html>

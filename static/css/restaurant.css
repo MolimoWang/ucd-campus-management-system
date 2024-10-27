@@ -169,11 +169,20 @@ body {
     text-align: center;
 }
 
+.restaurant_food_display{
+    display: flex; /* 启用Flexbox布局 */
+    justify-content: center; /* 两个子元素之间保留一些空间 */
+}
 
-.image-slider {
-    display: flex; /* 使用Flexbox来布局子元素 */
-    align-items: center; /* 垂直居中所有子元素 */
-    justify-content: center; /* 水平居中所有子元素 */ /* 子元素之间的间隔 */
+.food_display, .today_display{
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.image-slider, .image-today-slider{
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .prev, .next {
@@ -182,21 +191,22 @@ body {
     user-select: none; /* 防止文字被选中 */
 }
 
-.center-image {
-    width: 40%; /* 限制图片的最大宽度为容器宽度 */
-    height: 80%; /* 自动调整高度，保持宽高比 */
-    max-height: 350px; /* 限制图片的最大高度 */
+.center-image, .today-center-image{
+    width: 300px; /* 限制图片的最大宽度为容器宽度 */
+    height: 250px; /* 自动调整高度，保持宽高比 */
+    max-height: 300px; /* 限制图片的最大高度 */
     margin: 20px 20px; /* 增加水平居中 */
     display: block; /* 确保图片不显示为行内元素 */
+
 }
 
-.recommendation{
+.recommendation, .today_dishes{
     color: #fff; /* 文本颜色 */
     font-size: 20px; /* 文本大小 */
     text-align: center;
 }
 
-.image-description {
+.image-description, .today-image-description {
     color: #fff; /* 文本颜色 */
     font-size: 20px; /* 文本大小 */
     text-align: center;

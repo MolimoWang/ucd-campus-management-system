@@ -32,10 +32,18 @@ body {
     left: 120px;
     width: calc(100% - 120px);
     z-index: 10;
+    place-items: center;
+}
+
+.uni-name {
+    font-size: 28px; /* 根据需要调整字体大小 */
+    font-weight: bold; /* 使字体加粗 */
+    margin-left: 10px; /* 调整logo与文字之间的间距 */
+    color: #2c97de;
 }
 
 .welcome-message {
-    margin-top: 45px;
+    margin-top: 5px;
     font-size: 24px;
     font-weight: bold;
     color: #34a853;
