@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canteen Staff Main Page</title>
+    <link rel="stylesheet" href="../static/css/canteenmain.css">
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.0/main.min.css" rel="stylesheet">
+    <!-- FullCalendar JS -->
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.0/main.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="logo-container">
+            <span class="uni-name">Amazing University College Dublin</span>
+        </div>
+        <div class="search-bar">
+            <input type="text" placeholder="Search..." />
+        </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <img src="../static/images/ucd.png" alt="University Logo" class="sidebar-logo"> <!-- Logo at the top -->
+        <ul>
+            <li class="nav-button">
+                <img src="../static/images/home.png" alt="Comprehensive Icon">
+                <a href="#">Comprehensive</a>
+            </li>
+            <li class="nav-button">
+                <img src="../static/images/help.png" alt="Applications Icon">
+                <a href="#">Applications</a>
+            </li>
+            <li class="nav-button">
+                <img src="../static/images/center.png" alt="Personal Center Icon">
+                <a href="#">Personal Center</a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="main-container">
+        <!-- Canteen Staff main content container -->
+        <div class="user-notification-event-container">
+            <!-- User Information Module -->
+            <div class="user-module">
+                <img src="../static/images/profile.png" alt="User Icon" class="user-icon">
+                <div class="user-info">
+                    <p class="user-name">Canteen Staff Name</p>
+                    <p class="user-department">Cafeteria Department</p>
+                    <p class="last-login">JS code to fill the time</p>
+                </div>
+                <!-- Canteen-specific stats -->
+                <div class="user-stats">
+                    <div class="pending-requests">
+                        <img src="../static/images/email.png" alt="Email Icon">
+                        <span>3 pending menu updates</span>
+                    </div>
+                    <div class="borrowed-books">
+                        <img src="../static/images/book.png" alt="Books Icon">
+                        <span>8 new feedback messages</span>
+                    </div>
+                </div>
+                <!-- Calendar -->
+                <div class="calendar">
+                    <h3>My Schedule</h3>
+                    <div id="calendar-container"></div>
+                </div>
+            </div>
+
+            <!-- Right-side notifications and actions container -->
+            <div class="notification-event-container">
+                <!-- Menu Management Module -->
+                <div class="menu-management-module">
+                    <h2>Manage Menu <a href="#">(More >)</a></h2>
+                    <ul>
+                        <li><strong>Add New Dishes:</strong> Update the menu by adding new dishes for specific dates.</li>
+                        <li><strong>Modify Dish Details:</strong> Update dish availability, ingredients, and categories.</li>
+                    </ul>
+                </div>
+
+                <!-- Feedback Module -->
+                <div class="feedback-module">
+                    <h2>Recent Feedback <a href="#">(More >)</a></h2>
+                    <ul>
+                        <li><strong>Feedback from John Doe:</strong> Enjoyed today's pasta - 2024-10-22</li>
+                        <li><strong>Feedback from Jane Smith:</strong> Would like more vegetarian options - 2024-10-24</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Calendar JS -->
+    <script src="../static/js/calendar.js"></script>
+</body>
+</html>
