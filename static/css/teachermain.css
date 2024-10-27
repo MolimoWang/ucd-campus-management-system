@@ -32,7 +32,6 @@ body {
     left: 80px; /* 确保页头和左侧导航栏无缝衔接 */
     width: calc(100% - 80px); /* 留出导航栏宽度 */
     z-index: 10;
-
 }
 
 .logo-container {
@@ -78,8 +77,8 @@ body {
 
 /* 左侧导航栏样式 */
 .sidebar {
- width: 120px;
-     background: linear-gradient(to bottom, #003366, #66a3cc); /* 从深蓝到浅蓝的渐变 */
+    width: 120px;
+    background: linear-gradient(to bottom, #003366, #66a3cc); /* 从深蓝到浅蓝的渐变 */
     position: fixed;
     top: 0;
     left: 0;
@@ -91,6 +90,7 @@ body {
     box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
     z-index: 11;
 }
+
 .sidebar img {
     width: 120px;  /* 调整logo的宽度 */
     height: auto; /* 保持比例 */
@@ -126,7 +126,6 @@ body {
     filter: brightness(0) invert(1); /* 将黑色图标变为白色 */
 }
 
-
 .sidebar ul {
     list-style: none;
 }
@@ -156,7 +155,7 @@ body {
 
 /* 左侧用户模块 */
 .user-module {
-    background-image: url('../images/background-main-teacher.png'); /* 背景图 */
+    background-image: url('../images/background-main-teacher.png'); /* 教师背景图 */
     background-size: cover;
     background-position: center;
     padding: 20px;
@@ -269,7 +268,7 @@ body {
     color: #2c3e50; /* 深绿色 */
 }
 
-/* 右侧通知栏和活动栏容器 */
+/* 右侧活动和图书模块容器 */
 .notification-event-container {
     display: flex;
     flex-direction: column;
@@ -277,8 +276,8 @@ body {
     gap: 20px; /* 添加间距 */
 }
 
-/* 通知栏和活动栏主样式 */
-.notification-module, .event-module {
+/* 发布的活动和借阅的图书主样式 */
+.published-events-module, .borrowed-books-module {
     background-color: #e0e0e0; /* 灰色主色调 */
     padding: 20px;
     border-radius: 10px;
@@ -287,7 +286,7 @@ body {
 }
 
 /* 表头样式 */
-.notification-module h2, .event-module h2 {
+.published-events-module h2, .borrowed-books-module h2,.notification-module h2, .event-module h2 {
     font-size: 18px;
     margin-bottom: 10px;
     background-color: #c4c4c4; /* 浅灰色表头 */
@@ -298,19 +297,21 @@ body {
 }
 
 /* 列表样式 */
-.notification-module ul, .event-module ul {
+.published-events-module ul, .borrowed-books-module ul,.notification-module ul, .event-module ul {
     list-style: none;
     padding: 0;
     border-top: 1px solid #c0c0c0; /* 顶部边框，封闭表格 */
 }
-.notification-module li, .event-module li {
+
+.published-events-module li, .borrowed-books-module li,.notification-module li, .event-module li {
     font-size: 14px;
     padding: 10px;
     border-bottom: 1px solid #c0c0c0; /* 下方边框，形成表格行 */
 }
 
 /* 偶数行的浅灰色背景 */
-.notification-module li:nth-child(even),
+.published-events-module li:nth-child(even),
+.borrowed-books-module li:nth-child(even),.notification-module li:nth-child(even),
 .event-module li:nth-child(even) {
     background-color: #f3f3f3;
 }
