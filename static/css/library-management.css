@@ -21,7 +21,7 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    background-image: url('../images/background-login.png'); /* 添加背景图片 */
+    background-image: url('../images/background-login.png');
     padding: 10px 60px;
     border-bottom: 2px solid #ccc;
     background-size: cover;
@@ -29,43 +29,9 @@ body {
     height: 150px;
     position: fixed;
     top: 0;
-    left: 80px; /* 确保页头和左侧导航栏无缝衔接 */
-    width: calc(100% - 80px); /* 留出导航栏宽度 */
+    left: 120px;
+    width: calc(100% - 120px);
     z-index: 10;
-
-}
-
-.logo-container {
-    display: flex;
-    align-items: flex-start; /* 确保 logo 和名称向上对齐 */
-}
-
-.logo {
-    width: 100px;
-    height: auto;
-    margin-top: 0; /* 恢复默认 */
-}
-
-.uni-name {
-    font-size: 30px;
-    font-weight: bold;
-    margin-left: 10px;
-    color: #003366;
-    margin-top: 40px; /* 调整向上移动的距离 */
-    line-height: 1;
-}
-
-.search-bar {
-    display: flex;
-    align-items: center;
-    margin-top: 40px;
-}
-
-.search-bar input {
-    padding: 10px;
-    border-radius: 5px;
-    border: 1px solid #ccc;
-    font-size: 16px;
 }
 
 .welcome-message {
@@ -74,10 +40,12 @@ body {
     font-weight: bold;
     color: #34a853;
 }
+
+/* 左侧导航栏样式 */
 /* 左侧导航栏样式 */
 .sidebar {
- width: 120px;
-     background: linear-gradient(to bottom, #003366, #66a3cc); /* 从深蓝到浅蓝的渐变 */
+    width: 120px;
+    background: linear-gradient(to bottom, #000000, #003366);
     position: fixed;
     top: 0;
     left: 0;
@@ -89,16 +57,16 @@ body {
     box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
     z-index: 11;
 }
+
 .sidebar img {
-    width: 120px;  /* 调整logo的宽度 */
-    height: auto; /* 保持比例 */
+    width: 120px;
+    height: auto;
     margin-bottom: 20px;
 }
 
-/* 导航栏中的按钮 */
 .nav-button {
-    width: 120px; /* 调整宽度以适应更宽的导航栏 */
-    height: 120px;
+    width: 120px;
+    height: 100px;
     background-color: transparent;
     border: none;
     margin-bottom: 20px;
@@ -107,30 +75,22 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    text-align: center;
 }
 
-/* 导航栏 logo 的样式 */
-.sidebar-logo {
-    width: 100px; /* 调整 logo 的宽度 */
-    height: 100px; /* 调整 logo 的高度 */
-    margin-bottom: 20px;
-}
-
-/* 导航按钮图标的样式 */
 .nav-button img {
-    width: 60px;
-    height: 60px;
+    width: 40px;
+    height: 40px;
     margin-bottom: 5px;
-    filter: brightness(0) invert(1); /* 将黑色图标变为白色 */
+    filter: brightness(0) invert(1);
 }
-
 
 .sidebar ul {
     list-style: none;
 }
 
 .sidebar li {
-    margin: 40px 0;
+    margin: 20px 0;
 }
 
 .sidebar a {
@@ -140,24 +100,22 @@ body {
 }
 
 /* 管理部分页面 */
-.manage_display{
+.manage_display {
     width: 100%;
-     background-size: cover; /* 确保背景图片不拉伸 */
+    background-size: cover;
     background-repeat: no-repeat;
-    color: #fff;
+    color: #333;
     padding: 20px;
     margin-right: 40px;
     border-radius: 8px;
-    margin-left: 0px; /* 调整主内容位置以适应导航栏宽度 */
+    margin-left: 0px;
     margin-top: 150px;
-    padding: 20px
-
+    padding: 20px;
 }
-
 
 .greeting-message span {
     font-size: 20px;
-    color: #1a73b8; /* 让人感到舒服的蓝色 */
+    color: #1a73b8;
     display: block;
     margin-bottom: 20px;
     text-align: center;
@@ -165,7 +123,7 @@ body {
 
 /* 管理部分样式 */
 .management-section {
-    margin-left: 80px; /* 调整主内容位置以适应导航栏宽度 */
+    margin-left: 80px;
     margin-top: 20px;
     flex: 1;
     min-width: 300px;
