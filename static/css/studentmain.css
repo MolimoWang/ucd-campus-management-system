@@ -278,7 +278,7 @@ body {
 }
 
 /* 通知栏和活动栏主样式 */
-.notification-module, .event-module {
+.notification-module, .event-module,.participated-events-module,.borrowed-books-module {
     background-color: #e0e0e0; /* 灰色主色调 */
     padding: 20px;
     border-radius: 10px;
@@ -287,7 +287,7 @@ body {
 }
 
 /* 表头样式 */
-.notification-module h2, .event-module h2 {
+.notification-module h2, .event-module h2, .participated-events-module h2,.borrowed-books-module h2 {
     font-size: 18px;
     margin-bottom: 10px;
     background-color: #c4c4c4; /* 浅灰色表头 */
@@ -298,12 +298,12 @@ body {
 }
 
 /* 列表样式 */
-.notification-module ul, .event-module ul {
+.notification-module ul, .event-module ul, .participated-events-module ul,.borrowed-books-module ul {
     list-style: none;
     padding: 0;
     border-top: 1px solid #c0c0c0; /* 顶部边框，封闭表格 */
 }
-.notification-module li, .event-module li {
+.notification-module li, .event-module li, .participated-events-module li,.borrowed-books-module li {
     font-size: 14px;
     padding: 10px;
     border-bottom: 1px solid #c0c0c0; /* 下方边框，形成表格行 */
@@ -311,6 +311,8 @@ body {
 
 /* 偶数行的浅灰色背景 */
 .notification-module li:nth-child(even),
-.event-module li:nth-child(even) {
+.event-module li:nth-child(even),
+.participated-events-module li:nth-child(even),
+.borrowed-books-module li:nth-child(even){
     background-color: #f3f3f3;
 }
