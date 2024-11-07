@@ -45,10 +45,10 @@
             <!-- 用户模块 -->
             <div class="user-module">
                 <img src="../static/images/profile.png" alt="User Icon" class="user-icon">
-                <div class="user-info">
-                    <p class="user-name">Student Name</p>
-                    <p class="user-department">Department: Computer Science</p>
-                    <p class="last-login">JS code to fill the time</p>
+               <div class="user-info">
+                    <p class="user-name">{{ user.username }}</p>
+                    <p class="user-department">Department: {{ student.department or 'Not specified' }}</p>
+                    <p class="last-login">Last login: {{ user.last_login_time }}</p>
                 </div>
                 <div class="user-stats">
                     <div class="book-stats">
