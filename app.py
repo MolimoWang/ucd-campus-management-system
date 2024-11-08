@@ -1,22 +1,23 @@
 import os
 from flask import Flask, render_template, request, redirect, url_for, flash, session
-from extensions import db
-from models import User, Student, Teacher, CafeteriaMenu, Event, EventParticipants, Book, BookType, BookToType, BorrowingRecord, ReturningRecord
+
+import config
+from exts import db
+from models import *
 from werkzeug.security import generate_password_hash, check_password_hash
 from forms import RegisterForm, LoginForm
 from utils import login_required
-from flask_migrate import Migrate  ##数据库迁移用的
+from flask_migrate import Migrate
 
 app = Flask(__name__)
-app.secret_key = 'your_secret_key'  # 用于管理Flask会话
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///users.db'
-app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
-migrate = Migrate(app, db)
+
+app.secret_key = 'your_secret_key'
+app.config.from_object(config)
+
 db.init_app(app)
 
-# 检查配置是否正确
-print("当前工作目录:", os.getcwd())
-print("数据库路径:", app.config['SQLALCHEMY_DATABASE_URI'])
+migrate = Migrate(app, db)
+
 
 @app.route('/')
 def index():
@@ -64,7 +65,6 @@ def register():
     return render_template('register.html', form=form)
 
 
-
 # 登录页面（公开，所有人都可以访问）
 @app.route('/login', methods=['GET', 'POST'])
 def login():
@@ -101,6 +101,7 @@ def logout():
     flash('You have been logged out.')
     return redirect(url_for('login'))
 
+
 # 学生首页
 @app.route('/studentmain')
 def studentmain():
@@ -121,6 +122,7 @@ def studentmain():
 @login_required(role='student')
 def studentapp():
     return render_template('studentapp.html')
+
 
 if __name__ == '__main__':
     with app.app_context():
