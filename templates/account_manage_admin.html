@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Management</title>
+    <script src="../static/js/admin.js"></script>
     <link rel="stylesheet" href="../static/css/admin-account.css">
 </head>
 <body>
@@ -45,6 +46,8 @@
         <!-- 右侧内容 -->
         <div class="manage_display">
              <h2 class="section-title">Account Management</h2>
+
+    <div id="error-message" style="color: red; display: none;"></div>
             <!-- 搜索栏 -->
             <div class="search-bar">
                 <input type="text" placeholder="Search all users by keyword...">
@@ -53,79 +56,22 @@
 
             <!-- 账号管理部分 -->
             <div class="user-management">
-                <ul class="user-types">
-                    <li><a href="#">Admin Account Management</a></li>
-                    <li class="selected"><a href="#">Student</a></li>
-                    <li><a href="#">Teacher</a></li>
-                    <li><a href="#">Restaurant Staff</a></li>
-                    <li><a href="#">Library Staff</a></li>
-                </ul>
+                 <ul class="user-types">
+                <li data-role="administrator"><a href="#">Administrator</a></li>
+                <li data-role="student" class="selected"><a href="#">Student</a></li>
+                <li data-role="teacher"><a href="#">Teacher</a></li>
+                <li data-role="canteen"><a href="#">Canteen</a></li>
+                <li data-role="librarian"><a href="#">Librarian</a></li>
+            </ul>
+
 
                 <!-- 表格 -->
                 <table class="user-table">
-                    <thead>
-                        <tr>
-                            <th>Student Name</th>
-                            <th>Student Department</th>
-                            <th>Account Status</th>
-                            <th>Action</th>
-                        </tr>
+                   <thead id="table-head">
+                        <!-- 表头动态设置 -->
                     </thead>
-                    <tbody>
-                        <tr>
-                            <td>John Doe</td>
-                            <td><p class="user-department">Department: Computer Science</p></td>
-                            <td>Available</td>
-                            <td><a href="#" class="delete-link">Delete</a></td>
-                        </tr>
-                        <tr>
-                            <td>Jane Smith</td>
-                            <td><p class="user-department">Department: Literature</p></td>
-                            <td>Unavailable</td>
-                            <td><a href="#" class="delete-link">Delete</a></td>
-                        </tr>
-                        <tr>
-                            <td>Tom Johnson</td>
-                            <td><p class="user-department">Department: Engineering</p></td>
-                            <td>Available</td>
-                            <td><a href="#" class="delete-link">Delete</a></td>
-                        </tr>
-                        <tr>
-                            <td>Alice Brown</td>
-                            <td><p class="user-department">Department: Mathematics</p></td>
-                            <td>Unavailable</td>
-                            <td><a href="#" class="delete-link">Delete</a></td>
-                        </tr>
-                        <tr>
-                            <td>Michael Green</td>
-                            <td><p class="user-department">Department: Biology</p></td>
-                            <td>Available</td>
-                            <td><a href="#" class="delete-link">Delete</a></td>
-                        </tr>
-                        <tr>
-                            <td>Emily White</td>
-                            <td><p class="user-department">Department: Chemistry</p></td>
-                            <td>Unavailable</td>
-                            <td><a href="#" class="delete-link">Delete</a></td>
-                        </tr>
-                        <tr>
-                            <td>Chris Black</td>
-                            <td><p class="user-department">Department: Physics</p></td>
-                            <td>Available</td>
-                            <td><a href="#" class="delete-link">Delete</a></td>
-                        </tr>
-                        <tr>
-                            <td>Emma Wilson</td>
-                            <td><p class="user-department">Department: Law</p></td>
-                            <td>Unavailable</td>
-                            <td><a href="#" class="delete-link">Delete</a></td>
-                        </tr>
-                        <tr>
-                            <td>James Gray</td>
-                            <td><p class="user-department">Department: Medicine</p></td>
-                            <td>Available</td>
-                            <td><a href="#" class="delete-link">Delete</a></td>
-                        </tr>
+                    <tbody id="table-body">
+                        <!-- 表格内容动态加载 -->
                     </tbody>
                 </table>
             </div>

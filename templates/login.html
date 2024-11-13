@@ -19,6 +19,17 @@
 
         <h2>Amazing University College Dublin Website</h2>
 
+    {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <ul class="flashed-messages">
+              {% for category, message in messages %}
+                <li class="flashed-message">{{ message }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        {% endwith %}
+
+
         <form method="POST" action="{{ url_for('login') }}">
             {{ form.hidden_tag() }} <!-- Flask-WTF 表单 CSRF 保护 -->
 

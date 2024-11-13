@@ -20,6 +20,7 @@ class Teacher(db.Model):
     office_location = db.Column(db.String(100))
     office_hours = db.Column(db.String(100))
     modules_taught = db.Column(db.String(200))
+    department = db.Column(db.String(100), default="null")
 
 class CafeteriaMenu(db.Model):
     id = db.Column(db.Integer, primary_key=True)
