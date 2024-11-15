@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', function () {
         // 清除上次的错误信息
         errorMessageDiv.textContent = '';
 
-        const response = await fetch(`/api/users/${role}s`); // 根据角色请求不同的API
+        const response = await fetch(`/admin_main/users/${role}s`); // 根据角色请求不同的API
 
         // 检查响应状态
         if (!response.ok) {
@@ -117,7 +117,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // 删除用户
     async function deleteUser(userId, row) {
         try {
-            const response = await fetch(`/api/users/${userId}`, {
+            const response = await fetch(`/admin_main/users/${userId}`, {
                 method: 'DELETE',  // 使用 DELETE 请求
             });
 

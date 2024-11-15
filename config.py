@@ -6,6 +6,8 @@ PASSWORD = '123456'
 DB_URI = 'mysql+pymysql://{}:{}@{}:{}/{}?charset=utf8'.format(USERNAME,PASSWORD,HOSTNAME,PORT,DATABASE)
 SQLALCHEMY_DATABASE_URI = DB_URI
 
+
+SECRET_KEY = "abcdefghigklmnopqrstuvwxyz"
 '''
 每个人登录的时候只需要更改一下自己的密码和表名,也就是Password和Database,我自己用的表名是stage3
 现在如果是本地存储,我的建议是每次增加的时候,都有一个文本记录,这样知道都对数据库进行了哪些操作

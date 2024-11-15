@@ -19,36 +19,36 @@
         </div>
 
         <h2>Student Registration</h2>
-        {% with messages = get_flashed_messages() %}
-            {% if messages %}
-                <ul>
-                    {% for message in messages %}
-                        <li>{{ message }}</li>
-                    {% endfor %}
-                </ul>
-            {% endif %}
-        {% endwith %}
+{#        {% with messages = get_flashed_messages() %}#}
+{#            {% if messages %}#}
+{#                <ul>#}
+{#                    {% for message in messages %}#}
+{#                        <li>{{ message }}</li>#}
+{#                    {% endfor %}#}
+{#                </ul>#}
+{#            {% endif %}#}
+{#        {% endwith %}#}
 
 
-       <form method="POST" action="{{ url_for('register') }}">
+       <form method="POST" action="{{ url_for('auth.register') }}">
                 {{ form.hidden_tag() }}
                 <div class="input-group">
-                    <label for="username">Username:</label>
-                    {{ form.username(class="form-control") }}
+                    <label for="username" >Username:</label>
+                    {{ form.username(class="form-control", placeholder="At least 4 characters") }}
                     {% if form.username.errors %}
                         <div class="error">{{ form.username.errors[0] }}</div>
                     {% endif %}
                 </div>
                 <div class="input-group">
                     <label for="email">Email:</label>
-                    {{ form.email(class="form-control") }}
+                    {{ form.email(class="form-control", placeholder="Enter correct email format") }}
                     {% if form.email.errors %}
                         <div class="error">{{ form.email.errors[0] }}</div>
                     {% endif %}
                 </div>
                 <div class="input-group">
                     <label for="password">Password:</label>
-                    {{ form.password(class="form-control") }}
+                    {{ form.password(class="form-control", placeholder="At least 6 characters") }}
                     {% if form.password.errors %}
                         <div class="error">{{ form.password.errors[0] }}</div>
                     {% endif %}

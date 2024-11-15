@@ -19,13 +19,19 @@ body {
 .header {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
     background-image: url('../images/background-login.png');
     padding: 10px 60px;
     border-bottom: 2px solid #ccc;
     background-size: cover;
     background-position: center;
-    height: 150px; /* 增加页头的高度 */
+    height: 150px;
+    position: fixed;
+    top: 0;
+    left: 120px;
+    width: calc(100% - 120px);
+    z-index: 10;
+    place-items: center;
 }
 
 
@@ -47,11 +53,24 @@ body {
     color: #2c97de;
 }
 
-.welcome-message {
-     font-size: 24px; /* 根据需要调整字体大小 */
-    font-weight: bold;
-    color: #34a853;
+.user-holder {
+    width: 400px;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin-left: 50px;  /* 调整为你需要的值，控制用户信息的位置 */
 }
+
+.user_state {
+    position: relative;  /* 添加position属性 */
+    color: #003366;
+    font-size: 25px;
+    margin: 20px;
+    left: -200px;  /* 调整位置，移向左侧 */
+}
+
 
 /* 搜索功能样式 */
 .search-bar {

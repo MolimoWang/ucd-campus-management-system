@@ -36,18 +36,30 @@ body {
 }
 
 .uni-name {
-    font-size: 28px; /* 根据需要调整字体大小 */
-    font-weight: bold; /* 使字体加粗 */
-    margin-left: 10px; /* 调整logo与文字之间的间距 */
+    font-size: 28px;
+    font-weight: bold;
+    margin-left: 10px;
     color: #2c97de;
 }
 
-.welcome-message {
-    margin-top: 5px;
-    font-size: 24px;
-    font-weight: bold;
-    color: #34a853;
+.user-holder {
+    width: 400px;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin-left: 50px;  /* 调整为你需要的值，控制用户信息的位置 */
 }
+
+.user_state {
+    position: relative;  /* 添加position属性 */
+    color: #003366;
+    font-size: 25px;
+    margin: 20px;
+    left: -160px;  /* 调整位置，移向左侧 */
+}
+
 
 /* 左侧导航栏样式 */
 /* 左侧导航栏样式 */

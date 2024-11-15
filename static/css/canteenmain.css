@@ -54,6 +54,22 @@ body {
     line-height: 1;
 }
 
+.user-holder {
+    width: 400px;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin-left: 220px;
+}
+
+.user_state {
+    color: #003366;
+    font-size: 22px;
+    margin: 50px 10px 20px 40px;
+}
+
 .search-bar {
     display: flex;
     align-items: center;

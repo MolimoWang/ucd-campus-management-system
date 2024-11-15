@@ -67,11 +67,22 @@ body {
     font-size: 16px;
 }
 
-.welcome-message {
-    margin-top: 45px;
-    font-size: 24px;
-    font-weight: bold;
-    color: #34a853;
+.user-holder {
+    width: 400px;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin-left: 50px;  /* 调整为你需要的值，控制用户信息的位置 */
+}
+
+.user_state {
+    position: relative;  /* 添加position属性 */
+    color: #003366;
+    font-size: 25px;
+    margin: 30px 20px 20px;
+    left: -180px;  /* 调整位置，移向左侧 */
 }
 
 /* 左侧导航栏样式 */

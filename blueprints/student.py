@@ -1,0 +1,42 @@
+from flask import Blueprint, session, flash, redirect, url_for, render_template
+
+from models import *
+
+bp = Blueprint("student", __name__, url_prefix="/student_main")
+
+@bp.route('/')
+def student_main():
+    # 检查用户是否登录且角色为学生
+    if 'user_id' not in session or session.get('user_role') != 'student':
+        flash("Access restricted to students only.")
+        return redirect(url_for('auth.login'))
+
+    # 获取当前登录用户的学生信息
+    user = User.query.get(session['user_id'])
+    student = Student.query.filter_by(id=user.id).first()
+
+    return render_template('studentmain.html', user=user, student=student)
+
+@bp.route('/center')
+def center():
+    if 'user_id' not in session or session.get('user_role') != 'student':
+        flash("Access restricted to students only.")
+        return redirect(url_for('auth.login'))
+
+    # 获取当前登录用户的学生信息
+    user = User.query.get(session['user_id'])
+    student = Student.query.filter_by(id=user.id).first()
+
+    return render_template('student_personal_center.html', user=user, student=student)
+
+@bp.route('/app')
+def app():
+    if 'user_id' not in session or session.get('user_role') != 'student':
+        flash("Access restricted to students only.")
+        return redirect(url_for('auth.login'))
+
+    # 获取当前登录用户的学生信息
+    user = User.query.get(session['user_id'])
+    student = Student.query.filter_by(id=user.id).first()
+
+    return render_template('studentapp.html', user=user, student=student)

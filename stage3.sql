@@ -217,6 +217,7 @@ CREATE TABLE `user`  (
 -- ----------------------------
 -- Records of user
 -- ----------------------------
+-- 用代码生成数据库里面的数据
 INSERT INTO `user` VALUES (2, 'RuiGuxin', '22@183.com', 'scrypt:32768:8:1$iNon9EUy0buNliEG$6ce047822c9cdaca0a86af06d5b6b2de3e0c6d273ea21ba0a9b036428ecbad65ef59c1888f360719f54295c559e10282ec20837661cd6984dad13554c6a724ea', 'student', '2024-11-13 03:04:10');
 INSERT INTO `user` VALUES (3, 'XinRuixin', 'wbudaoa@163.com', 'scrypt:32768:8:1$IFaoOQ9TG7kwnMkT$eebe599d14ca3cfc81ea0bec8cbdc25b13b08d3ef5a58e938a16bb055dff9bd0cc50677bf8682540ac8d8e7c4732c47df53cf9b53efddeb9fdd6fd45df059e98', 'teacher', '2024-11-13 03:04:36');
 INSERT INTO `user` VALUES (4, '11111', '12@153.com', 'scrypt:32768:8:1$JPm2rCt4BNbL41LN$fa6e11aea09c3aa4fad5e2a259dfa0a64885a428b61dfe79b19766a5563b74994b66126b8c39d11227671cb6825597627c61135eb099cbf5699ebcb7b61a8c7a', 'teacher', '2024-11-13 04:20:28');
