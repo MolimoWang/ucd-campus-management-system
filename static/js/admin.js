@@ -113,32 +113,62 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         }
     }
+// Delete confirmation modal
+function confirmDelete(user, row) {
+    // Check if the user is an administrator
+    if (sessionStorage.getItem('user_role') === 'administrator') {
+        // Show the modal for confirmation when deleting
+        const modal = document.getElementById('confirmDeleteModal');
+        const confirmButton = document.getElementById('confirmDeleteBtn');
+        const cancelButton = document.getElementById('cancelDeleteBtn');
+        const confirmationMessage = document.getElementById('confirmationMessage');
 
-    // 删除用户
-    async function deleteUser(userId, row) {
-        try {
-            const response = await fetch(`/admin_main/users/${userId}`, {
-                method: 'DELETE',  // 使用 DELETE 请求
-            });
+        // Display the user's name in the confirmation message
+        confirmationMessage.textContent = `Are you sure you want to delete the user "${user.name}"?`;
 
-            if (!response.ok) {
-                throw new Error('Failed to delete user');
-            }
+        // Show the modal
+        modal.style.display = 'flex';
 
-            // 如果删除的是当前管理员用户，重定向到登录页面
-         if (result.redirect) {
-            alert('Your account has been deleted. You will be logged out.');
-            window.location.href = result.redirect;  // 跳转到登录页面
-            return;
-        }
+        // On clicking the confirm button
+        confirmButton.addEventListener('click', function () {
+            // Call the function to delete the user only after confirmation
+            deleteUser(user.id, row);
+            modal.style.display = 'none';  // Close the modal after deletion
+        });
 
-            // 删除表格中的行
-            row.remove();
-        } catch (error) {
-            console.error("Error deleting user:", error);
-            showError(error.message);  // 显示错误信息
-        }
+        // On clicking the cancel button
+        cancelButton.addEventListener('click', function () {
+            modal.style.display = 'none';  // Close the modal without deleting
+        });
+    } else {
+        alert("You cannot delete your own account!");  // Alert if trying to delete own account
     }
+}
+
+// Delete user
+async function deleteUser(userId, row) {
+    try {
+        const response = await fetch(`/admin_main/users/${userId}`, {
+            method: 'DELETE',  // Send DELETE request
+        });
+
+        if (!response.ok) {
+            throw new Error('Failed to delete user');  // Handle response errors
+        }
+
+        const result = await response.json();  // Parse the response as JSON
+        alert(`${result.message} has been removed from the system.`);  // Alert user deletion success
+
+        // Remove the row from the table
+        row.remove();
+    } catch (error) {
+        console.error("Error deleting user:", error);
+        showError(error.message);  // Show error message
+    }
+}
+
+
+
     // 监听用户类型选择
     document.querySelectorAll('.user-types li').forEach(item => {
         item.addEventListener('click', () => {

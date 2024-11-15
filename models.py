@@ -10,13 +10,13 @@ class User(db.Model):
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
 class Student(db.Model):
-    id = db.Column(db.Integer, db.ForeignKey('user.id'), primary_key=True)
+    id = db.Column(db.Integer, db.ForeignKey('user.id', ondelete='CASCADE'), primary_key=True)
     timetable = db.Column(db.String(200), default='')  # 默认值为空字符串
     dorm = db.Column(db.String(100), default="null")
     department = db.Column(db.String(100), default="null")
 
 class Teacher(db.Model):
-    id = db.Column(db.Integer, db.ForeignKey('user.id'), primary_key=True)
+    id = db.Column(db.Integer, db.ForeignKey('user.id', ondelete='CASCADE'), primary_key=True)
     office_location = db.Column(db.String(100))
     office_hours = db.Column(db.String(100))
     modules_taught = db.Column(db.String(200))

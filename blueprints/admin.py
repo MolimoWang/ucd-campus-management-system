@@ -135,6 +135,7 @@ def get_canteens():
     except Exception as e:
         return jsonify({'error': str(e)}), 500
 
+
 @bp.route('users/<int:user_id>', methods=['DELETE'])
 def delete_user(user_id):
     user = User.query.get_or_404(user_id)
@@ -146,18 +147,20 @@ def delete_user(user_id):
     if user.id == session.get('user_id') and session.get('user_role') == 'administrator':
         print(777)
         # 注销管理员的会话，让管理员飞起来
-        session.pop('user_id', None)
-        session.pop('user_role', None)
-        flash('Your account has been deleted. Please log in again.', 'warning')
-
-        # 返回给前端一个重定向提示
-        return jsonify({'redirect': '/login'}), 204  # 成功删除，返回重定向信息
+        print("Admin is attempting to delete their own account. Deletion not allowed.")
+        flash("You cannot delete your own account.", "danger")
+        return jsonify({'error': "You cannot delete your own account."}), 403  # 返回403 Forbidden
 
     try:
-        # 删除用户
+        # 尝试删除用户
+        print(f"Attempting to delete user from DB: {user.id}")
         db.session.delete(user)
         db.session.commit()
-        return '', 204  # 成功删除用户，返回空响应
+        print(f"User with ID {user.id} deleted successfully.")
+
+        # 返回一个空的 JSON 响应，避免前端解析错误
+        return jsonify({'message': 'User deleted successfully'}), 200  # 返回一个有效的 JSON 响应
+
     except Exception as e:
         db.session.rollback()
         return jsonify({'error': str(e)}), 500
