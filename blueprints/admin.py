@@ -6,6 +6,7 @@ bp = Blueprint("admin", __name__, url_prefix="/admin_main")
 
 @bp.route('/')
 def admin_main():
+    # 这里是把除了admin以外的人员拦截,但应该是还有游客访问,后面还需要调整
     if 'user_id' not in session or session.get('user_role') != 'administrator':
         flash("Access restricted to administrators only.")
         return redirect(url_for('auth.login'))

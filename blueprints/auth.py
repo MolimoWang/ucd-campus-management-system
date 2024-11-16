@@ -44,20 +44,16 @@ def login():
             if check_password_hash(user.password_hash, password):
                 session['user_id'] = user.id  # 保存登录状态
                 session['user_role'] = user.role  # 存储角色
-                session['eamil'] = user.email
                 flash('Login successful!', 'success')  # 登录成功，显示成功消息
 
-                # 根据角色跳转到不同页面
-                if user.role == 'student':
-                    return redirect(url_for('student.student_main'))
-                elif user.role == 'teacher':
-                    return redirect(url_for('teacher.teacher_main'))
-                elif user.role == 'librarian':
-                    return redirect(url_for('librarian.librarian_main'))
-                elif user.role == 'canteen':
-                    return redirect(url_for('canteen.canteen_main'))
-                elif user.role == 'administrator':
-                    return redirect(url_for('admin.admin_main'))
+                role_redirects = {
+                    'student': 'student.student_main',
+                    'teacher': 'teacher.teacher_main',
+                    'librarian': 'librarian.librarian_main',
+                    'canteen': 'canteen.canteen_main',
+                    'administrator': 'admin.admin_main'
+                }
+                return redirect(url_for(role_redirects.get(session.get('user_role'))))
             else:
                 flash('Invalid email or password.', 'error')  # 密码错误，显示错误消息
         else:
@@ -74,21 +70,6 @@ def register():
     if request.method == 'GET':
         return render_template("register.html", form=form)
     else:
-        # 如果用户已登录，直接跳转到主页或登录后的页面
-        # if 'user_id' in session:
-        #     flash('You are already logged in.')
-        #     # 根据用户角色跳转到不同的主页
-        #     if session.get('user_role') == 'student':
-        #         return redirect(url_for('student_main'))
-        #     elif session.get('user_role') == 'teacher':
-        #         return redirect(url_for('teacher_main'))
-        #     elif session.get('user_role') == 'librarian':
-        #         return redirect(url_for('librarian_main'))
-        #     elif session.get('user_role') == 'canteen':
-        #         return redirect(url_for('canteen_main'))
-        #     elif session.get('user_role') == 'administrator':
-        #         return redirect(url_for('admin_main'))
-
         if form.validate():
             username = form.username.data
             email = form.email.data
