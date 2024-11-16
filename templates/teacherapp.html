@@ -26,22 +26,29 @@
     <div class="container">
        <!-- 左侧导航栏 -->
         <div class="sidebar">
-        <img src="../static/images/ucd.png" alt="University Logo" class="sidebar-logo"> <!-- 将 logo 放在导航栏顶部 -->
-        <ul>
-            <li class="nav-button">
-                <img src="../static/images/home.png" alt="Comprehensive Icon">
-                <a href="#">Comprehensive</a>
-            </li>
-            <li class="nav-button">
-                <img src="../static/images/help.png" alt="Applications Icon">
-                <a href="#">Applications</a>
-            </li>
-            <li class="nav-button">
-                <img src="../static/images/center.png" alt="Personal Center Icon">
-                <a href="#">Personal Center</a>
-            </li>
-        </ul>
-    </div>
+    <img src="{{ url_for('static', filename='images/ucd.png') }}" alt="University Logo" class="sidebar-logo">
+    <ul>
+        <li class="nav-button">
+            <a href="{{ url_for('teacher.teacher_main') }}">
+                <img src="{{ url_for('static', filename='images/home.png') }}" alt="Comprehensive Icon">
+                Home
+            </a>
+        </li>
+        <li class="nav-button">
+            <a href="{{ url_for('teacher.teacher_app') }}">
+                <img src="{{ url_for('static', filename='images/help.png') }}" alt="Applications Icon">
+                Applications
+            </a>
+        </li>
+        <li class="nav-button">
+            <a href="{{ url_for('teacher.teacher_center') }}">
+                <img src="{{ url_for('static', filename='images/center.png') }}" alt="Personal Center Icon">
+                Personal Center
+            </a>
+        </li>
+    </ul>
+</div>
+
          <!-- 应用模块区域 -->
         <div class="apps-section">
             <div class="apps-title">All Applications:</div>
