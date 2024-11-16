@@ -188,3 +188,24 @@ body {
 .book-list a:hover, .exam-list a:hover {
     text-decoration: underline;
 }
+
+
+.back-button {
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    text-align: center;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 10px;
+        position: fixed; /* 固定位置 */
+    top: 120px;
+    left: 90px; /* 距离左侧 20px */
+    z-index: 100; /* 确保按钮在其他元素之上 */
+}
+
+.back-button:hover {
+    background-color: #0056b3;
+}

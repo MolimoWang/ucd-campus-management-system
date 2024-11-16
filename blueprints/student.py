@@ -40,3 +40,30 @@ def app():
     student = Student.query.filter_by(id=user.id).first()
 
     return render_template('studentapp.html', user=user, student=student)
+
+@bp.route('/library')
+def library():
+    if 'user_id' not in session or session.get('user_role') != 'student':
+        flash("Access restricted to students only.")
+        return redirect(url_for('auth.login'))
+
+    user = User.query.get(session['user_id'])
+    return render_template('library.html', user=user)
+
+@bp.route('/restaurant')
+def restaurant():
+    if 'user_id' not in session or session.get('user_role') != 'student':
+        flash("Access restricted to students only.")
+        return redirect(url_for('auth.login'))
+
+    user = User.query.get(session['user_id'])
+    return render_template('restaurant.html', user=user)
+
+@bp.route('/events')
+def events():
+    if 'user_id' not in session or session.get('user_role') != 'student':
+        flash("Access restricted to students only.")
+        return redirect(url_for('auth.login'))
+
+    user = User.query.get(session['user_id'])
+    return render_template('event.html', user=user)
