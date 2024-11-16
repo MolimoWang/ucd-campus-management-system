@@ -10,11 +10,14 @@
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.0/main.min.js"></script>
 </head>
 <body>
-    <!-- Header -->
-    <div class="header">
-        <div class="logo-container">
-            <span class="uni-name">Amazing University College Dublin</span>
-        </div>
+<!-- 插入展示信息的模板 -->
+{% include 'show_message.html' %}
+
+<!-- Header -->
+<div class="header">
+    <div class="logo-container">
+        <span class="uni-name">Amazing University College Dublin</span>
+    </div>
     <div class="user-holder">
         {% if user %}
             <span class="user_state">Hello, {{ user.username }}!</span>
@@ -24,100 +27,103 @@
             <a class="user_state" href="{{ url_for('auth.register') }}">Register</a>
         {% endif %}
     </div>
-        <div class="user-holder">
-            {% if user %}
-                <span class="user_state">Hello, {{ user.username }}!</span>
-                <a class="user_state" href="{{ url_for('auth.logout') }}">Log Out</a>
-            {% else %}
-                <a class="user_state" href="{{ url_for('auth.login') }}">Log in</a>
-                <a class="user_state" href="{{ url_for('auth.register') }}">Register</a>
-            {% endif %}
-        </div>
-        <div class="search-bar">
-            <input type="text" placeholder="Search..." />
-        </div>
+    <div class="user-holder">
+        {% if user %}
+            <span class="user_state">Hello, {{ user.username }}!</span>
+            <a class="user_state" href="{{ url_for('auth.logout') }}">Log Out</a>
+        {% else %}
+            <a class="user_state" href="{{ url_for('auth.login') }}">Log in</a>
+            <a class="user_state" href="{{ url_for('auth.register') }}">Register</a>
+        {% endif %}
     </div>
-
-    <!-- Sidebar -->
-    <div class="sidebar">
-        <img src="../static/images/ucd.png" alt="University Logo" class="sidebar-logo"> <!-- Logo at the top -->
-        <ul>
-    <li class="nav-button">
-        <a href="{{ url_for('canteen.canteen_main') }}">
-            <img src="../static/images/home.png" alt="Comprehensive Icon">
-            <a href="#">Comprehensive</a>
-        </a>
-    </li>
-    <li class="nav-button">
-        <a href="{{ url_for('canteen.canteen_app') }}">
-            <img src="../static/images/help.png" alt="Applications Icon">
-            <a href="#">Applications</a>
-        </a>
-    </li>
-    <li class="nav-button">
-        <a href="{{ url_for('canteen.canteen_center') }}">
-            <img src="../static/images/center.png" alt="Personal Center Icon">
-            Personal Center
-        </a>
-    </li>
-</ul>
-
+    <div class="search-bar">
+        <label>
+            <input type="text" placeholder="Search..."/>
+        </label>
     </div>
+</div>
 
-    <div class="main-container">
-        <!-- Canteen Staff main content container -->
-        <div class="user-notification-event-container">
-            <!-- User Information Module -->
-            <div class="user-module">
-                <img src="../static/images/profile.png" alt="User Icon" class="user-icon">
-                <div class="user-info">
-                    <p class="user-name">{{ user.username}}</p>
-                    <p class="user-name">Canteen Staff</p>
-                    <p class="user-department">Cafeteria Department</p>
-                    <p class="last-login">JS code to fill the time</p>
+<!-- Sidebar -->
+<div class="sidebar">
+    <img src="../static/images/ucd.png" alt="University Logo" class="sidebar-logo"> <!-- Logo at the top -->
+    <ul>
+        <li class="nav-button">
+            <a href="{{ url_for('canteen.canteen_main') }}">
+                <img src="../static/images/home.png" alt="Comprehensive Icon">
+                <a href="#">Comprehensive</a>
+            </a>
+        </li>
+        <li class="nav-button">
+            <a href="{{ url_for('canteen.canteen_app') }}">
+                <img src="../static/images/help.png" alt="Applications Icon">
+                <a href="#">Applications</a>
+            </a>
+        </li>
+        <li class="nav-button">
+            <a href="{{ url_for('canteen.canteen_center') }}">
+                <img src="../static/images/center.png" alt="Personal Center Icon">
+                Personal Center
+            </a>
+        </li>
+    </ul>
+
+</div>
+
+<div class="main-container">
+    <!-- Canteen Staff main content container -->
+    <div class="user-notification-event-container">
+        <!-- User Information Module -->
+        <div class="user-module">
+            <img src="../static/images/profile.png" alt="User Icon" class="user-icon">
+            <div class="user-info">
+                <p class="user-name">{{ user.username }}</p>
+                <p class="user-name">Canteen Staff</p>
+                <p class="user-department">Cafeteria Department</p>
+                <p class="last-login">JS code to fill the time</p>
+            </div>
+            <!-- Canteen-specific stats -->
+            <div class="user-stats">
+                <div class="pending-requests">
+                    <img src="../static/images/email.png" alt="Email Icon">
+                    <span>3 pending menu updates</span>
                 </div>
-                <!-- Canteen-specific stats -->
-                <div class="user-stats">
-                    <div class="pending-requests">
-                        <img src="../static/images/email.png" alt="Email Icon">
-                        <span>3 pending menu updates</span>
-                    </div>
-                    <div class="borrowed-books">
-                        <img src="../static/images/book.png" alt="Books Icon">
-                        <span>8 new feedback messages</span>
-                    </div>
-                </div>
-                <!-- Calendar -->
-                <div class="calendar">
-                    <h3>My Schedule</h3>
-                    <div id="calendar-container"></div>
+                <div class="borrowed-books">
+                    <img src="../static/images/book.png" alt="Books Icon">
+                    <span>8 new feedback messages</span>
                 </div>
             </div>
+            <!-- Calendar -->
+            <div class="calendar">
+                <h3>My Schedule</h3>
+                <div id="calendar-container"></div>
+            </div>
+        </div>
 
-            <!-- Right-side notifications and actions container -->
-            <div class="notification-event-container">
-                <!-- Menu Management Module -->
-                <div class="menu-management-module">
-                    <h2>Manage Menu <a href="#">(More >)</a></h2>
-                    <ul>
-                        <li><strong>Add New Dishes:</strong> Update the menu by adding new dishes for specific dates.</li>
-                        <li><strong>Modify Dish Details:</strong> Update dish availability, ingredients, and categories.</li>
-                    </ul>
-                </div>
+        <!-- Right-side notifications and actions container -->
+        <div class="notification-event-container">
+            <!-- Menu Management Module -->
+            <div class="menu-management-module">
+                <h2>Manage Menu <a href="#">(More >)</a></h2>
+                <ul>
+                    <li><strong>Add New Dishes:</strong> Update the menu by adding new dishes for specific dates.</li>
+                    <li><strong>Modify Dish Details:</strong> Update dish availability, ingredients, and categories.
+                    </li>
+                </ul>
+            </div>
 
-                <!-- Feedback Module -->
-                <div class="feedback-module">
-                    <h2>Recent Feedback <a href="#">(More >)</a></h2>
-                    <ul>
-                        <li><strong>Feedback from John Doe:</strong> Enjoyed today's pasta - 2024-10-22</li>
-                        <li><strong>Feedback from Jane Smith:</strong> Would like more vegetarian options - 2024-10-24</li>
-                    </ul>
-                </div>
+            <!-- Feedback Module -->
+            <div class="feedback-module">
+                <h2>Recent Feedback <a href="#">(More >)</a></h2>
+                <ul>
+                    <li><strong>Feedback from John Doe:</strong> Enjoyed today's pasta - 2024-10-22</li>
+                    <li><strong>Feedback from Jane Smith:</strong> Would like more vegetarian options - 2024-10-24</li>
+                </ul>
             </div>
         </div>
     </div>
+</div>
 
-    <!-- Calendar JS -->
-    <script src="../static/js/calendar.js"></script>
+<!-- Calendar JS -->
+<script src="../static/js/calendar.js"></script>
 </body>
 </html>

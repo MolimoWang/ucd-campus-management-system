@@ -7,6 +7,9 @@
     <link rel="stylesheet" href="../static/css/studentapp.css">
 </head>
 <body>
+<!-- 插入展示信息的模板 -->
+{% include 'show_message.html' %}
+
 <!-- 页头 -->
 <div class="header">
     <div class="logo-container">
@@ -23,7 +26,9 @@
         {% endif %}
     </div>
     <div class="search-bar">
-        <input type="text" placeholder="Search..."/>
+        <label>
+            <input type="text" placeholder="Search..."/>
+        </label>
     </div>
 </div>
 
@@ -32,28 +37,28 @@
 <div class="container">
     <!-- 左侧导航栏 -->
     <div class="sidebar">
-    <img src="{{ url_for('static', filename='images/ucd.png') }}" alt="University Logo" class="sidebar-logo">
-    <ul>
-        <li class="nav-button">
-            <a href="{{ url_for('librarian.librarian_main') }}">
-                <img src="{{ url_for('static', filename='images/home.png') }}" alt="Comprehensive Icon">
-                <a href="#">Comprehensive</a>
-            </a>
-        </li>
-        <li class="nav-button">
-            <a href="{{ url_for('librarian.librarian_app') }}">
-                <img src="{{ url_for('static', filename='images/help.png') }}" alt="Applications Icon">
-                <a href="#">Applications</a>
-            </a>
-        </li>
-        <li class="nav-button">
-            <a href="{{ url_for('librarian.librarian_center') }}">
-                <img src="{{ url_for('static', filename='images/center.png') }}" alt="Personal Center Icon">
-                <a href="#">Personal Center</a>
-            </a>
-        </li>
-    </ul>
-</div>
+        <img src="{{ url_for('static', filename='images/ucd.png') }}" alt="University Logo" class="sidebar-logo">
+        <ul>
+            <li class="nav-button">
+                <a href="{{ url_for('librarian.librarian_main') }}">
+                    <img src="{{ url_for('static', filename='images/home.png') }}" alt="Comprehensive Icon">
+                    <a href="#">Comprehensive</a>
+                </a>
+            </li>
+            <li class="nav-button">
+                <a href="{{ url_for('librarian.librarian_app') }}">
+                    <img src="{{ url_for('static', filename='images/help.png') }}" alt="Applications Icon">
+                    <a href="#">Applications</a>
+                </a>
+            </li>
+            <li class="nav-button">
+                <a href="{{ url_for('librarian.librarian_center') }}">
+                    <img src="{{ url_for('static', filename='images/center.png') }}" alt="Personal Center Icon">
+                    <a href="#">Personal Center</a>
+                </a>
+            </li>
+        </ul>
+    </div>
 
 
     <!-- 应用模块区域 -->

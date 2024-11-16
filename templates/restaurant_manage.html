@@ -6,6 +6,9 @@
     <link rel="stylesheet" href="../static/css/restaurant-management.css">
 </head>
 <body>
+<!-- 插入展示信息的模板 -->
+{% include 'show_message.html' %}
+
 <!-- Header -->
 <div class="header">
     <div class="logo-container">
@@ -53,25 +56,25 @@
         </div>
 
         <!-- Manage Popular dishes -->
-            <div class="management-section">
-                <h2>Manage Popular Dishes</h2>
-                <ul>
-                    <li><a href="#">Add Popular Dishes</a></li>
-                    <li><a href="#">Delete Popular Dishes</a></li>
-                    <li><a href="#">Update Popular Dishes</a></li>
-                </ul>
-            </div>
+        <div class="management-section">
+            <h2>Manage Popular Dishes</h2>
+            <ul>
+                <li><a href="#">Add Popular Dishes</a></li>
+                <li><a href="#">Delete Popular Dishes</a></li>
+                <li><a href="#">Update Popular Dishes</a></li>
+            </ul>
+        </div>
 
-            <!-- Manage Today dishes -->
-            <div class="management-section">
-                <h2>Manage Today Dishes</h2>
-                <ul>
-                    <li><a href="#">Add Today Dishes</a></li>
-                    <li><a href="#">Delete Today Dishes</a></li>
-                    <li><a href="#">Update Today Dishes</a></li>
-                    <li><a href="#">Change Today Dishes</a></li>
-                </ul>
-            </div>
+        <!-- Manage Today dishes -->
+        <div class="management-section">
+            <h2>Manage Today Dishes</h2>
+            <ul>
+                <li><a href="#">Add Today Dishes</a></li>
+                <li><a href="#">Delete Today Dishes</a></li>
+                <li><a href="#">Update Today Dishes</a></li>
+                <li><a href="#">Change Today Dishes</a></li>
+            </ul>
+        </div>
 
     </div>
 </div>

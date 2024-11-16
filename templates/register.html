@@ -8,74 +8,66 @@
 </head>
 <body>
 
-    <!-- 背景图 -->
-    <div class="background-image"></div>
 
-    <!-- 注册表单部分 -->
-    <div class="container">
-        <div class="logo-container">
-            <img src="{{ url_for('static', filename='images/ucd.png') }}" alt="University Logo" class="logo">
-            <span class="uni-name">Amazing University College Dublin</span>
-        </div>
+<!-- 背景图 -->
+<div class="background-image"></div>
 
-        <h2>Student Registration</h2>
-{#        {% with messages = get_flashed_messages() %}#}
-{#            {% if messages %}#}
-{#                <ul>#}
-{#                    {% for message in messages %}#}
-{#                        <li>{{ message }}</li>#}
-{#                    {% endfor %}#}
-{#                </ul>#}
-{#            {% endif %}#}
-{#        {% endwith %}#}
-
-
-       <form method="POST" action="{{ url_for('auth.register') }}">
-                {{ form.hidden_tag() }}
-                <div class="input-group">
-                    <label for="username" >Username:</label>
-                    {{ form.username(class="form-control", placeholder="At least 4 characters") }}
-                    {% if form.username.errors %}
-                        <div class="error">{{ form.username.errors[0] }}</div>
-                    {% endif %}
-                </div>
-                <div class="input-group">
-                    <label for="email">Email:</label>
-                    {{ form.email(class="form-control", placeholder="Enter correct email format") }}
-                    {% if form.email.errors %}
-                        <div class="error">{{ form.email.errors[0] }}</div>
-                    {% endif %}
-                </div>
-                <div class="input-group">
-                    <label for="password">Password:</label>
-                    {{ form.password(class="form-control", placeholder="At least 6 characters") }}
-                    {% if form.password.errors %}
-                        <div class="error">{{ form.password.errors[0] }}</div>
-                    {% endif %}
-                </div>
-                <div class="input-group">
-                    <label for="user_type">User Type:</label>
-                    {{ form.user_type(class="form-control") }}
-                    {% if form.user_type.errors %}
-                        <div class="error">{{ form.user_type.errors[0] }}</div>
-                    {% endif %}
-                </div>
-                <div class="actions">
-                    <button type="submit">Register</button>
-                </div>
-            </form>
-
-
-        <div class="note">
-            <p>Please note: Teachers, librarians, and cafeteria staff should contact the administrator via email: xxxx@example.com for registration.</p>
-        </div>
-
-        <!-- 页脚部分 -->
-        <div class="footer">
-            <p>University of Technology, Beijing</p>
-            <p>Browser supported: Chrome, 360 Browser</p>
-            <p>Group 22: Shuhan Wang, Ruixin Gu, Zitong Wan</p>
-        </div>
+<!-- 注册表单部分 -->
+<div class="container">
+    <div class="logo-container">
+        <img src="{{ url_for('static', filename='images/ucd.png') }}" alt="University Logo" class="logo">
+        <span class="uni-name">Amazing University College Dublin</span>
     </div>
+
+    <h2>Student Registration</h2>
+
+    <form method="POST" action="{{ url_for('auth.register') }}">
+        {{ form.hidden_tag() }}
+        <div class="input-group">
+            <label for="username">Username:</label>
+            {{ form.username(class="form-control", placeholder="At least 4 characters") }}
+            {% if form.username.errors %}
+                <div class="error">{{ form.username.errors[0] }}</div>
+            {% endif %}
+        </div>
+        <div class="input-group">
+            <label for="email">Email:</label>
+            {{ form.email(class="form-control", placeholder="Enter correct email format") }}
+            {% if form.email.errors %}
+                <div class="error">{{ form.email.errors[0] }}</div>
+            {% endif %}
+        </div>
+        <div class="input-group">
+            <label for="password">Password:</label>
+            {{ form.password(class="form-control", placeholder="At least 6 characters") }}
+            {% if form.password.errors %}
+                <div class="error">{{ form.password.errors[0] }}</div>
+            {% endif %}
+        </div>
+        <div class="input-group">
+            <label for="user_type">User Type:</label>
+            {{ form.user_type(class="form-control") }}
+            {% if form.user_type.errors %}
+                <div class="error">{{ form.user_type.errors[0] }}</div>
+            {% endif %}
+        </div>
+        <div class="actions">
+            <button type="submit">Register</button>
+        </div>
+    </form>
+
+
+    <div class="note">
+        <p>Please note: Teachers, librarians, and cafeteria staff should contact the administrator via email:
+            xxxx@example.com for registration.</p>
+    </div>
+
+    <!-- 页脚部分 -->
+    <div class="footer">
+        <p>University of Technology, Beijing</p>
+        <p>Browser supported: Chrome, 360 Browser</p>
+        <p>Group 22: Shuhan Wang, Ruixin Gu, Zitong Wan</p>
+    </div>
+</div>
 </body>
 </html>

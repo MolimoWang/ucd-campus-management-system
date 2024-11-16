@@ -5,11 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Comprehensive Page</title>
     <link rel="stylesheet" href="../static/css/studentmain.css">
+    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.0/main.min.css" rel="stylesheet">
     <!-- FullCalendar JS -->
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.0/main.min.js"></script>
 </head>
 <body>
+<!-- 插入展示信息的模板 -->
+{% include 'show_message.html' %}
+
 <!-- 页头 -->
 <div class="header">
     <div class="logo-container">
@@ -25,7 +29,9 @@
         {% endif %}
     </div>
     <div class="search-bar">
-        <input type="text" placeholder="Search..."/>
+        <label>
+            <input type="text" placeholder="Search..."/>
+        </label>
     </div>
 </div>
 

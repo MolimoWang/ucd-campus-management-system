@@ -7,101 +7,106 @@
     <link rel="stylesheet" href="../static/css/library.css">
 </head>
 <body>
+<!-- 插入展示信息的模板 -->
+{% include 'show_message.html' %}
+
 <!-- 返回按钮 -->
-    <button onclick="window.history.back()" class="back-button">Go Back</button>
-    <!-- 页头 -->
-    <div class="header">
-        <div class="logo-container">
-            <img src="../static/images/ucd.png" alt="University Logo" class="logo">
-            <span class="uni-name">Amazing University College Dublin</span>
-        </div>
-        {% if user %}
-                <span class="user_state">Hello, {{ user.username }}!</span>
-                <a class="user_state" href="{{ url_for('auth.logout') }}">Log Out</a>
-            {% else %}
-                <a class="user_state" href="{{ url_for('auth.login') }}">Log in</a>
-                <a class="user_state" href="{{ url_for('auth.register') }}">Register</a>
-            {% endif %}
+<button onclick="window.history.back()" class="back-button">Go Back</button>
+<!-- 页头 -->
+<div class="header">
+    <div class="logo-container">
+        <img src="../static/images/ucd.png" alt="University Logo" class="logo">
+        <span class="uni-name">Amazing University College Dublin</span>
     </div>
+    {% if user %}
+        <span class="user_state">Hello, {{ user.username }}!</span>
+        <a class="user_state" href="{{ url_for('auth.logout') }}">Log Out</a>
+    {% else %}
+        <a class="user_state" href="{{ url_for('auth.login') }}">Log in</a>
+        <a class="user_state" href="{{ url_for('auth.register') }}">Register</a>
+    {% endif %}
+</div>
 
-    <div class="container">
-        <!-- 搜索功能 -->
-        <div class="search-bar">
+<div class="container">
+    <!-- 搜索功能 -->
+    <div class="search-bar">
+        <label>
             <input type="text" placeholder="Search for books or exams..." class="search-input">
-            <button class="search-btn">Search</button>
-        </div>
+        </label>
+        <button class="search-btn">Search</button>
+    </div>
 
-        <!-- 包含图书类型和试卷的框 -->
-        <div class="category-wrapper">
-            <div class="category-section">
-                <!-- 图书类 -->
-                <div class="category books">
-                    <h2>Books</h2>
-                    <ul>
-                        <li><a href="#">Fiction</a></li>
-                        <li><a href="#">Science</a></li>
-                        <li><a href="#">Mathematics</a></li>
-                        <li><a href="#">History</a></li>
-                        <li><a href="#">Philosophy</a></li>
-                        <li><a href="#">Biography</a></li>
-                        <li><a href="#">Technology</a></li>
-                        <li><a href="#">Art</a></li>
-                        <li><a href="#">Medicine</a></li>
-                        <li><a href="#">Engineering</a></li>
-                    </ul>
-                </div>
-
-                <!-- 分割线 -->
-                <div class="divider"></div>
-
-                <!-- 历年考试试卷 -->
-                <div class="category exams">
-                    <h2>Past Exam Papers</h2>
-                    <ul>
-                        <li><a href="#">COMP3019J - Introduction to Web Application</a></li>
-                        <li><a href="#">COMP3008J - Distributed Systems</a></li>
-                        <li><a href="#">COMP3013J - Object-Oriented Design</a></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-
-        <!-- 所有的书的列表和考试列表 -->
-        <div class="content-lists">
-            <!-- 所有的书的列表 -->
-            <div class="book-list">
-                <h2>Book List</h2>
+    <!-- 包含图书类型和试卷的框 -->
+    <div class="category-wrapper">
+        <div class="category-section">
+            <!-- 图书类 -->
+            <div class="category books">
+                <h2>Books</h2>
                 <ul>
-                    <li><a href="#">The Great Gatsby</a></li>
-                    <li><a href="#">A Brief History of Time</a></li>
-                    <li><a href="#">The Art of Computer Programming</a></li>
-                    <li><a href="#">To Kill a Mockingbird</a></li>
-                    <li><a href="#">The Selfish Gene</a></li>
-                    <li><a href="#">Introduction to Algorithms</a></li>
-                    <li><a href="#">Pride and Prejudice</a></li>
-                    <li><a href="#">The Catcher in the Rye</a></li>
-                    <li><a href="#">1984</a></li>
-                    <li><a href="#">The Lord of the Rings</a></li>
+                    <li><a href="#">Fiction</a></li>
+                    <li><a href="#">Science</a></li>
+                    <li><a href="#">Mathematics</a></li>
+                    <li><a href="#">History</a></li>
+                    <li><a href="#">Philosophy</a></li>
+                    <li><a href="#">Biography</a></li>
+                    <li><a href="#">Technology</a></li>
+                    <li><a href="#">Art</a></li>
+                    <li><a href="#">Medicine</a></li>
+                    <li><a href="#">Engineering</a></li>
                 </ul>
             </div>
 
-            <!-- 所有科目试卷列表 -->
-            <div class="exam-list">
-                <h2>Exam Papers</h2>
+            <!-- 分割线 -->
+            <div class="divider"></div>
+
+            <!-- 历年考试试卷 -->
+            <div class="category exams">
+                <h2>Past Exam Papers</h2>
                 <ul>
-                    <li><a href="#">COMP3019J - Introduction to Web Application 2023-2024 Final Exam</a></li>
-                    <li><a href="#">COMP3019J - Introduction to Web Application 2022-2023 Final Exam</a></li>
-                    <li><a href="#">COMP3019J - Introduction to Web Application 2021-2022 Final Exam</a></li>
-                    <li><a href="#">COMP3019J - Introduction to Web Application 2020-2021 Final Exam</a></li>
-                    <li><a href="#">COMP3019J - Introduction to Web Application 2019-2020 Final Exam</a></li>
-                    <li><a href="#">COMP3019J - Introduction to Web Application 2018-2019 Final Exam</a></li>
-                    <li><a href="#">COMP3019J - Introduction to Web Application 2017-2018 Final Exam</a></li>
-                    <li><a href="#">COMP3019J - Introduction to Web Application 2016-2017 Final Exam</a></li>
-                    <li><a href="#">COMP3019J - Introduction to Web Application 2015-2016 Final Exam</a></li>
-                    <li><a href="#">COMP3019J - Introduction to Web Application 2014-2015 Final Exam</a></li>
+                    <li><a href="#">COMP3019J - Introduction to Web Application</a></li>
+                    <li><a href="#">COMP3008J - Distributed Systems</a></li>
+                    <li><a href="#">COMP3013J - Object-Oriented Design</a></li>
                 </ul>
             </div>
         </div>
     </div>
+
+    <!-- 所有的书的列表和考试列表 -->
+    <div class="content-lists">
+        <!-- 所有的书的列表 -->
+        <div class="book-list">
+            <h2>Book List</h2>
+            <ul>
+                <li><a href="#">The Great Gatsby</a></li>
+                <li><a href="#">A Brief History of Time</a></li>
+                <li><a href="#">The Art of Computer Programming</a></li>
+                <li><a href="#">To Kill a Mockingbird</a></li>
+                <li><a href="#">The Selfish Gene</a></li>
+                <li><a href="#">Introduction to Algorithms</a></li>
+                <li><a href="#">Pride and Prejudice</a></li>
+                <li><a href="#">The Catcher in the Rye</a></li>
+                <li><a href="#">1984</a></li>
+                <li><a href="#">The Lord of the Rings</a></li>
+            </ul>
+        </div>
+
+        <!-- 所有科目试卷列表 -->
+        <div class="exam-list">
+            <h2>Exam Papers</h2>
+            <ul>
+                <li><a href="#">COMP3019J - Introduction to Web Application 2023-2024 Final Exam</a></li>
+                <li><a href="#">COMP3019J - Introduction to Web Application 2022-2023 Final Exam</a></li>
+                <li><a href="#">COMP3019J - Introduction to Web Application 2021-2022 Final Exam</a></li>
+                <li><a href="#">COMP3019J - Introduction to Web Application 2020-2021 Final Exam</a></li>
+                <li><a href="#">COMP3019J - Introduction to Web Application 2019-2020 Final Exam</a></li>
+                <li><a href="#">COMP3019J - Introduction to Web Application 2018-2019 Final Exam</a></li>
+                <li><a href="#">COMP3019J - Introduction to Web Application 2017-2018 Final Exam</a></li>
+                <li><a href="#">COMP3019J - Introduction to Web Application 2016-2017 Final Exam</a></li>
+                <li><a href="#">COMP3019J - Introduction to Web Application 2015-2016 Final Exam</a></li>
+                <li><a href="#">COMP3019J - Introduction to Web Application 2014-2015 Final Exam</a></li>
+            </ul>
+        </div>
+    </div>
+</div>
 </body>
 </html>

@@ -146,7 +146,6 @@ def delete_user(user_id):
 
     # 检查当前删除的是否是管理员本人
     if user.id == session.get('user_id') and session.get('user_role') == 'administrator':
-        print(777)
         # 注销管理员的会话，让管理员飞起来
         print("Admin is attempting to delete their own account. Deletion not allowed.")
         flash("You cannot delete your own account.", "danger")
