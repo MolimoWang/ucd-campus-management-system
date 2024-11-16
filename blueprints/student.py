@@ -1,7 +1,7 @@
 from flask import Blueprint, session, flash, redirect, url_for, render_template
 
 from models import *
-
+from datetime import datetime
 bp = Blueprint("student", __name__, url_prefix="/student_main")
 
 @bp.route('/')
@@ -65,5 +65,6 @@ def events():
         flash("Access restricted to students only.")
         return redirect(url_for('auth.login'))
 
-    user = User.query.get(session['user_id'])
-    return render_template('event.html', user=user)
+    all_events = Event.query.order_by(Event.start_time).all()  # 获取所有事件
+    now = datetime.utcnow()  # 当前时间
+    return render_template('event.html', user=User.query.get(session['user_id']), events=all_events, now=now)

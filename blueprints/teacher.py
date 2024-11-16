@@ -1,5 +1,8 @@
-from flask import Blueprint, session, flash, redirect, url_for, render_template
+from flask import Blueprint, session, flash, redirect, url_for, render_template, request
 
+
+from flask import Blueprint, session, flash, redirect, url_for, render_template
+from datetime import datetime
 from models import *
 
 bp = Blueprint("teacher", __name__, url_prefix="/teacher_main")
@@ -54,11 +57,43 @@ def dining():
 
 
 
+
 @bp.route('/events')
 def events():
+    if 'user_id' not in session or session.get('user_role') not in ['teacher', 'student']:
+        flash("Access restricted.")
+        return redirect(url_for('auth.login'))
+
+    all_events = Event.query.order_by(Event.start_time).all()  # 查询所有事件
+    now = datetime.utcnow()  # 获取当前时间
+    return render_template('event.html', user=User.query.get(session['user_id']), events=all_events, now=now)
+
+@bp.route('/add_event', methods=['GET', 'POST'])
+def add_event():
     if 'user_id' not in session or session.get('user_role') != 'teacher':
         flash("Access restricted to teachers only.")
         return redirect(url_for('auth.login'))
 
-    user = User.query.get(session['user_id'])
-    return render_template('event.html', user=user)
+    if request.method == 'POST':  # 确保这里使用 Flask 的 request
+        title = request.form['title']
+        location = request.form['location']
+        start_time = request.form['start_time']
+        end_time = request.form['end_time']
+        description = request.form['description']
+
+        # 保存到数据库
+        new_event = Event(
+            title=title,
+            location=location,
+            start_time=start_time,
+            end_time=end_time,
+            description=description,
+            created_by=session['user_id']
+        )
+        db.session.add(new_event)
+        db.session.commit()
+        flash("Event added successfully!")
+        return redirect(url_for('teacher.events'))
+
+    return render_template('add_event.html', user=User.query.get(session['user_id']))
+
