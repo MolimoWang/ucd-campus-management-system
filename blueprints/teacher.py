@@ -33,3 +33,32 @@ def teacher_center():
 
     user = User.query.get(session['user_id'])
     return render_template('teacher_personal_center.html', user=user)
+
+@bp.route('/library')
+def library():
+    if 'user_id' not in session or session.get('user_role') != 'teacher':
+        flash("Access restricted to teachers only.")
+        return redirect(url_for('auth.login'))
+
+    user = User.query.get(session['user_id'])
+    return render_template('library.html', user=user)
+
+@bp.route('/dining')
+def dining():
+    if 'user_id' not in session or session.get('user_role') != 'teacher':
+        flash("Access restricted to teachers only.")
+        return redirect(url_for('auth.login'))
+
+    user = User.query.get(session['user_id'])
+    return render_template('restaurant.html', user=user)
+
+
+
+@bp.route('/events')
+def events():
+    if 'user_id' not in session or session.get('user_role') != 'teacher':
+        flash("Access restricted to teachers only.")
+        return redirect(url_for('auth.login'))
+
+    user = User.query.get(session['user_id'])
+    return render_template('event.html', user=user)
