@@ -164,3 +164,29 @@ h2 {
     color: red;
     font-size: 0.9em;
 }
+.btn {
+    display: inline-block;
+    padding: 10px 15px;
+    text-align: center;
+    font-size: 1em;
+    color: white;
+    background-color: #007bff; /* 蓝色按钮 */
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.btn:hover {
+    background-color: #0056b3; /* 深蓝色 */
+}
+
+.btn-secondary {
+ font-size: 0.8em;
+    background-color: #6c757d; /* 灰色按钮 */
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268; /* 深灰色 */
+}

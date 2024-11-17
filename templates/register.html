@@ -51,9 +51,13 @@
                 <div class="error">{{ form.user_type.errors[0] }}</div>
             {% endif %}
         </div>
-        <div class="actions">
-            <button type="submit">Register</button>
-        </div>
+    <div class="actions">
+    <button type="submit" class="btn">Register</button>
+    <a href="{{ url_for('auth.login') }}" class="btn btn-secondary">Back to Login</a>
+</div>
+
+
+
     </form>
 
 

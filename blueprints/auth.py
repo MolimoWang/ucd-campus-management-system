@@ -16,19 +16,6 @@ def base():
 
 @bp.route("/login", methods=['GET', 'POST'])
 def login():
-    if 'user_id' in session:
-        flash('You are already logged in.')
-
-        # 根据用户角色跳转到对应的主页
-        role_redirects = {
-            'student': 'student.student_main',
-            'teacher': 'teacher.teacher_main',
-            'librarian': 'librarian.librarian_main',
-            'canteen': 'canteen.canteen_main',
-            'administrator': 'admin.admin_main'
-        }
-        return redirect(url_for(role_redirects.get(session.get('user_role'))))
-
     form = LoginForm()
 
     if form.validate():
@@ -51,9 +38,10 @@ def login():
                     'teacher': 'teacher.teacher_main',
                     'librarian': 'librarian.librarian_main',
                     'canteen': 'canteen.canteen_main',
-                    'administrator': 'admin.admin_main'
+                    'administrator': 'admin.admin_main',
+
                 }
-                return redirect(url_for(role_redirects.get(session.get('user_role'))))
+                return redirect(url_for(role_redirects.get(session.get('user_role'), 'auth.login')))
             else:
                 flash('Invalid email or password.', 'error')  # 密码错误，显示错误消息
         else:
@@ -114,6 +102,13 @@ def register():
 
             print(form.errors)
             return render_template('register.html', form=form)
+@bp.route("/guest_login")
+def guest_login():
+    # 设置游客身份
+    session['user_id'] = None  # 不设置用户ID
+    session['user_role'] = None  # 游客角色
+    flash('You are now logged in as a Guest.')
+    return redirect(url_for('student.student_main'))  # 重用学生主页面
 
 @bp.route("/logout")
 def logout():

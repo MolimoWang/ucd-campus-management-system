@@ -68,9 +68,21 @@
         <div class="user-module">
             <img src="{{ url_for('static', filename='images/profile.png') }}" alt="User Icon" class="user-icon">
             <div class="user-info">
-                <p class="user-name">{{ user.username }}</p>
-                <p class="user-department">Department: {{ student.department or 'Not specified' }}</p>
-                <p class="last-login">Last login: {{ user.last_login_time }}</p>
+                {% if user %}
+            <p class="user-name">{{ user.username }}</p>
+            <p class="user-department">
+                {% if student %}
+                    Department: {{ student.department or 'Not specified' }}
+                {% else %}
+                    Department: Not available for guests
+                {% endif %}
+            </p>
+            <p class="last-login">Last login: {{ user.last_login_time }}</p>
+        {% else %}
+            <h2>Welcome, Guest!</h2>
+            <p>You are viewing this page as a guest. Some features may be unavailable.</p>
+        {% endif %}
+
             </div>
             <div class="user-stats">
                 <div class="book-stats">
