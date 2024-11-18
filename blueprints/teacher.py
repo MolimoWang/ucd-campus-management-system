@@ -1,5 +1,4 @@
 from flask import Blueprint, session, flash, redirect, url_for, render_template, request
-from flask import Blueprint, session, flash, redirect, url_for, render_template
 from datetime import datetime
 from models import *
 from decorators import teacher_check

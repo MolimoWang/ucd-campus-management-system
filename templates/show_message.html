@@ -1,11 +1,11 @@
 <link rel="stylesheet" href="../static/css/show-message.css">
 <script src="../static/js/show_message.js"></script>
 
-<!-- 处理 Flash 消息和显示模态框 -->
+<!-- Processing Flash messages and displaying modal boxes -->
 
 {% with messages = get_flashed_messages() %}
     {% if messages %}
-        <!-- 模态框 -->
+        <!-- Modal box -->
         <div class="modal fade" id="flashModal" tabindex="-1" aria-labelledby="flashModalLabel" aria-hidden="true">
             <div class="modal-dialog">
                 <div class="modal-content">
@@ -14,7 +14,7 @@
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                        {{ messages[0] }} <!-- 显示 Flash 消息 -->
+                        {{ messages[0] }} <!-- Display Flash messages -->
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>

@@ -7,10 +7,10 @@
     <link rel="stylesheet" href="../static/css/studentapp.css">
 </head>
 <body>
-<!-- 插入展示信息的模板 -->
+<!-- Insert template for displaying information -->
 {% include 'show_message.html' %}
 
-<!-- 页头 -->
+<!-- Page header -->
 <div class="header">
     <div class="logo-container">
 
@@ -30,14 +30,11 @@
     </div>
 </div>
 
-
-<!-- 主容器 -->
+<!-- Main container -->
 <div class="container">
-    <!-- 左侧导航栏 -->
+    <!-- Left navigation bar -->
     <div class="sidebar">
-
         <img src="{{ url_for('static', filename='images/ucd.png') }}" alt="University Logo" class="sidebar-logo">
-
         <ul>
             <li class="nav-button">
                 <a href="{{ url_for('canteen.canteen_main') }}">
@@ -60,38 +57,36 @@
         </ul>
     </div>
 
-    <!-- 应用模块区域 -->
+    <!-- Application module area -->
     <div class="apps-section">
         <div class="apps-title">All Applications:</div>
         <div class="apps-container">
-    <div class="app-box">
-        <a href="{{ url_for('canteen.library') }}">
-            <img src="../static/images/book.png" alt="Library Icon">
-            <span>Library</span>
-        </a>
+            <div class="app-box">
+                <a href="{{ url_for('canteen.library') }}">
+                    <img src="../static/images/book.png" alt="Library Icon">
+                    <span>Library</span>
+                </a>
+            </div>
+            <div class="app-box">
+                <a href="https://mail.google.com/" target="_blank">
+                    <img src="../static/images/email.png" alt="Email Icon">
+                    <span>Email</span>
+                </a>
+            </div>
+            <div class="app-box">
+                <a href="{{ url_for('canteen.dining') }}">
+                    <img src="../static/images/dining.png" alt="Dining Icon">
+                    <span>Dining</span>
+                </a>
+            </div>
+            <div class="app-box">
+                <a href="{{ url_for('canteen.events') }}">
+                    <img src="../static/images/event.png" alt="Events Icon">
+                    <span>Events</span>
+                </a>
+            </div>
+        </div>
     </div>
-    <div class="app-box">
-        <a href="https://mail.google.com/" target="_blank">
-            <img src="../static/images/email.png" alt="Email Icon">
-            <span>Email</span>
-        </a>
-    </div>
-    <div class="app-box">
-        <a href="{{ url_for('canteen.dining') }}">
-            <img src="../static/images/dining.png" alt="Dining Icon">
-            <span>Dining</span>
-        </a>
-    </div>
-    <div class="app-box">
-        <a href="{{ url_for('canteen.events') }}">
-            <img src="../static/images/event.png" alt="Events Icon">
-            <span>Events</span>
-        </a>
-    </div>
-</div>
-
-    </div>
-
 </div>
 </body>
 </html>

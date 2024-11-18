@@ -10,10 +10,10 @@
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.0/main.min.js"></script>
 </head>
 <body>
-<!-- 插入展示信息的模板 -->
+<!-- Insert template for displaying information -->
 {% include 'show_message.html' %}
 
-<!-- 页头 -->
+<!-- Page header -->
 <div class="header">
     <div class="logo-container">
 
@@ -36,7 +36,7 @@
 </div>
 
 <div class="main-container">
-    <!-- 左侧导航栏 -->
+    <!-- Left navigation bar -->
     <div class="sidebar">
         <img src="{{ url_for('static', filename='images/ucd.png') }}" alt="University Logo" class="sidebar-logo">
         <ul>
@@ -62,9 +62,9 @@
     </div>
 
 
-    <!-- 用户和通知栏、活动栏容器 -->
+    <!-- User and notification bar, activity bar container -->
     <div class="user-notification-event-container">
-        <!-- 用户模块 -->
+        <!-- User module -->
         <div class="user-module">
             <img src="../static/images/profile.png" alt="User Icon" class="user-icon">
             <div class="user-info">
@@ -83,16 +83,16 @@
                     <span>0 unread emails</span>
                 </div>
             </div>
-            <!-- 日历 -->
+            <!-- Calendar -->
             <div class="calendar">
                 <h3>My Schedule</h3>
                 <div id="calendar-container"></div>
             </div>
         </div>
 
-        <!-- 右侧通知栏和活动栏 -->
+        <!-- Right notification bar and activity bar -->
         <div class="notification-event-container">
-            <!-- 通知栏 -->
+            <!-- Notification bar -->
             <div class="notification-module">
                 <h2>Notifications <a href="#">(More >)</a></h2>
                 <ul>
@@ -101,7 +101,7 @@
                 </ul>
             </div>
 
-            <!-- 活动栏 -->
+            <!-- Activity Bar -->
             <div class="event-module">
                 <h2>Campus Events <a href="#">(More >)</a></h2>
                 <ul>
@@ -115,7 +115,7 @@
     </div>
 </div>
 
-<!-- 添加日历功能的脚本 -->
+<!-- Script for adding calendar function -->
 <script src="../static/js/calendar.js"></script>
 </body>
 </html>
