@@ -64,23 +64,32 @@
     <div class="apps-section">
         <div class="apps-title">All Applications:</div>
         <div class="apps-container">
-            <div class="app-box">
-                <img src="../static/images/book.png" alt="Library Icon">
-                <span>Library</span>
-            </div>
-            <div class="app-box">
-                <img src="../static/images/email.png" alt="Email Icon">
-                <span>Email</span>
-            </div>
-            <div class="app-box">
-                <img src="../static/images/dining.png" alt="Dining Icon">
-                <span>Dining</span>
-            </div>
-            <div class="app-box">
-                <img src="../static/images/event.png" alt="Events Icon">
-                <span>Events</span>
-            </div>
-        </div>
+    <div class="app-box">
+        <a href="{{ url_for('canteen.library') }}">
+            <img src="../static/images/book.png" alt="Library Icon">
+            <span>Library</span>
+        </a>
+    </div>
+    <div class="app-box">
+        <a href="https://mail.google.com/" target="_blank">
+            <img src="../static/images/email.png" alt="Email Icon">
+            <span>Email</span>
+        </a>
+    </div>
+    <div class="app-box">
+        <a href="{{ url_for('canteen.dining') }}">
+            <img src="../static/images/dining.png" alt="Dining Icon">
+            <span>Dining</span>
+        </a>
+    </div>
+    <div class="app-box">
+        <a href="{{ url_for('canteen.events') }}">
+            <img src="../static/images/event.png" alt="Events Icon">
+            <span>Events</span>
+        </a>
+    </div>
+</div>
+
     </div>
 
 </div>

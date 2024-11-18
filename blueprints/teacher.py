@@ -68,6 +68,8 @@ def events():
     now = datetime.utcnow()  # 获取当前时间
     return render_template('event.html', user=User.query.get(session['user_id']), events=all_events, now=now)
 
+
+
 @bp.route('/add_event', methods=['GET', 'POST'])
 def add_event():
     if 'user_id' not in session or session.get('user_role') != 'teacher':
