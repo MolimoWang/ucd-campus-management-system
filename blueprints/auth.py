@@ -9,6 +9,7 @@ bp = Blueprint("auth", __name__, url_prefix="/")
 
 @bp.route('/')
 def base():
+    session.pop('_flashes', None)
     return redirect(url_for('auth.login'))
 
 # GET: 从服务器上获取数据
@@ -38,7 +39,7 @@ def login():
                     'teacher': 'teacher.teacher_main',
                     'librarian': 'librarian.librarian_main',
                     'canteen': 'canteen.canteen_main',
-                    'administrator': 'admin.admin_main',
+                    'administrator': 'administrator.administrator_main',
 
                 }
                 return redirect(url_for(role_redirects.get(session.get('user_role'), 'auth.login')))

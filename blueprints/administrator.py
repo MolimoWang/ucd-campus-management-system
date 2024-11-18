@@ -1,16 +1,14 @@
 from flask import Blueprint, session, flash, redirect, url_for, render_template, jsonify
 
 from models import *
+from decorators import admin_check
 
-bp = Blueprint("admin", __name__, url_prefix="/admin_main")
+bp = Blueprint("administrator", __name__, url_prefix="/administrator_main")
 
 @bp.route('/')
-def admin_main():
+@admin_check
+def administrator_main():
     # 这里是把除了admin以外的人员拦截,但应该是还有游客访问,后面还需要调整
-    if 'user_id' not in session or session.get('user_role') != 'administrator':
-        flash("Access restricted to administrators only.")
-        return redirect(url_for('auth.login'))
-
     user = User.query.get(session['user_id'])
     return render_template('account_manage_admin.html', user=user)
 
@@ -140,9 +138,6 @@ def get_canteens():
 @bp.route('users/<int:user_id>', methods=['DELETE'])
 def delete_user(user_id):
     user = User.query.get_or_404(user_id)
-    print(user.id)
-    print(session.get('user_id'))
-    print(session)
 
     # 检查当前删除的是否是管理员本人
     if user.id == session.get('user_id') and session.get('user_role') == 'administrator':

@@ -6,11 +6,10 @@ from exts import db
 from models import *
 from werkzeug.security import generate_password_hash, check_password_hash
 from blueprints.forms import RegisterForm, LoginForm
-from utils import login_required
 from flask_migrate import Migrate
 
 from blueprints.auth import bp as auth_bp
-from blueprints.admin import bp as admin_bp
+from blueprints.administrator import bp as admin_bp
 from blueprints.canteen import bp as canteen_bp
 from blueprints.librarian import bp as librarian_bp
 from blueprints.student import bp as student_bp

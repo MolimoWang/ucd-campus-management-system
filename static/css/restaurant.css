@@ -256,8 +256,8 @@ a {
     cursor: pointer;
     margin: 10px;
     position: fixed; /* 固定位置 */
-    top: 120px;
-    left: 90px; /* 距离左侧 20px */
+    top: 180px;
+    left: 120px; /* 距离左侧 20px */
     z-index: 100; /* 确保按钮在其他元素之上 */
 }
 
