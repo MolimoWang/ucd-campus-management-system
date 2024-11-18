@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <title>Add Event</title>
-    <link rel="stylesheet" href="../static/css/event.css">
+    <link rel="stylesheet" href="../static/css/add_event.css">
 </head>
 <body>
     <h1>Add a New Event</h1>
-    <form method="post" action="{{ url_for('teacher.add_event') }}">
+    <form method="post" action="{{ url_for('teacher.add_event') }}" >
         <label for="title">Event Title:</label>
         <input type="text" name="title" id="title" required><br><br>
 
@@ -25,5 +25,9 @@
 
         <button type="submit">Add Event</button>
     </form>
+    <script>
+        document.documentElement.lang = "en"; // 确保整个页面的语言为英文
+    </script>
+
 </body>
 </html>
