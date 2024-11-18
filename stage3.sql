@@ -11,7 +11,7 @@
  Target Server Version : 80036 (8.0.36)
  File Encoding         : 65001
 
- Date: 13/11/2024 16:58:17
+ Date: 18/11/2024 23:33:13
 */
 
 SET NAMES utf8mb4;
@@ -118,11 +118,14 @@ CREATE TABLE `event`  (
   PRIMARY KEY (`id`) USING BTREE,
   INDEX `created_by`(`created_by` ASC) USING BTREE,
   CONSTRAINT `event_ibfk_1` FOREIGN KEY (`created_by`) REFERENCES `user` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT
-) ENGINE = InnoDB CHARACTER SET = utf8mb3 COLLATE = utf8mb3_general_ci ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 4 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of event
 -- ----------------------------
+INSERT INTO `event` VALUES (1, 'ACK spoofing', '111111', '2024-11-16 23:28:00', '2024-11-29 23:28:00', '1111', 22);
+INSERT INTO `event` VALUES (2, 'Deadline-aware TCP congestion con trol for video streaming services', 'NOWAY', '2024-11-18 23:31:00', '2024-11-20 23:31:00', 'HELLO!', 23);
+INSERT INTO `event` VALUES (3, 'past', 'NOWAY', '2024-11-01 23:32:00', '2024-11-03 23:32:00', 'i am past event', 23);
 
 -- ----------------------------
 -- Table structure for event_participants
@@ -165,7 +168,7 @@ CREATE TABLE `returning_record`  (
 -- Table structure for student
 -- ----------------------------
 DROP TABLE IF EXISTS `student`;
-CREATE TABLE `student` (
+CREATE TABLE `student`  (
   `id` int NOT NULL,
   `timetable` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL,
   `dorm` varchar(100) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL,
@@ -177,13 +180,13 @@ CREATE TABLE `student` (
 -- ----------------------------
 -- Records of student
 -- ----------------------------
-INSERT INTO `student` VALUES (2, '', '', 'null');
+INSERT INTO `student` VALUES (11, '', '', 'null');
 
 -- ----------------------------
 -- Table structure for teacher
 -- ----------------------------
 DROP TABLE IF EXISTS `teacher`;
-CREATE TABLE `teacher` (
+CREATE TABLE `teacher`  (
   `id` int NOT NULL,
   `office_location` varchar(100) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL,
   `office_hours` varchar(100) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL DEFAULT NULL,
@@ -192,11 +195,16 @@ CREATE TABLE `teacher` (
   PRIMARY KEY (`id`) USING BTREE,
   CONSTRAINT `teacher_ibfk_1` FOREIGN KEY (`id`) REFERENCES `user` (`id`) ON DELETE CASCADE ON UPDATE RESTRICT
 ) ENGINE = InnoDB CHARACTER SET = utf8mb3 COLLATE = utf8mb3_general_ci ROW_FORMAT = DYNAMIC;
+
 -- ----------------------------
 -- Records of teacher
 -- ----------------------------
-INSERT INTO `teacher` VALUES (4, NULL, NULL, NULL, 'null');
 INSERT INTO `teacher` VALUES (6, NULL, NULL, NULL, 'null');
+INSERT INTO `teacher` VALUES (12, NULL, NULL, NULL, 'null');
+INSERT INTO `teacher` VALUES (17, NULL, NULL, NULL, 'null');
+INSERT INTO `teacher` VALUES (18, NULL, NULL, NULL, 'null');
+INSERT INTO `teacher` VALUES (22, NULL, NULL, NULL, 'null');
+INSERT INTO `teacher` VALUES (23, NULL, NULL, NULL, 'null');
 
 -- ----------------------------
 -- Table structure for user
@@ -211,19 +219,26 @@ CREATE TABLE `user`  (
   `created_at` datetime NULL DEFAULT NULL,
   PRIMARY KEY (`id`) USING BTREE,
   UNIQUE INDEX `email`(`email` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 11 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_general_ci ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 24 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of user
 -- ----------------------------
--- 用代码生成数据库里面的数据
-INSERT INTO `user` VALUES (2, 'RuiGuxin', '22@183.com', 'scrypt:32768:8:1$iNon9EUy0buNliEG$6ce047822c9cdaca0a86af06d5b6b2de3e0c6d273ea21ba0a9b036428ecbad65ef59c1888f360719f54295c559e10282ec20837661cd6984dad13554c6a724ea', 'student', '2024-11-13 03:04:10');
 INSERT INTO `user` VALUES (3, 'XinRuixin', 'wbudaoa@163.com', 'scrypt:32768:8:1$IFaoOQ9TG7kwnMkT$eebe599d14ca3cfc81ea0bec8cbdc25b13b08d3ef5a58e938a16bb055dff9bd0cc50677bf8682540ac8d8e7c4732c47df53cf9b53efddeb9fdd6fd45df059e98', 'teacher', '2024-11-13 03:04:36');
-INSERT INTO `user` VALUES (4, '11111', '12@153.com', 'scrypt:32768:8:1$JPm2rCt4BNbL41LN$fa6e11aea09c3aa4fad5e2a259dfa0a64885a428b61dfe79b19766a5563b74994b66126b8c39d11227671cb6825597627c61135eb099cbf5699ebcb7b61a8c7a', 'teacher', '2024-11-13 04:20:28');
 INSERT INTO `user` VALUES (6, 'WangShuahan', 'WangShuahan@163.com', 'scrypt:32768:8:1$H7Qj0CZWoZeLFVKh$d04a0f596a40c8d0796ebf2479252078592da276625d6ef1dfa6eab6f68a2d4dc8825afea3aa2494f9d42780c417bade52347dd44b18d360f376e39c10f7eb5e', 'teacher', '2024-11-13 08:49:33');
-INSERT INTO `user` VALUES (7, 'GuDuiXin', 'guduixin@163.com', 'scrypt:32768:8:1$ti6FquIu4h20L8H0$31acdb74a05f86704744e3dff563a24ab6d528504f762d5693b1f9649ed4e9cc251bff6265c7d404389b0cb7eb22b86645da31209a892323038d3f4434ea788b', 'administrator', '2024-11-13 08:49:56');
-INSERT INTO `user` VALUES (8, 'WangZiton', 'Wangziton@163.com', 'scrypt:32768:8:1$RPkhn5QzBWEtz3ny$a2fea1eace90cc532fc6117a14d39a820168c13a9db65de4ab3db82a42e8644be4dec6ffa80b0579e4b8462811f944f91a349c4013a9350bcb9e6ff3fff9dc93', 'canteen', '2024-11-13 08:50:15');
-INSERT INTO `user` VALUES (9, 'WanZize', 'wanzize@163.com', 'scrypt:32768:8:1$zkrPH5XzcQJzYPaW$b52ba7bc63b289aef42accb08ae40474efc8e02f335dabdaa08a7fbfb243c5260e42acdaa2c0276a637f8972c8f17204ad9fd2b60ff714a869ba4a83b59a4223', 'librarian', '2024-11-13 08:50:50');
 INSERT INTO `user` VALUES (10, 'gudiuxin', 'gudiuxin@163.com', 'scrypt:32768:8:1$bISgcGHF5DVPmBDz$0528ac716d7371aae230f7327bf235d629637700581dc38729bbb195b92e19780526f23da4954dadc1965591aafbf5ccf7ae1629e5e114d6b33ee8a93dc768e2', 'administrator', '2024-11-13 08:51:15');
+INSERT INTO `user` VALUES (11, 'ruixin', 'ruixin@163.com', 'scrypt:32768:8:1$3YlXwmt6zUnIlkG8$3efbc6ec35ea4306db6a0c455a6abed4be39a7c1bdc49955422c72640f118033d562eac730a8ae7535b3be16350a36458e2383740cb80caa3bf58f469647ac5b', 'student', '2024-11-18 14:36:22');
+INSERT INTO `user` VALUES (12, 'shuhan', 'shuhan@163.com', 'scrypt:32768:8:1$T3d6xtG6Cf6jWQ01$336e651fadb85f30910a9da97110a471c08162d9cd39795674b8ac6810a4c3249c19b65caa48d63dfab62f5316d7d6938041a4e2efb3f21e9f592b4011698752', 'teacher', '2024-11-18 14:37:09');
+INSERT INTO `user` VALUES (13, 'zitong', 'zitong@163.com', 'scrypt:32768:8:1$V1wq2yMjSynkhsWX$821adf3d02c650cfd01f3bf7dc6b6126e9cefade64e5ace93e31aba5e3102fa4d7b72a21d2e01eec2bbb7c62b539fe929e0ea5f542b5264b11110093d92ec738', 'librarian', '2024-11-18 14:42:39');
+INSERT INTO `user` VALUES (14, 'ruixinxin', 'ruixinxin@163.com', 'scrypt:32768:8:1$MuuAThGnzF2kaxrr$a14e31f1a1deaa3d59443638e778938341aa18611e6d509075eb6a41e0fb6cbf23362b60d60942b4387c50fee8b800fe05ae67f27896ece2f3ae53a17bbea25f', 'administrator', '2024-11-18 14:44:56');
+INSERT INTO `user` VALUES (15, '12222', '1231@123.com', 'scrypt:32768:8:1$J0dMC1pQdoGtjwVM$a30f03ded374472e6353f3ad63ef273075a0d0f00b98eaf29e87b7be1d362b7dfe1b52e5edbdf3e202c72b8d5ebb731512059c4cae25f92d32a6e4849d289d55', 'canteen', '2024-11-18 14:46:34');
+INSERT INTO `user` VALUES (16, 'ruiruir', 'ruirui@163.com', 'scrypt:32768:8:1$VGRmA3lceE03NV9E$552e89dce398b57ed22a7b5e70c42942adc602ed88346d9602b59546ce05eb0157c97c59d639f74901ed715d9e64d7fede9e6e217c06a6f5cfc839682d3bc9dd', 'librarian', '2024-11-18 14:47:38');
+INSERT INTO `user` VALUES (17, '123333', '123333@163.com', 'scrypt:32768:8:1$irZWk5tHkODseWmq$6fc8a3a5ca9330aaad3c8775613a253af6da02b47ee854b2a93500cbdd5f7d1a4dec2486ce181a7f9d689845f3f36b6a300d024298f5f98a6156faa1fb88e3e0', 'teacher', '2024-11-18 14:48:41');
+INSERT INTO `user` VALUES (18, '22222', '22222@163.com', 'scrypt:32768:8:1$xFowcWROAEAFsbY5$5ee95b7dc4a796d6df25096f3cbe07b8da6d81462da59814ee7d93ad607efe6cf7953a6e1ccfec68b409b461fbfa6452aa0c7b143d0c5b2c7a8e05303f5de02e', 'teacher', '2024-11-18 15:17:07');
+INSERT INTO `user` VALUES (19, 'zitongwan', 'zitongwan@163.com', 'scrypt:32768:8:1$lE92STgEonaP1Tty$28f29fe3824ca7b54d3f4d08e6411c3401b4122bdd37e4152aa62f36822d1f801027809e2bbe0e6e57c5ffe1baae46bda47e22cfffb4213dd9f842fa4e4e0ff8', 'canteen', '2024-11-18 15:21:29');
+INSERT INTO `user` VALUES (20, 'wangzitong', 'wangzitong@163.com', 'scrypt:32768:8:1$yngbf90GBgU2inOc$eb8deed172426bd64e14209f48d3e14716807b78a7320aa16c26cf62d6c75d3802d0d07c3e2d969f804d804145f59ced3bf57d41180e026b906689dcbc339701', 'canteen', '2024-11-18 15:23:12');
+INSERT INTO `user` VALUES (21, 'guruxin', 'guruxin@163.com', 'scrypt:32768:8:1$49H83EHZOl3jFT9L$cc30e059c793c1fa1887b8d4ec8a21128a85c9192ad7954e4b303bad02a84d50323135794180e49a9d04622bf8c7e6f418d9fec9f3fc409cdbdc628892964862', 'librarian', '2024-11-18 15:24:32');
+INSERT INTO `user` VALUES (22, 'qinshihuang', 'qinshihuang@163.com', 'scrypt:32768:8:1$YkX6IbHxoFkvymdb$dabc9ab67504fb50d8972d8dfb8510b7d097c50b4c6252eaaa39ca3661e3bf263e884565e9e1b029591c9795d6c933b9e2e357c14e8344f7eb8220dadc3a7579', 'teacher', '2024-11-18 15:28:25');
+INSERT INTO `user` VALUES (23, 'yingzheng', 'yingzheng@163.com', 'scrypt:32768:8:1$3XitUptyiPWwEMD3$11fb3e52a8a8ecfc9cf5601e4952d68a6da57455c3ead9fbb722012941432cadac599c79c3da197b601f8730d33a041b1dafe8634dd28dad43186382c161a2bf', 'teacher', '2024-11-18 15:31:03');
 
 SET FOREIGN_KEY_CHECKS = 1;
