@@ -7,6 +7,9 @@
     <link rel="stylesheet" href="../static/css/studentapp.css">
 </head>
 <body>
+<!-- 插入展示信息的模板 -->
+{% include 'show_message.html' %}
+
 <!-- 页头 -->
 <div class="header">
     <div class="logo-container">
@@ -36,25 +39,25 @@
         <img src="{{ url_for('static', filename='images/ucd.png') }}" alt="University Logo" class="sidebar-logo">
 
         <ul>
-    <li class="nav-button">
-        <a href="{{ url_for('canteen.canteen_main') }}">
-            <img src="../static/images/home.png" alt="Comprehensive Icon">
-            <a href="#">Comprehensive</a>
-        </a>
-    </li>
-    <li class="nav-button">
-        <a href="{{ url_for('canteen.canteen_app') }}">
-            <img src="../static/images/help.png" alt="Applications Icon">
-            <a href="#">Applications</a>
-        </a>
-    </li>
-    <li class="nav-button">
-        <a href="{{ url_for('canteen.canteen_center') }}">
-            <img src="../static/images/center.png" alt="Personal Center Icon">
-            Personal Center
-        </a>
-    </li>
-</ul>
+            <li class="nav-button">
+                <a href="{{ url_for('canteen.canteen_main') }}">
+                    <img src="../static/images/home.png" alt="Comprehensive Icon">
+                    <a href="#">Comprehensive</a>
+                </a>
+            </li>
+            <li class="nav-button">
+                <a href="{{ url_for('canteen.canteen_app') }}">
+                    <img src="../static/images/help.png" alt="Applications Icon">
+                    <a href="#">Applications</a>
+                </a>
+            </li>
+            <li class="nav-button">
+                <a href="{{ url_for('canteen.canteen_center') }}">
+                    <img src="../static/images/center.png" alt="Personal Center Icon">
+                    Personal Center
+                </a>
+            </li>
+        </ul>
     </div>
 
     <!-- 应用模块区域 -->

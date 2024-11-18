@@ -8,66 +8,71 @@
     <link rel="stylesheet" href="../static/css/admin-account.css">
 </head>
 <body>
-    <!-- 页头 -->
-    <div class="header">
-        <div class="logo-container">
-            <span class="uni-name">Amazing University College Dublin</span>
-        </div>
-        <div class="user-holder">
+<!-- 插入展示信息的模板 -->
+{% include 'show_message.html' %}
+
+<!-- 页头 -->
+<div class="header">
+    <div class="logo-container">
+        <span class="uni-name">Amazing University College Dublin</span>
+    </div>
+    <div class="user-holder">
         <span class="user_state">Hello, {{ user.username }}!</span>
-            <a class="user_state" href="{{ url_for('auth.logout') }}">Log Out</a>
+        <a class="user_state" href="{{ url_for('auth.logout') }}">Log Out</a>
     </div>
+</div>
+
+<!-- 主容器 -->
+<div class="container">
+    <!-- 左侧导航栏 -->
+    <div class="sidebar">
+        <img src="../static/images/ucd.png" alt="University Logo" class="sidebar-logo"> <!-- 将 logo 放在导航栏顶部 -->
+        <ul>
+            <li class="nav-button">
+                <img src="../static/images/home.png" alt="Account Management Icon">
+                <a href="#">Account Management</a>
+            </li>
+            <li class="nav-button">
+                <img src="../static/images/book.png" alt="Library Management Icon">
+                <a href="#">Library Management</a>
+            </li>
+            <li class="nav-button">
+                <img src="../static/images/event.png" alt="Event Management Icon">
+                <a href="#">Event Management</a>
+            </li>
+            <li class="nav-button">
+                <img src="../static/images/dining.png" alt="Restaurant Management Icon">
+                <a href="#">Restaurant Management</a>
+            </li>
+        </ul>
     </div>
 
-    <!-- 主容器 -->
-    <div class="container">
-       <!-- 左侧导航栏 -->
-        <div class="sidebar">
-            <img src="../static/images/ucd.png" alt="University Logo" class="sidebar-logo"> <!-- 将 logo 放在导航栏顶部 -->
-            <ul>
-                <li class="nav-button">
-                    <img src="../static/images/home.png" alt="Account Management Icon">
-                    <a href="#">Account Management</a>
-                </li>
-                <li class="nav-button">
-                    <img src="../static/images/book.png" alt="Library Management Icon">
-                    <a href="#">Library Management</a>
-                </li>
-                <li class="nav-button">
-                    <img src="../static/images/event.png" alt="Event Management Icon">
-                    <a href="#">Event Management</a>
-                </li>
-                <li class="nav-button">
-                    <img src="../static/images/dining.png" alt="Restaurant Management Icon">
-                    <a href="#">Restaurant Management</a>
-                </li>
-            </ul>
+    <!-- 右侧内容 -->
+    <div class="manage_display">
+        <h2 class="section-title">Account Management</h2>
+
+        <div id="error-message" style="color: red; display: none;"></div>
+        <!-- 搜索栏 -->
+        <div class="search-bar">
+            <label>
+                <input type="text" placeholder="Search all users by keyword...">
+            </label>
+            <p class="search-tip"></p>
         </div>
 
-        <!-- 右侧内容 -->
-        <div class="manage_display">
-             <h2 class="section-title">Account Management</h2>
-
-    <div id="error-message" style="color: red; display: none;"></div>
-            <!-- 搜索栏 -->
-            <div class="search-bar">
-                <input type="text" placeholder="Search all users by keyword...">
-                <p class="search-tip"></p>
+        <!-- 删除确认弹窗 -->
+        <div id="confirmDeleteModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <h4>Confirm Deletion</h4>
+                <p id="confirmationMessage"></p>
+                <button id="confirmDeleteBtn" class="btn btn-danger">Confirm</button>
+                <button id="cancelDeleteBtn" class="btn btn-secondary">Cancel</button>
             </div>
+        </div>
 
-                        <!-- 删除确认弹窗 -->
-            <div id="confirmDeleteModal" class="modal" style="display: none;">
-                <div class="modal-content">
-                    <h4>Confirm Deletion</h4>
-                    <p id="confirmationMessage"></p>
-                    <button id="confirmDeleteBtn" class="btn btn-danger">Confirm</button>
-                    <button id="cancelDeleteBtn" class="btn btn-secondary">Cancel</button>
-                </div>
-            </div>
-
-            <!-- 账号管理部分 -->
-            <div class="user-management">
-                 <ul class="user-types">
+        <!-- 账号管理部分 -->
+        <div class="user-management">
+            <ul class="user-types">
                 <li data-role="administrator"><a href="#">Administrator</a></li>
                 <li data-role="student" class="selected"><a href="#">Student</a></li>
                 <li data-role="teacher"><a href="#">Teacher</a></li>
@@ -76,17 +81,17 @@
             </ul>
 
 
-                <!-- 表格 -->
-                <table class="user-table">
-                   <thead id="table-head">
-                        <!-- 表头动态设置 -->
-                    </thead>
-                    <tbody id="table-body">
-                        <!-- 表格内容动态加载 -->
-                    </tbody>
-                </table>
-            </div>
+            <!-- 表格 -->
+            <table class="user-table">
+                <thead id="table-head">
+                <!-- 表头动态设置 -->
+                </thead>
+                <tbody id="table-body">
+                <!-- 表格内容动态加载 -->
+                </tbody>
+            </table>
         </div>
     </div>
+</div>
 </body>
 </html>

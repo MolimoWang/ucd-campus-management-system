@@ -6,12 +6,16 @@
     <link rel="stylesheet" href="../static/css/event.css">
 </head>
 <body>
+<!-- 插入展示信息的模板 -->
+{% include 'show_message.html' %}
+
 <!-- 返回按钮 -->
-    <button onclick="window.history.back()" class="back-button">Go Back</button>
+<button onclick="window.history.back()" class="back-button">Go Back</button>
 
 <!-- Add Event Button -->
 {% if user.role == 'teacher' %}
-    <button onclick="window.location.href='{{ url_for('teacher.add_event') }}'" class="add-event-button">Add Event</button>
+    <button onclick="window.location.href='{{ url_for('teacher.add_event') }}'" class="add-event-button">Add Event
+    </button>
 {% endif %}
 
 <!-- 页头 -->
@@ -34,7 +38,9 @@
 <div class="container">
     <!-- 搜索功能 -->
     <div class="search-bar">
-        <input type="text" placeholder="Search for events..." class="search-input">
+        <label>
+            <input type="text" placeholder="Search for events..." class="search-input">
+        </label>
         <button class="search-btn">Search</button>
     </div>
 
@@ -57,60 +63,60 @@
 
     <!-- Upcoming 和 Past Event -->
     <div class="content-lists">
-    <div class="Upcoming-list">
-        <h2>Upcoming Events List</h2>
-        <ul>
-            {% for event in events if event.start_time > now %}
-                <li><a href="#">{{ event.title }} - {{ event.location }}</a></li>
-            {% endfor %}
-        </ul>
+        <div class="Upcoming-list">
+            <h2>Upcoming Events List</h2>
+            <ul>
+                {% for event in events if event.start_time > now %}
+                    <li><a href="#">{{ event.title }} - {{ event.location }}</a></li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="Past-list">
+            <h2>Past Events List</h2>
+            <ul>
+                {% for event in events if event.start_time <= now %}
+                    <li><a href="#">{{ event.title }} - {{ event.location }}</a></li>
+                {% endfor %}
+            </ul>
+        </div>
     </div>
 
-    <div class="Past-list">
-        <h2>Past Events List</h2>
-        <ul>
-            {% for event in events if event.start_time <= now %}
-                <li><a href="#">{{ event.title }} - {{ event.location }}</a></li>
-            {% endfor %}
-        </ul>
-    </div>
-</div>
-
-{#    <div class="content-lists">#}
-{#        <!-- Upcoming Events列表 -->#}
-{#        <div class="Upcoming-list">#}
-{#            <h2>Upcoming Events List</h2>#}
-{#            <ul>#}
-{#                <li><a href="#">Upcoming Event 1</a></li>#}
-{#                <li><a href="#">Upcoming Event 2</a></li>#}
-{#                <li><a href="#">Upcoming Event 3</a></li>#}
-{#                <li><a href="#">Upcoming Event 4</a></li>#}
-{#                <li><a href="#">Upcoming Event 5</a></li>#}
-{#                <li><a href="#">Upcoming Event 6</a></li>#}
-{#                <li><a href="#">Upcoming Event 7</a></li>#}
-{#                <li><a href="#">Upcoming Event 8</a></li>#}
-{#                <li><a href="#">Upcoming Event 9</a></li>#}
-{#                <li><a href="#">Upcoming Event 10</a></li>#}
-{#            </ul>#}
-{#        </div>#}
-{##}
-{#        <!-- Past Events 列表 -->#}
-{#        <div class="Past-list">#}
-{#            <h2>Past Events List</h2>#}
-{#            <ul>#}
-{#                <li><a href="#">Past Event 1</a></li>#}
-{#                <li><a href="#">Past Event 2</a></li>#}
-{#                <li><a href="#">Past Event 3</a></li>#}
-{#                <li><a href="#">Past Event 4</a></li>#}
-{#                <li><a href="#">Past Event 5</a></li>#}
-{#                <li><a href="#">Past Event 6</a></li>#}
-{#                <li><a href="#">Past Event 7</a></li>#}
-{#                <li><a href="#">Past Event 8</a></li>#}
-{#                <li><a href="#">Past Event 9</a></li>#}
-{#                <li><a href="#">Past Event 10</a></li>#}
-{#            </ul>#}
-{#        </div>#}
-{#    </div>#}
+    {#    <div class="content-lists">#}
+    {#        <!-- Upcoming Events列表 -->#}
+    {#        <div class="Upcoming-list">#}
+    {#            <h2>Upcoming Events List</h2>#}
+    {#            <ul>#}
+    {#                <li><a href="#">Upcoming Event 1</a></li>#}
+    {#                <li><a href="#">Upcoming Event 2</a></li>#}
+    {#                <li><a href="#">Upcoming Event 3</a></li>#}
+    {#                <li><a href="#">Upcoming Event 4</a></li>#}
+    {#                <li><a href="#">Upcoming Event 5</a></li>#}
+    {#                <li><a href="#">Upcoming Event 6</a></li>#}
+    {#                <li><a href="#">Upcoming Event 7</a></li>#}
+    {#                <li><a href="#">Upcoming Event 8</a></li>#}
+    {#                <li><a href="#">Upcoming Event 9</a></li>#}
+    {#                <li><a href="#">Upcoming Event 10</a></li>#}
+    {#            </ul>#}
+    {#        </div>#}
+    {##}
+    {#        <!-- Past Events 列表 -->#}
+    {#        <div class="Past-list">#}
+    {#            <h2>Past Events List</h2>#}
+    {#            <ul>#}
+    {#                <li><a href="#">Past Event 1</a></li>#}
+    {#                <li><a href="#">Past Event 2</a></li>#}
+    {#                <li><a href="#">Past Event 3</a></li>#}
+    {#                <li><a href="#">Past Event 4</a></li>#}
+    {#                <li><a href="#">Past Event 5</a></li>#}
+    {#                <li><a href="#">Past Event 6</a></li>#}
+    {#                <li><a href="#">Past Event 7</a></li>#}
+    {#                <li><a href="#">Past Event 8</a></li>#}
+    {#                <li><a href="#">Past Event 9</a></li>#}
+    {#                <li><a href="#">Past Event 10</a></li>#}
+    {#            </ul>#}
+    {#        </div>#}
+    {#    </div>#}
 
 </div>
 </body>

@@ -9,36 +9,38 @@
 
 </style>
 <body>
+<!-- 插入展示信息的模板 -->
+{% include 'show_message.html' %}
 
 <!-- 页头 -->
-    <div class="header">
-        <div class="logo-container">
+<div class="header">
+    <div class="logo-container">
 
         <span class="uni-name">Amazing University College Dublin</span>
     </div>
-        <div class="user-holder">
-            {% if user %}
-                <span class="user_state">Hello, {{ user.username }}!</span>
-                <a class="user_state" href="{{ url_for('auth.logout') }}">Log Out</a>
-            {% else %}
-                <a class="user_state" href="{{ url_for('auth.login') }}">Log in</a>
-                <a class="user_state" href="{{ url_for('auth.register') }}">Register</a>
-            {% endif %}
-        </div>
-        <div class="search-bar">
-            <input type="text" placeholder="Search..." />
-        </div>
+    <div class="user-holder">
+        {% if user %}
+            <span class="user_state">Hello, {{ user.username }}!</span>
+            <a class="user_state" href="{{ url_for('auth.logout') }}">Log Out</a>
+        {% else %}
+            <a class="user_state" href="{{ url_for('auth.login') }}">Log in</a>
+            <a class="user_state" href="{{ url_for('auth.register') }}">Register</a>
+        {% endif %}
     </div>
+    <div class="search-bar">
+        <label>
+            <input type="text" placeholder="Search..."/>
+        </label>
+    </div>
+</div>
 
 
-
-
-    <!-- 主容器 -->
-    <div class="container">
-        <!-- 返回按钮 -->
+<!-- 主容器 -->
+<div class="container">
+    <!-- 返回按钮 -->
     <button onclick="window.history.back()" class="back-button">Go Back</button>
-       <!-- 左侧导航栏 -->
-        <div class="sidebar">
+    <!-- 左侧导航栏 -->
+    <div class="sidebar">
         <img src="../static/images/ucd.png" alt="University Logo" class="sidebar-logo"> <!-- 将 logo 放在导航栏顶部 -->
         <ul>
             <li class="nav-button">
@@ -58,30 +60,32 @@
 
     <div class="restaurant_display">
         <div class="search-dishes">
-            <input type="text" placeholder="Search for dishes..." class="search-input">
+            <label>
+                <input type="text" placeholder="Search for dishes..." class="search-input">
+            </label>
             <button class="search-btn">Search</button>
         </div>
 
         <div class="restaurant_food_display">
             <div class="food_display">
-            <p class="recommendation">Popular dishes</p>
-            <div class="image-slider">
-                <p class="prev" onclick="plusSlides(-1)">❮</p>
-                <img src="../static/images/food1.png" class="center-image" id="food-image">
-                <p class="next" onclick="plusSlides(1)">❯</p>
+                <p class="recommendation">Popular dishes</p>
+                <div class="image-slider">
+                    <p class="prev" onclick="plusSlides(-1)">❮</p>
+                    <img src="../static/images/food1.png" class="center-image" id="food-image">
+                    <p class="next" onclick="plusSlides(1)">❯</p>
+                </div>
+                <p class="image-description" id="food-description"></p>
             </div>
-            <p class="image-description" id="food-description"></p>
-        </div>
 
-        <div class="today_display">
-            <p class="today_dishes">Today dishes</p>
-            <div class="image-today-slider">
-                <p class="prev" onclick="plusTodaySlides(-1)">❮</p>
-                <img src="../static/images/food4.png" class="today-center-image" id="today-food-image">
-                <p class="next" onclick="plusTodaySlides(1)">❯</p>
+            <div class="today_display">
+                <p class="today_dishes">Today dishes</p>
+                <div class="image-today-slider">
+                    <p class="prev" onclick="plusTodaySlides(-1)">❮</p>
+                    <img src="../static/images/food4.png" class="today-center-image" id="today-food-image">
+                    <p class="next" onclick="plusTodaySlides(1)">❯</p>
+                </div>
+                <p class="today-image-description" id="today-food-description"></p>
             </div>
-            <p class="today-image-description" id="today-food-description"></p>
-        </div>
         </div>
 
     </div>

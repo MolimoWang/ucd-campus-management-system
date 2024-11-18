@@ -5,11 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Comprehensive Page</title>
     <link rel="stylesheet" href="../static/css/studentmain.css">
+    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.0/main.min.css" rel="stylesheet">
     <!-- FullCalendar JS -->
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.0/main.min.js"></script>
 </head>
 <body>
+<!-- 插入展示信息的模板 -->
+{% include 'show_message.html' %}
+
 <!-- 页头 -->
 <div class="header">
     <div class="logo-container">
@@ -25,7 +29,9 @@
         {% endif %}
     </div>
     <div class="search-bar">
-        <input type="text" placeholder="Search..."/>
+        <label>
+            <input type="text" placeholder="Search..."/>
+        </label>
     </div>
 </div>
 
@@ -62,9 +68,21 @@
         <div class="user-module">
             <img src="{{ url_for('static', filename='images/profile.png') }}" alt="User Icon" class="user-icon">
             <div class="user-info">
-                <p class="user-name">{{ user.username }}</p>
-                <p class="user-department">Department: {{ student.department or 'Not specified' }}</p>
-                <p class="last-login">Last login: {{ user.last_login_time }}</p>
+                {% if user %}
+            <p class="user-name">{{ user.username }}</p>
+            <p class="user-department">
+                {% if student %}
+                    Department: {{ student.department or 'Not specified' }}
+                {% else %}
+                    Department: Not available for guests
+                {% endif %}
+            </p>
+            <p class="last-login">Last login: {{ user.last_login_time }}</p>
+        {% else %}
+            <h2>Welcome, Guest!</h2>
+            <p>You are viewing this page as a guest. Some features may be unavailable.</p>
+        {% endif %}
+
             </div>
             <div class="user-stats">
                 <div class="book-stats">

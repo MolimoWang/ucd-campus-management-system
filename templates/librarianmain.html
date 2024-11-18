@@ -10,27 +10,32 @@
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.0/main.min.js"></script>
 </head>
 <body>
-    <!-- Header -->
-    <div class="header">
-        <div class="logo-container">
-            <span class="uni-name">Amazing University College Dublin</span>
-        </div>
-        <div class="user-holder">
-            {% if user %}
-                <span class="user_state">Hello, {{ user.username }}!</span>
-                <a class="user_state" href="{{ url_for('auth.logout') }}">Log Out</a>
-            {% else %}
-                <a class="user_state" href="{{ url_for('auth.login') }}">Log in</a>
-                <a class="user_state" href="{{ url_for('auth.register') }}">Register</a>
-            {% endif %}
-        </div>
-        <div class="search-bar">
-            <input type="text" placeholder="Search..." />
-        </div>
-    </div>
+<!-- 插入展示信息的模板 -->
+{% include 'show_message.html' %}
 
-    <!-- Sidebar -->
-    <div class="sidebar">
+<!-- Header -->
+<div class="header">
+    <div class="logo-container">
+        <span class="uni-name">Amazing University College Dublin</span>
+    </div>
+    <div class="user-holder">
+        {% if user %}
+            <span class="user_state">Hello, {{ user.username }}!</span>
+            <a class="user_state" href="{{ url_for('auth.logout') }}">Log Out</a>
+        {% else %}
+            <a class="user_state" href="{{ url_for('auth.login') }}">Log in</a>
+            <a class="user_state" href="{{ url_for('auth.register') }}">Register</a>
+        {% endif %}
+    </div>
+    <div class="search-bar">
+        <label>
+            <input type="text" placeholder="Search..."/>
+        </label>
+    </div>
+</div>
+
+<!-- Sidebar -->
+<div class="sidebar">
     <img src="{{ url_for('static', filename='images/ucd.png') }}" alt="University Logo" class="sidebar-logo">
     <ul>
         <li class="nav-button">
@@ -55,60 +60,62 @@
 </div>
 
 
-    <div class="main-container">
-        <!-- Librarian main content container -->
-        <div class="user-notification-event-container">
-            <!-- User Information Module -->
-            <div class="user-module">
-                <img src="../static/images/profile.png" alt="User Icon" class="user-icon">
-                <div class="user-info">
-                    <p class="user-name">{{ user.username }}</p>
-                    <p class="user-name">Librarian</p>
-                    <p class="user-department">Library Department</p>
-                    <p class="last-login">JS code to fill the time</p>
+<div class="main-container">
+    <!-- Librarian main content container -->
+    <div class="user-notification-event-container">
+        <!-- User Information Module -->
+        <div class="user-module">
+            <img src="../static/images/profile.png" alt="User Icon" class="user-icon">
+            <div class="user-info">
+                <p class="user-name">{{ user.username }}</p>
+                <p class="user-name">Librarian</p>
+                <p class="user-department">Library Department</p>
+                <p class="last-login">JS code to fill the time</p>
+            </div>
+            <!-- Librarian-specific stats -->
+            <div class="user-stats">
+                <div class="pending-requests">
+                    <img src="../static/images/email.png" alt="Email Icon">
+                    <span>5 pending book requests</span>
                 </div>
-                <!-- Librarian-specific stats -->
-                <div class="user-stats">
-                    <div class="pending-requests">
-                        <img src="../static/images/email.png" alt="Email Icon">
-                        <span>5 pending book requests</span>
-                    </div>
-                    <div class="borrowed-books">
-                        <img src="../static/images/book.png" alt="Books Icon">
-                        <span>15 books currently borrowed</span>
-                    </div>
-                </div>
-                <!-- Calendar -->
-                <div class="calendar">
-                    <h3>My Schedule</h3>
-                    <div id="calendar-container"></div>
+                <div class="borrowed-books">
+                    <img src="../static/images/book.png" alt="Books Icon">
+                    <span>15 books currently borrowed</span>
                 </div>
             </div>
+            <!-- Calendar -->
+            <div class="calendar">
+                <h3>My Schedule</h3>
+                <div id="calendar-container"></div>
+            </div>
+        </div>
 
-            <!-- Right-side notifications and actions container -->
-            <div class="notification-event-container">
-                <!-- Book Management Module -->
-                <div class="book-management-module">
-                    <h2>Manage Books <a href="#">(More >)</a></h2>
-                    <ul>
-                        <li><strong>Add New Books:</strong> Manage inventory by adding new titles to the library.</li>
-                        <li><strong>Update Book Information:</strong> Modify book details such as availability, category, and more.</li>
-                    </ul>
-                </div>
+        <!-- Right-side notifications and actions container -->
+        <div class="notification-event-container">
+            <!-- Book Management Module -->
+            <div class="book-management-module">
+                <h2>Manage Books <a href="#">(More >)</a></h2>
+                <ul>
+                    <li><strong>Add New Books:</strong> Manage inventory by adding new titles to the library.</li>
+                    <li><strong>Update Book Information:</strong> Modify book details such as availability, category,
+                        and more.
+                    </li>
+                </ul>
+            </div>
 
-                <!-- Pending Requests Module -->
-                <div class="requests-module">
-                    <h2>Pending Requests <a href="#">(More >)</a></h2>
-                    <ul>
-                        <li><strong>Book Request by John Doe:</strong> The Art of Computer Programming - 2024-10-22</li>
-                        <li><strong>Renewal Request by Jane Smith:</strong> Modern Data Science - 2024-10-24</li>
-                    </ul>
-                </div>
+            <!-- Pending Requests Module -->
+            <div class="requests-module">
+                <h2>Pending Requests <a href="#">(More >)</a></h2>
+                <ul>
+                    <li><strong>Book Request by John Doe:</strong> The Art of Computer Programming - 2024-10-22</li>
+                    <li><strong>Renewal Request by Jane Smith:</strong> Modern Data Science - 2024-10-24</li>
+                </ul>
             </div>
         </div>
     </div>
+</div>
 
-    <!-- Calendar JS -->
-    <script src="../static/js/calendar.js"></script>
+<!-- Calendar JS -->
+<script src="../static/js/calendar.js"></script>
 </body>
 </html>
