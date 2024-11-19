@@ -1,4 +1,4 @@
-/* 全局样式 */
+
 * {
     margin: 0;
     padding: 0;
@@ -20,7 +20,7 @@ a {
     padding: 20px;
 }
 
-/* 页头样式 */
+
 .header {
     display: flex;
     justify-content: space-between;
@@ -50,21 +50,21 @@ a {
 }
 
 .user_state {
-    position: relative;  /* 添加position属性 */
+    position: relative;
     color: #003366;
     font-size: 25px;
     margin: 20px;
-    left: -180px;  /* 调整位置，移向左侧 */
+    left: -180px;
 }
 
 .uni-name {
-    font-size: 28px; /* 根据需要调整字体大小 */
-    font-weight: bold; /* 使字体加粗 */
-    margin-left: 10px; /* 调整logo与文字之间的间距 */
+    font-size: 28px;
+    font-weight: bold;
+    margin-left: 10px;
     color: #2c97de;
 }
 
-/* 左侧导航栏样式 */
+
 .sidebar {
     width: 120px;
     background: linear-gradient(to bottom, #000000, #003366);
@@ -121,7 +121,7 @@ a {
     font-size: 14px;
 }
 
-/* 管理部分页面 */
+
 .restaurant_manage{
     width: 100%;
     background-size: cover;
@@ -143,7 +143,7 @@ a {
     text-align: center;
 }
 
-/* 管理部分样式 */
+
 .management-section {
     margin-left: 80px;
     margin-top: 20px;

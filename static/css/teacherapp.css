@@ -1,4 +1,4 @@
-/* 全局样式 */
+
 * {
     margin: 0;
     padding: 0;
@@ -20,7 +20,7 @@ a {
     padding: 20px;
 }
 
-/* 页头样式 */
+
 .header {
     display: flex;
     justify-content: space-between;
@@ -33,21 +33,21 @@ a {
     height: 150px;
     position: fixed;
     top: 0;
-    left: 80px; /* 确保页头和左侧导航栏无缝衔接 */
-    width: calc(100% - 80px); /* 留出导航栏宽度 */
+    left: 80px;
+    width: calc(100% - 80px);
     z-index: 10;
 
 }
 
 .logo-container {
     display: flex;
-    align-items: flex-start; /* 确保 logo 和名称向上对齐 */
+    align-items: flex-start;
 }
 
 .logo {
     width: 100px;
     height: auto;
-    margin-top: 0; /* 恢复默认 */
+    margin-top: 0;
 }
 
 .uni-name {
@@ -55,7 +55,7 @@ a {
     font-weight: bold;
     margin-left: 10px;
     color: #003366;
-    margin-top: 40px; /* 调整向上移动的距离 */
+    margin-top: 40px;
     line-height: 1;
 }
 
@@ -88,18 +88,18 @@ a {
     font-size: 16px;
 }
 
-/* 主内容容器 */
+
 .main-container {
     display: flex;
-    margin-left: 220px; /* 调整主内容位置以适应导航栏宽度 */
+    margin-left: 220px;
     margin-top: 170px;
     padding: 20px;
 }
 
-/* 左侧导航栏样式 */
+
 .sidebar {
  width: 120px;
-     background: linear-gradient(to bottom, #003366, #66a3cc); /* 从深蓝到浅蓝的渐变 */
+     background: linear-gradient(to bottom, #003366, #66a3cc);
     position: fixed;
     top: 0;
     left: 0;
@@ -112,14 +112,14 @@ a {
     z-index: 11;
 }
 .sidebar img {
-    width: 120px;  /* 调整logo的宽度 */
-    height: auto; /* 保持比例 */
+    width: 120px;
+    height: auto;
     margin-bottom: 20px;
 }
 
-/* 导航栏中的按钮 */
+
 .nav-button {
-    width: 120px; /* 调整宽度以适应更宽的导航栏 */
+    width: 120px;
     height: 120px;
     background-color: transparent;
     border: none;
@@ -131,19 +131,19 @@ a {
     justify-content: center;
 }
 
-/* 导航栏 logo 的样式 */
+
 .sidebar-logo {
-    width: 100px; /* 调整 logo 的宽度 */
-    height: 100px; /* 调整 logo 的高度 */
+    width: 100px;
+    height: 100px;
     margin-bottom: 20px;
 }
 
-/* 导航按钮图标的样式 */
+
 .nav-button img {
     width: 60px;
     height: 60px;
     margin-bottom: 5px;
-    filter: brightness(0) invert(1); /* 将黑色图标变为白色 */
+    filter: brightness(0) invert(1);
 }
 
 
@@ -162,30 +162,30 @@ a {
 }
 
 
-/* 应用模块样式 */
+
 .apps-section {
     display: flex;
     justify-content: space-between;
     flex-direction: column;
-    flex-grow: 1; /* 让应用模块占据剩余的宽度 */
-    margin-left: 80px; /* 确保应用模块不重叠导航栏 */
-    margin-top: 120px; /* 调整为与页头高度一致的间距 */
+    flex-grow: 1;
+    margin-left: 80px;
+    margin-top: 120px;
     padding-top: 20px;
 }
 
-/* 应用模块标题样式 */
+
 .apps-title {
-    background-image: url('../images/background-box.png'); /* 背景图片 */
-    background-size: cover; /* 确保背景图片不拉伸 */
+    background-image: url('../images/background-box.png');
+    background-size: cover;
     background-repeat: no-repeat;
     padding: 10px;
     font-size: 28px;
     font-weight: bold;
-    margin: 20px 0; /* 分隔导航栏和应用模块 */
+    margin: 20px 0;
     border-radius: 5px;
 }
 
-/* 应用模块容器样式 */
+
 .apps-container {
     display: flex;
     flex-wrap: wrap;
@@ -193,12 +193,12 @@ a {
     justify-content: flex-start;
 }
 
-/* 应用框的样式，包括背景图片 */
+
 .app-box {
     width: 200px;
     height: 200px;
-    background-image: url('../images/background-box.png'); /* 背景图片 */
-    background-size: cover; /* 确保背景图片不拉伸 */
+    background-image: url('../images/background-box.png');
+    background-size: cover;
     background-repeat: no-repeat;
     color: #2c97de;
     display: flex;
@@ -210,17 +210,17 @@ a {
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
-/* 应用图标的样式，将黑色图标变成白色 */
+
 .app-box img {
     width: 80px;
     height: 80px;
     margin-bottom: 10px;
-    filter: brightness(0) invert(1); /* 将黑色图标转换为白色 */
+    filter: brightness(0) invert(1);
 }
 
-/* 应用框文字的样式 */
+
 .app-box span {
     font-size: 28px;
     font-weight: bold;
-    color: #fff; /* 文字颜色为白色 */
+    color: #fff;
 }

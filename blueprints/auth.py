@@ -51,9 +51,9 @@ def login():
         # 验证密码
         if user:
             if check_password_hash(user.password_hash, password):
-                session['user_id'] = user.id  # 保存登录状态
-                session['user_role'] = user.role  # 存储角色
-                flash('Login successful!', 'success')  # 登录成功，显示成功消息
+                session['user_id'] = user.id
+                session['user_role'] = user.role
+                flash('Login successful!', 'success')
 
                 role_redirects = {
                     'student': 'student.student_main',
@@ -65,9 +65,9 @@ def login():
                 }
                 return redirect(url_for(role_redirects.get(session.get('user_role'), 'auth.login')))
             else:
-                flash('Invalid email or password.', 'error')  # 密码错误，显示错误消息
+                flash('Invalid email or password.', 'error')
         else:
-            flash('User not found.', 'error')  # 用户不存在，显示错误消息
+            flash('User not found.', 'error')
             return redirect(url_for("auth.login"))
 
     return render_template('login.html', form=form)
@@ -81,7 +81,7 @@ Registration route.
 """
 @bp.route("/register", methods=['GET', 'POST'])
 def register():
-    form = RegisterForm(request.form)  # 创建表单实例
+    form = RegisterForm(request.form)
 
     if request.method == 'GET':
         return render_template("register.html", form=form)
@@ -92,13 +92,11 @@ def register():
             password = form.password.data
             user_type = form.user_type.data
 
-            # 创建新用户
             new_user = User(
                 username=username,
                 email=email,
-                # 加密后的密码,提高系统的安全性,防止被盗用
                 password_hash=generate_password_hash(password),
-                role=user_type  # 用户类型
+                role=user_type
             )
             try:
                 db.session.add(new_user)
@@ -123,7 +121,6 @@ def register():
             return redirect(url_for('auth.login'))
 
         else:
-            # 如果表单验证失败，显示错误信息
             for field, errors in form.errors.items():
                 for error in errors:
                     flash(f"{field.capitalize()}: {error}", 'error')
@@ -140,11 +137,11 @@ Guest login route.
 """
 @bp.route("/guest_login")
 def guest_login():
-    # 设置游客身份
-    session['user_id'] = None  # 不设置用户ID
-    session['user_role'] = None  # 游客角色
+
+    session['user_id'] = None
+    session['user_role'] = None
     flash('You are now logged in as a Guest.')
-    return redirect(url_for('student.student_main'))  # 重用学生主页面
+    return redirect(url_for('student.student_main'))
 
 
 
@@ -155,7 +152,7 @@ Logout route.
 """
 @bp.route("/logout")
 def logout():
-    session.pop('user_id', None)  # 移除用户会话
-    session.pop('user_role', None)  # 移除用户角色
+    session.pop('user_id', None)
+    session.pop('user_role', None)
     flash('You have been logged out.')
     return redirect(url_for('auth.login'))

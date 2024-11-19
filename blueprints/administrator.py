@@ -50,9 +50,9 @@ def get_students():
                 'id': user.id,
                 'name': user.username,
                 'email': user.email,
-                'department': getattr(extra, 'department', None),  # 获取department字段
-                'timetable': getattr(extra, 'timetable', None),  # 学生特有字段
-                'dorm': getattr(extra, 'dorm', None),  # 学生特有字段
+                'department': getattr(extra, 'department', None),
+                'timetable': getattr(extra, 'timetable', None),
+                'dorm': getattr(extra, 'dorm', None),
             }
             result.append(user_data)
 
@@ -82,10 +82,10 @@ def get_teachers():
                 'id': user.id,
                 'name': user.username,
                 'email': user.email,
-                'department': getattr(extra, 'department', None),  # 获取department字段
-                'office_location': getattr(extra, 'office_location', None),  # 教师特有字段
-                'office_hours': getattr(extra, 'office_hours', None),  # 教师特有字段
-                'modules_taught': getattr(extra, 'modules_taught', None),  # 教师特有字段
+                'department': getattr(extra, 'department', None),
+                'office_location': getattr(extra, 'office_location', None),
+                'office_hours': getattr(extra, 'office_hours', None),
+                'modules_taught': getattr(extra, 'modules_taught', None),
             }
             result.append(user_data)
 

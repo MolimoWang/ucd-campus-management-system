@@ -23,7 +23,7 @@ import subprocess
 
 # Retrieve database URI from config
 DATABASE_URI = config.SQLALCHEMY_DATABASE_URI
-SQL_FILE_PATH = os.path.join(os.path.dirname(__file__), 'stage3.sql')  # sql 文件的路径
+SQL_FILE_PATH = os.path.join(os.path.dirname(__file__), 'stage3.sql')
 
 
 
@@ -34,7 +34,6 @@ Function to create the database if it does not exist.
 """
 def create_database_if_not_exists():
     engine = create_engine(DATABASE_URI)
-    # 检查数据库是否存在
     if not database_exists(engine.url):
         print(f"Database '{config.DATABASE}' does not exist. Creating the database...")
         create_database(engine.url)

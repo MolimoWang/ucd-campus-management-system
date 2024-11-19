@@ -19,7 +19,7 @@ a {
     padding: 20px;
 }
 
-/* 页头样式 */
+
 .header {
     display: flex;
     justify-content: space-between;
@@ -29,7 +29,7 @@ a {
     border-bottom: 2px solid #ccc;
     background-size: cover;
     background-position: center;
-    height: 150px; /* 增加页头的高度 */
+    height: 150px;
 }
 
 
@@ -45,9 +45,9 @@ a {
 }
 
 .uni-name {
-    font-size: 28px; /* 根据需要调整字体大小 */
-    font-weight: bold; /* 使字体加粗 */
-    margin-left: 10px; /* 调整logo与文字之间的间距 */
+    font-size: 28px;
+    font-weight: bold;
+    margin-left: 10px;
     color: #2c97de;
 }
 
@@ -62,14 +62,14 @@ a {
 }
 
 .user_state {
-    position: relative;  /* 添加position属性 */
+    position: relative;
     color: #003366;
     font-size: 25px;
     margin: 20px;
-    left: -180px;  /* 调整位置，移向左侧 */
+    left: -180px;
 }
 
-/* 搜索功能样式 */
+
 .search-bar {
     display: flex;
     justify-content: center;
@@ -97,20 +97,20 @@ a {
     background-color: #1a73b8;
 }
 
-/* 展示著名事件 */
+
 .events-display {
     display: flex;
     flex-direction: row;
     width: 80%;
     height: 380px;
     background-color: #8ABAD3;
-    background-size: cover; /* 确保背景图片不拉伸 */
+    background-size: cover;
     background-repeat: no-repeat;
     color: #fff;
     padding: 20px;
     margin-right: 40px;
     border-radius: 10px;
-    margin-left: 120px; /* 调整主内容位置以适应导航栏宽度 */
+    margin-left: 120px;
     margin-top: 10px;
 }
 
@@ -131,7 +131,7 @@ a {
 .event-description {
     width: 60%;
     height: auto;
-    font-size: 20px; /* 文本大小 */
+    font-size: 20px;
     text-align: center;
     margin-top: 100px;
     margin-bottom: 85px;
@@ -145,7 +145,7 @@ a {
     text-align: center;
 }
 
-/* Upcoming 和 Past Event*/
+
 .content-lists {
     display: flex;
     justify-content: space-between;
@@ -193,10 +193,10 @@ a {
     border-radius: 5px;
     cursor: pointer;
     margin: 10px;
-    position: fixed; /* 固定位置 */
+    position: fixed;
     top: 160px;
-    left: 100px; /* 距离左侧 20px */
-    z-index: 100; /* 确保按钮在其他元素之上 */
+    left: 100px;
+    z-index: 100;
 }
 
 .add-event-button{
@@ -210,10 +210,10 @@ a {
     border-radius: 5px;
     cursor: pointer;
     margin: 10px;
-    position: fixed; /* 固定位置 */
+    position: fixed;
     top: 210px;
-    left: 100px; /* 距离左侧 20px */
-    z-index: 100; /* 确保按钮在其他元素之上 */
+    left: 100px;
+    z-index: 100;
 }
 
 .back-button:hover {

@@ -1,4 +1,4 @@
-/* 全局样式 */
+
 * {
     margin: 0;
     padding: 0;
@@ -25,7 +25,7 @@ a {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    background-image: url('../images/background-login.png'); /* 添加背景图片 */
+    background-image: url('../images/background-login.png');
     padding: 10px 60px;
     border-bottom: 2px solid #ccc;
     background-size: cover;
@@ -89,10 +89,10 @@ a {
     left: -180px;
 }
 
-/* 左侧导航栏样式 */
+
 .sidebar {
     width: 120px;
-    background: linear-gradient(to bottom, #000000, #003366); /* 黑色到深蓝渐变 */
+    background: linear-gradient(to bottom, #000000, #003366);
     position: fixed;
     top: 0;
     left: 0;
@@ -106,14 +106,14 @@ a {
 }
 
 .sidebar img {
-    width: 120px;  /* 调整logo的宽度 */
-    height: auto; /* 保持比例 */
+    width: 120px;
+    height: auto;
     margin-bottom: 20px;
 }
 
-/* 导航栏中的按钮 */
+
 .nav-button {
-    width: 120px; /* 调整宽度以适应更宽的导航栏 */
+    width: 120px;
     height: 100px;
     background-color: transparent;
     border: none;
@@ -126,12 +126,12 @@ a {
     text-align: center;
 }
 
-/* 导航按钮图标的样式 */
+
 .nav-button img {
     width: 40px;
     height: 40px;
     margin-bottom: 5px;
-    filter: brightness(0) invert(1); /* 将黑色图标变为白色 */
+    filter: brightness(0) invert(1);
 }
 
 .sidebar ul {
@@ -148,18 +148,18 @@ a {
     font-size: 14px;
 }
 
-/* 右侧内容样式 */
+
 .manage_display {
     padding: 30px;
-    margin-left: 80px; /* 避免被导航栏遮挡 */
+    margin-left: 80px;
     margin-right: 10px;
-    background-color: rgba(255, 255, 255, 0.8); /* 添加透明白色背景 */
+    background-color: rgba(255, 255, 255, 0.8);
     border-radius: 10px;
     box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
-    margin-top: 170px; /* 确保不被页头遮盖 */
+    margin-top: 170px;
 }
 
-/* 搜索栏样式 */
+
 .search-bar input {
     width: 100%;
     padding: 10px;
@@ -172,7 +172,7 @@ a {
     color: gray;
 }
 
-/* 用户类型选项样式 */
+
 .user-types {
     display: flex;
     gap: 20px;
@@ -185,10 +185,10 @@ a {
 }
 
 .user-types li.selected {
-    border-bottom: 2px solid #0000ff; /* 选中项加下划线 */
+    border-bottom: 2px solid #0000ff;
 }
 
-/* 表格样式 */
+
 .user-table {
     width: 100%;
     border-collapse: collapse;

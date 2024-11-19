@@ -26,16 +26,16 @@ Helper function to retrieve the logged-in user and student details.
 """
 def get_user_and_student():
     user_id = session.get('user_id')
-    if not user_id:  # 没有 user_id，直接返回游客状态
+    if not user_id:
         return None, None
 
     user_role = session.get('user_role')
-    if user_role in ['student', None]:  # 学生或游客允许访问
-        user = User.query.get(user_id)  # 查询用户
-        student = Student.query.filter_by(id=user.id).first()  # 查询学生
+    if user_role in ['student', None]:
+        user = User.query.get(user_id)
+        student = Student.query.filter_by(id=user.id).first()
         return user, student
 
-    return None, None  # 非法访问
+    return None, None
 
 
 
@@ -112,6 +112,6 @@ Event management page for students.
 @student_check
 def events():
     user, _ = get_user_and_student()
-    all_events = Event.query.order_by(Event.start_time).all()  # 获取所有事件
-    now = datetime.utcnow()  # 当前时间
+    all_events = Event.query.order_by(Event.start_time).all()
+    now = datetime.utcnow()
     return render_template('event.html', user=user, events=all_events, now=now)
