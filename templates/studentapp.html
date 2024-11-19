@@ -7,13 +7,12 @@
     <link rel="stylesheet" href="../static/css/studentapp.css">
 </head>
 <body>
-<!-- 插入展示信息的模板 -->
+<!-- Insert template for displaying information -->
 {% include 'show_message.html' %}
 
-<!-- 页头 -->
+<!-- Page header -->
 <div class="header">
     <div class="logo-container">
-
         <span class="uni-name">Amazing University College Dublin</span>
     </div>
     <div class="user-holder">
@@ -32,14 +31,11 @@
     </div>
 </div>
 
-
-<!-- 主容器 -->
+<!-- Main container -->
 <div class="container">
-    <!-- 左侧导航栏 -->
+    <!-- Left navigation bar -->
     <div class="sidebar">
-
         <img src="{{ url_for('static', filename='images/ucd.png') }}" alt="University Logo" class="sidebar-logo">
-
         <ul>
             <li class="nav-button">
                 <a href="{{ url_for('student.student_main') }}">
@@ -62,7 +58,7 @@
         </ul>
     </div>
 
-    <!-- 应用模块区域 -->
+    <!-- Application module area -->
     <div class="apps-section">
         <div class="apps-title">All Applications:</div>
         <div class="apps-container">
@@ -92,7 +88,6 @@
             </div>
         </div>
     </div>
-
 </div>
 </body>
 </html>

@@ -7,13 +7,13 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
 </head>
 <body>
-<!-- 插入展示信息的模板 -->
+<!-- Insert template for displaying information -->
 {% include 'show_message.html' %}
 
-<!-- 背景图 -->
+<!-- Background image -->
 <div class="background-image"></div>
 
-<!-- 登录表单部分 -->
+<!-- Login Form Section -->
 <div class="container">
     <div class="logo-container">
         <img src="{{ url_for('static', filename='images/ucd.png') }}" alt="University Logo" class="logo">
@@ -23,7 +23,7 @@
     <h2>Amazing University College Dublin Website</h2>
 
     <form method="POST" action="{{ url_for('auth.login') }}">
-        {{ form.hidden_tag() }} <!-- Flask-WTF 表单 CSRF 保护 -->
+        {{ form.hidden_tag() }} <!-- Flask WTF Form CSRF Protection -->
 
         <div class="input-group">
             <label for="email">Email:</label>
@@ -46,7 +46,7 @@
         </div>
     </form>
 
-    <!-- 页脚部分 -->
+    <!-- Footer section -->
     <div class="footer">
         <p>University of Technology, Beijing</p>
         <p>Browser supported: Chrome, 360 Browser</p>

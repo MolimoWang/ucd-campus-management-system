@@ -7,12 +7,12 @@
     <link rel="stylesheet" href="../static/css/library.css">
 </head>
 <body>
-<!-- 插入展示信息的模板 -->
+<!-- Insert template for displaying information -->
 {% include 'show_message.html' %}
 
-<!-- 返回按钮 -->
+<!-- Return button -->
 <button onclick="window.history.back()" class="back-button">Go Back</button>
-<!-- 页头 -->
+<!-- Page header -->
 <div class="header">
     <div class="logo-container">
         <img src="../static/images/ucd.png" alt="University Logo" class="logo">
@@ -28,7 +28,7 @@
 </div>
 
 <div class="container">
-    <!-- 搜索功能 -->
+    <!-- Search function -->
     <div class="search-bar">
         <label>
             <input type="text" placeholder="Search for books or exams..." class="search-input">
@@ -36,10 +36,10 @@
         <button class="search-btn">Search</button>
     </div>
 
-    <!-- 包含图书类型和试卷的框 -->
+    <!-- Box containing book types and test papers -->
     <div class="category-wrapper">
         <div class="category-section">
-            <!-- 图书类 -->
+            <!-- Book category -->
             <div class="category books">
                 <h2>Books</h2>
                 <ul>
@@ -56,10 +56,10 @@
                 </ul>
             </div>
 
-            <!-- 分割线 -->
+            <!-- Dividing line -->
             <div class="divider"></div>
 
-            <!-- 历年考试试卷 -->
+            <!-- Exam papers from previous years -->
             <div class="category exams">
                 <h2>Past Exam Papers</h2>
                 <ul>
@@ -71,9 +71,9 @@
         </div>
     </div>
 
-    <!-- 所有的书的列表和考试列表 -->
+    <!-- List of all books and exam lists -->
     <div class="content-lists">
-        <!-- 所有的书的列表 -->
+        <!-- List of all books -->
         <div class="book-list">
             <h2>Book List</h2>
             <ul>
@@ -90,7 +90,7 @@
             </ul>
         </div>
 
-        <!-- 所有科目试卷列表 -->
+        <!-- List of all subject test papers -->
         <div class="exam-list">
             <h2>Exam Papers</h2>
             <ul>

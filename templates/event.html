@@ -6,10 +6,10 @@
     <link rel="stylesheet" href="../static/css/event.css">
 </head>
 <body>
-<!-- 插入展示信息的模板 -->
+<!-- Insert template for displaying information -->
 {% include 'show_message.html' %}
 
-<!-- 返回按钮 -->
+<!-- Return button -->
 <button onclick="window.history.back()" class="back-button">Go Back</button>
 
 <!-- Add Event Button -->
@@ -18,7 +18,7 @@
     </button>
 {% endif %}
 
-<!-- 页头 -->
+<!-- Page header -->
 <div class="header">
     <div class="logo-container">
         <img src="../static/images/ucd.png" alt="University Logo" class="logo">
@@ -36,7 +36,7 @@
 </div>
 
 <div class="container">
-    <!-- 搜索功能 -->
+    <!-- Search function -->
     <div class="search-bar">
         <label>
             <input type="text" placeholder="Search for events..." class="search-input">
@@ -61,7 +61,7 @@
         </div>
     </div>
 
-    <!-- Upcoming 和 Past Event -->
+    <!-- Upcoming and Past Event -->
     <div class="content-lists">
         <div class="Upcoming-list">
             <h2>Upcoming Events List</h2>
@@ -117,7 +117,6 @@
     {#            </ul>#}
     {#        </div>#}
     {#    </div>#}
-
 </div>
 </body>
 </html>

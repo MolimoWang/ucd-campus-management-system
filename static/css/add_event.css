@@ -3,10 +3,10 @@ body {
     font-family: Arial, sans-serif;
     margin: 0;
     padding: 0;
-    background-image: url("../images/background_addevent.png"); /* 替换为您的背景图路径 */
-    background-size: cover; /* 确保背景图覆盖整个页面 */
-    background-repeat: no-repeat; /* 防止背景图重复 */
-    background-position: center; /* 居中背景图 */
+    background-image: url("../images/background_addevent.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
 }
 
 

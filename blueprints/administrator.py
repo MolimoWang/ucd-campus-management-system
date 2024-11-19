@@ -1,3 +1,15 @@
+"""
+Blueprint for the administrator module in the Flask application.
+This file:
+1. Provides routes to manage users (students, teachers, administrators, librarians, canteen staff).
+2. Includes role-based filtering and retrieval of user details.
+3. Implements user deletion with checks to prevent administrators from deleting themselves.
+
+Modules imported:
+- flask: For routing, templates, and sessions.
+- models: ORM models for interacting with the database.
+- decorators: Custom decorators, e.g., admin_check, to secure routes.
+"""
 from flask import Blueprint, session, flash, redirect, url_for, render_template, jsonify
 
 from models import *
@@ -5,6 +17,12 @@ from decorators import admin_check
 
 bp = Blueprint("administrator", __name__, url_prefix="/administrator_main")
 
+
+"""
+Administrator home route.
+- Allows administrators to view the main dashboard.
+- Includes a check to block non-admin users. Further refinement is required for guest access.
+"""
 @bp.route('/')
 @admin_check
 def administrator_main():
@@ -12,7 +30,12 @@ def administrator_main():
     user = User.query.get(session['user_id'])
     return render_template('account_manage_admin.html', user=user)
 
-# 获取学生用户
+
+"""
+Route to retrieve all student users.
+- Fetches student details by joining the `User` and `Student` tables.
+- Returns a JSON response with student-specific fields.
+"""
 @bp.route('users/students', methods=['GET'])
 def get_students():
     try:
@@ -38,7 +61,13 @@ def get_students():
     except Exception as e:
         return jsonify({'error': str(e)}), 500
 
-# 获取教师用户
+
+
+"""
+Route to retrieve all teacher users.
+- Fetches teacher details by joining the `User` and `Teacher` tables.
+- Returns a JSON response with teacher-specific fields.
+"""
 @bp.route('users/teachers', methods=['GET'])
 def get_teachers():
     try:
@@ -65,7 +94,11 @@ def get_teachers():
     except Exception as e:
         return jsonify({'error': str(e)}), 500
 
-# 获取管理员用户
+
+"""
+Route to retrieve all administrator users.
+- Filters users by the 'administrator' role and returns their details.
+"""
 @bp.route('users/administrators', methods=['GET'])
 def get_administrators():
     try:
@@ -88,6 +121,11 @@ def get_administrators():
     except Exception as e:
         return jsonify({'error': str(e)}), 500
 
+
+"""
+Route to retrieve all librarian users.
+- Filters users by the 'librarian' role and returns their details.
+"""
 @bp.route('users/librarians', methods=['GET'])
 def get_librarians():
     try:
@@ -111,7 +149,10 @@ def get_librarians():
         return jsonify({'error': str(e)}), 500
 
 
-# 获取食堂管理员用户
+"""
+Route to retrieve all canteen users.
+- Filters users by the 'canteen' role and returns their details.
+"""
 @bp.route('users/canteens', methods=['GET'])
 def get_canteens():
     try:
@@ -135,26 +176,28 @@ def get_canteens():
         return jsonify({'error': str(e)}), 500
 
 
+
+"""
+Route to delete a user by ID.
+- Includes checks to prevent administrators from deleting their own accounts.
+"""
 @bp.route('users/<int:user_id>', methods=['DELETE'])
 def delete_user(user_id):
     user = User.query.get_or_404(user_id)
 
-    # 检查当前删除的是否是管理员本人
     if user.id == session.get('user_id') and session.get('user_role') == 'administrator':
-        # 注销管理员的会话，让管理员飞起来
         print("Admin is attempting to delete their own account. Deletion not allowed.")
         flash("You cannot delete your own account.", "danger")
-        return jsonify({'error': "You cannot delete your own account."}), 403  # 返回403 Forbidden
+        return jsonify({'error': "You cannot delete your own account."}), 403
 
     try:
-        # 尝试删除用户
         print(f"Attempting to delete user from DB: {user.id}")
         db.session.delete(user)
         db.session.commit()
         print(f"User with ID {user.id} deleted successfully.")
 
-        # 返回一个空的 JSON 响应，避免前端解析错误
-        return jsonify({'message': 'User deleted successfully'}), 200  # 返回一个有效的 JSON 响应
+        # Return an empty JSON response to avoid front-end parsing errors
+        return jsonify({'message': 'User deleted successfully'}), 200
 
     except Exception as e:
         db.session.rollback()

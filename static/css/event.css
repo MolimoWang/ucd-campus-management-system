@@ -58,7 +58,7 @@ a {
     justify-content: center;
     align-items: center;
     text-align: center;
-    margin-left: 50px;  /* 调整为你需要的值，控制用户信息的位置 */
+    margin-left: 50px;
 }
 
 .user_state {
@@ -140,8 +140,8 @@ a {
 }
 
 .recommendation, .name, .context {
-    color: #fff; /* 文本颜色 */
-    font-size: 20px; /* 文本大小 */
+    color: #fff;
+    font-size: 20px;
     text-align: center;
 }
 

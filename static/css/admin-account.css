@@ -33,20 +33,20 @@ a {
     height: 150px;
     position: fixed;
     top: 0;
-    left: 120px; /* 确保页头和左侧导航栏无缝衔接 */
-    width: calc(100% - 120px); /* 留出导航栏宽度 */
+    left: 120px;
+    width: calc(100% - 120px);
     z-index: 10;
 }
 
 .logo-container {
     display: flex;
-    align-items: flex-start; /* 确保 logo 和名称向上对齐 */
+    align-items: flex-start;
 }
 
 .logo {
     width: 100px;
     height: auto;
-    margin-top: 0; /* 恢复默认 */
+    margin-top: 0;
 }
 
 .uni-name {
@@ -54,7 +54,7 @@ a {
     font-weight: bold;
     margin-left: 10px;
     color: #003366;
-    margin-top: 40px; /* 调整向上移动的距离 */
+    margin-top: 40px;
     line-height: 1;
 }
 
@@ -78,15 +78,15 @@ a {
     justify-content: center;
     align-items: center;
     text-align: center;
-    margin-left: 50px;  /* 调整为你需要的值，控制用户信息的位置 */
+    margin-left: 50px;
 }
 
 .user_state {
-    position: relative;  /* 添加position属性 */
+    position: relative;
     color: #003366;
     font-size: 25px;
     margin: 30px 20px 20px;
-    left: -180px;  /* 调整位置，移向左侧 */
+    left: -180px;
 }
 
 /* 左侧导航栏样式 */
