@@ -18,25 +18,25 @@ from decorators import student_check
 
 bp = Blueprint("student", __name__, url_prefix="/student_main")
 
-
 """
 Helper function to retrieve the logged-in user and student details.
 - Returns `None, None` if the user is not logged in or does not have the "student" role.
 - Queries the database for both `User` and `Student` information.
 """
+
+
 def get_user_and_student():
     user_id = session.get('user_id')
-    if not user_id:
+    if not user_id:  # Without user_id, return tourist status directly
         return None, None
 
     user_role = session.get('user_role')
-    if user_role in ['student', None]:
-        user = User.query.get(user_id)
-        student = Student.query.filter_by(id=user.id).first()
+    if user_role in ['student', None]:  # Students or tourists are allowed to access
+        user = User.query.get(user_id)  # Query users
+        student = Student.query.filter_by(id=user.id).first()  # Search for students
         return user, student
 
-    return None, None
-
+    return None, None  # Illegal access
 
 
 """
@@ -44,6 +44,8 @@ Main page for students.
 - Restricted to users with the "student" role.
 - Displays the student main dashboard.
 """
+
+
 @bp.route('/')
 @student_check
 def student_main():
@@ -56,6 +58,8 @@ Personal center page for students.
 - Restricted to users with the "student" role.
 - Displays personal details and role-specific actions.
 """
+
+
 @bp.route('/center')
 @student_check
 def center():
@@ -63,12 +67,13 @@ def center():
     return render_template('student_personal_center.html', user=user, student=student)
 
 
-
 """
 Student app dashboard.
 - Restricted to users with the "student" role.
 - Displays the app dashboard specific to students.
 """
+
+
 @bp.route('/app')
 @student_check
 def app():
@@ -76,12 +81,13 @@ def app():
     return render_template('studentapp.html', user=user, student=student)
 
 
-
 """
 Library page for students.
 - Restricted to users with the "student" role.
 - Displays library information.
 """
+
+
 @bp.route('/library')
 @student_check
 def library():
@@ -89,12 +95,13 @@ def library():
     return render_template('library.html', user=user)
 
 
-
 """
 Restaurant page for students.
 - Restricted to users with the "student" role.
 - Displays dining-related information.
 """
+
+
 @bp.route('/restaurant')
 @student_check
 def restaurant():
@@ -102,16 +109,17 @@ def restaurant():
     return render_template('restaurant.html', user=user)
 
 
-
 """
 Event management page for students.
 - Restricted to users with the "student" role.
 - Displays all events sorted by start time and highlights the current time.
 """
+
+
 @bp.route('/events')
 @student_check
 def events():
     user, _ = get_user_and_student()
-    all_events = Event.query.order_by(Event.start_time).all()
-    now = datetime.utcnow()
+    all_events = Event.query.order_by(Event.start_time).all()  # Get all events
+    now = datetime.utcnow()  # current time
     return render_template('event.html', user=user, events=all_events, now=now)

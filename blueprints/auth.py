@@ -20,11 +20,12 @@ from models import *
 # This page is used to manage authorization
 bp = Blueprint("auth", __name__, url_prefix="/")
 
-
 """
 Redirects to the login page as the default route.
 Clears any flash messages stored in the session.
 """
+
+
 @bp.route('/')
 def base():
     session.pop('_flashes', None)
@@ -36,24 +37,26 @@ Login route.
 - Handles GET requests to display the login form.
 - Handles POST requests to authenticate the user and set session data.
 """
+
+
 @bp.route("/login", methods=['GET', 'POST'])
 def login():
     form = LoginForm()
 
     if form.validate():
-        # 通过邮箱和密码登录
+        # Log in through email and password
         email = form.email.data
         password = form.password.data
 
-        # 查找用户
+        # Search for Users
         user = User.query.filter_by(email=email).first()
 
-        # 验证密码
+        # Verify password
         if user:
             if check_password_hash(user.password_hash, password):
-                session['user_id'] = user.id
-                session['user_role'] = user.role
-                flash('Login successful!', 'success')
+                session['user_id'] = user.id  # Save login status
+                session['user_role'] = user.role  # Storage role
+                flash('Login successful!', 'success')  # Login successful, display success message
 
                 role_redirects = {
                     'student': 'student.student_main',
@@ -65,13 +68,12 @@ def login():
                 }
                 return redirect(url_for(role_redirects.get(session.get('user_role'), 'auth.login')))
             else:
-                flash('Invalid email or password.', 'error')
+                flash('Invalid email or password.', 'error')  # Password error, displaying error message
         else:
-            flash('User not found.', 'error')
+            flash('User not found.', 'error')  # User does not exist, error message displayed
             return redirect(url_for("auth.login"))
 
     return render_template('login.html', form=form)
-
 
 
 """
@@ -79,9 +81,11 @@ Registration route.
 - Handles GET requests to display the registration form.
 - Handles POST requests to create a new user in the database.
 """
+
+
 @bp.route("/register", methods=['GET', 'POST'])
 def register():
-    form = RegisterForm(request.form)
+    form = RegisterForm(request.form)  # Create a form instance
 
     if request.method == 'GET':
         return render_template("register.html", form=form)
@@ -92,11 +96,13 @@ def register():
             password = form.password.data
             user_type = form.user_type.data
 
+            # Create a new user
             new_user = User(
                 username=username,
                 email=email,
+                # Encrypt the password to enhance system security and prevent theft
                 password_hash=generate_password_hash(password),
-                role=user_type
+                role=user_type  # user type
             )
             try:
                 db.session.add(new_user)
@@ -121,6 +127,7 @@ def register():
             return redirect(url_for('auth.login'))
 
         else:
+            # If the form validation fails, an error message will be displayed
             for field, errors in form.errors.items():
                 for error in errors:
                     flash(f"{field.capitalize()}: {error}", 'error')
@@ -129,20 +136,20 @@ def register():
             return render_template('register.html', form=form)
 
 
-
 """
 Guest login route.
 - Sets session data for a guest user.
 - Redirects to the student main page.
 """
+
+
 @bp.route("/guest_login")
 def guest_login():
-
-    session['user_id'] = None
-    session['user_role'] = None
+    # Set tourist identity
+    session['user_id'] = None  # Do not set user ID
+    session['user_role'] = None  # Tourist role
     flash('You are now logged in as a Guest.')
-    return redirect(url_for('student.student_main'))
-
+    return redirect(url_for('student.student_main'))  # Reuse student homepage
 
 
 """
@@ -150,9 +157,11 @@ Logout route.
 - Clears the session data for the user.
 - Redirects to the login page.
 """
+
+
 @bp.route("/logout")
 def logout():
-    session.pop('user_id', None)
-    session.pop('user_role', None)
+    session.pop('user_id', None)  # Remove user session
+    session.pop('user_role', None)  # Remove user role
     flash('You have been logged out.')
     return redirect(url_for('auth.login'))

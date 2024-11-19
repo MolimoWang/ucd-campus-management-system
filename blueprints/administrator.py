@@ -17,16 +17,16 @@ from decorators import admin_check
 
 bp = Blueprint("administrator", __name__, url_prefix="/administrator_main")
 
-
 """
 Administrator home route.
 - Allows administrators to view the main dashboard.
 - Includes a check to block non-admin users. Further refinement is required for guest access.
 """
+
+
 @bp.route('/')
 @admin_check
 def administrator_main():
-    # 这里是把除了admin以外的人员拦截,但应该是还有游客访问,后面还需要调整
     user = User.query.get(session['user_id'])
     return render_template('account_manage_admin.html', user=user)
 
@@ -36,10 +36,13 @@ Route to retrieve all student users.
 - Fetches student details by joining the `User` and `Student` tables.
 - Returns a JSON response with student-specific fields.
 """
+
+
 @bp.route('users/students', methods=['GET'])
 def get_students():
     try:
-        users = db.session.query(User, Student).join(Student, User.id == Student.id).filter(User.role == 'student').all()
+        users = db.session.query(User, Student).join(Student, User.id == Student.id).filter(
+            User.role == 'student').all()
 
         if not users:
             return jsonify({'error': 'No students found'}), 404
@@ -50,9 +53,9 @@ def get_students():
                 'id': user.id,
                 'name': user.username,
                 'email': user.email,
-                'department': getattr(extra, 'department', None),
-                'timetable': getattr(extra, 'timetable', None),
-                'dorm': getattr(extra, 'dorm', None),
+                'department': getattr(extra, 'department', None),  # Get department field
+                'timetable': getattr(extra, 'timetable', None),  # Student specific fields
+                'dorm': getattr(extra, 'dorm', None),  # Student specific fields
             }
             result.append(user_data)
 
@@ -62,16 +65,18 @@ def get_students():
         return jsonify({'error': str(e)}), 500
 
 
-
 """
 Route to retrieve all teacher users.
 - Fetches teacher details by joining the `User` and `Teacher` tables.
 - Returns a JSON response with teacher-specific fields.
 """
+
+
 @bp.route('users/teachers', methods=['GET'])
 def get_teachers():
     try:
-        users = db.session.query(User, Teacher).join(Teacher, User.id == Teacher.id).filter(User.role == 'teacher').all()
+        users = db.session.query(User, Teacher).join(Teacher, User.id == Teacher.id).filter(
+            User.role == 'teacher').all()
 
         if not users:
             return jsonify({'error': 'No teachers found'}), 404
@@ -82,10 +87,10 @@ def get_teachers():
                 'id': user.id,
                 'name': user.username,
                 'email': user.email,
-                'department': getattr(extra, 'department', None),
-                'office_location': getattr(extra, 'office_location', None),
-                'office_hours': getattr(extra, 'office_hours', None),
-                'modules_taught': getattr(extra, 'modules_taught', None),
+                'department': getattr(extra, 'department', None),  # Get department field
+                'office_location': getattr(extra, 'office_location', None),  # Teacher specific fields
+                'office_hours': getattr(extra, 'office_hours', None),  # Teacher specific fields
+                'modules_taught': getattr(extra, 'modules_taught', None),  # Teacher specific fields
             }
             result.append(user_data)
 
@@ -99,6 +104,8 @@ def get_teachers():
 Route to retrieve all administrator users.
 - Filters users by the 'administrator' role and returns their details.
 """
+
+
 @bp.route('users/administrators', methods=['GET'])
 def get_administrators():
     try:
@@ -126,6 +133,8 @@ def get_administrators():
 Route to retrieve all librarian users.
 - Filters users by the 'librarian' role and returns their details.
 """
+
+
 @bp.route('users/librarians', methods=['GET'])
 def get_librarians():
     try:
@@ -153,6 +162,8 @@ def get_librarians():
 Route to retrieve all canteen users.
 - Filters users by the 'canteen' role and returns their details.
 """
+
+
 @bp.route('users/canteens', methods=['GET'])
 def get_canteens():
     try:
@@ -176,11 +187,12 @@ def get_canteens():
         return jsonify({'error': str(e)}), 500
 
 
-
 """
 Route to delete a user by ID.
 - Includes checks to prevent administrators from deleting their own accounts.
 """
+
+
 @bp.route('users/<int:user_id>', methods=['DELETE'])
 def delete_user(user_id):
     user = User.query.get_or_404(user_id)

@@ -16,8 +16,6 @@ from wtforms import StringField, PasswordField, SubmitField, SelectField
 from wtforms.validators import DataRequired, Email, Length
 from models import *
 
-
-
 """
 Form for user registration.
 - Fields:
@@ -28,8 +26,11 @@ Form for user registration.
 - Validation:
   1. Unique email check against the database.
 """
+
+
 class RegisterForm(FlaskForm):
-    username = StringField('Username', validators=[DataRequired(), Length(min=4, max=150, message="Invalid username format.")])
+    username = StringField('Username',
+                           validators=[DataRequired(), Length(min=4, max=150, message="Invalid username format.")])
     email = StringField('Email', validators=[DataRequired(), Email(message="Invalid email format.")])
     password = PasswordField('Password', validators=[DataRequired(), Length(min=6, message="Invalid password format.")])
     user_type = SelectField('User Type', choices=[
@@ -40,21 +41,19 @@ class RegisterForm(FlaskForm):
         ('canteen', 'Canteen Staff')
     ], validators=[DataRequired()])
 
-
-
     """
       Custom validator for email field.
       - Checks if the email already exists in the database.
       - Raises a validation error if the email is already registered.
       """
+
     def validate_email(self, field):
         email = field.data
         user = User.query.filter_by(email=email).first()
         if user:
-            raise wtforms.ValidationError(message="该邮箱已经被注册")
+            raise wtforms.ValidationError(message="This email has already been registered")
 
     submit = SubmitField('Register')
-
 
 
 """
@@ -64,6 +63,8 @@ Form for user login.
   2. Password: Required.
 - No custom validations in this form.
 """
+
+
 class LoginForm(FlaskForm):
     email = StringField('Email', validators=[DataRequired(), Email()])
     password = PasswordField('Password', validators=[DataRequired()])

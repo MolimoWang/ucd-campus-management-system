@@ -1,5 +1,5 @@
-let today_slideIndex = 0; // 将索引初始化为0
-let today_timer = null; // 存储定时器
+let today_slideIndex = 0; // Initialize the index to 0
+let today_timer = null; // Storage timer
 
 let today_images = [
     "../static/images/food4.png",
@@ -15,12 +15,12 @@ function showTodaySlides() {
     let slide = document.getElementById("today-food-image");
     let food_slide = document.getElementById("today-food-description")
     today_slideIndex++
-    if (today_slideIndex >= today_images.length) { // 使用 >= 确保索引不超过数组长度
-        today_slideIndex = 0 // 重置为0，而非1
+    if (today_slideIndex >= today_images.length) { // Use>=to ensure that the index does not exceed the length of the array
+        today_slideIndex = 0 // Reset to 0 instead of 1
     }
     slide.src = today_images[today_slideIndex];
     food_slide.textContent = today_description[today_slideIndex]
-    resetTimer(); // 重置并重新启动定时器
+    resetTimer(); // Reset and restart the timer
 }
 
 function plusTodaySlides(n) {
@@ -29,9 +29,9 @@ function plusTodaySlides(n) {
 
 function showTodaySlidesManual(n) {
     if (n >= today_images.length) {
-        today_slideIndex = 0 // 如果超过数组长度，重置为0
+        today_slideIndex = 0 // If the array length is exceeded, reset to 0
     } else if (n < 0) {
-        today_slideIndex = today_images.length - 1 // 如果小于0，设置为最后一张图片
+        today_slideIndex = today_images.length - 1 // If less than 0, set as the last image
     } else {
         today_slideIndex = n
     }
@@ -39,15 +39,15 @@ function showTodaySlidesManual(n) {
     let food_slide = document.getElementById("today-food-description")
     slide.src = today_images[today_slideIndex]
     food_slide.textContent = today_description[today_slideIndex]
-    resetTimer(); // 重置并重新启动定时器
+    resetTimer(); // Reset and restart the timer
 }
 
 function resetTimer() {
-    clearTimeout(today_timer) // 清除之前的定时器
-    today_timer = setTimeout(showTodaySlides, 3000) // 设置新的定时器
+    clearTimeout(today_timer) // Clear the previous timer
+    today_timer = setTimeout(showTodaySlides, 3000) // Set a new timer
 }
 
-// 启动自动轮播
+// Activate automatic carousel
 window.onload = function () {
     showTodaySlidesManual(today_slideIndex)
     resetTimer()
