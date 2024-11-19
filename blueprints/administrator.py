@@ -185,22 +185,19 @@ Route to delete a user by ID.
 def delete_user(user_id):
     user = User.query.get_or_404(user_id)
 
-    # 检查当前删除的是否是管理员本人
     if user.id == session.get('user_id') and session.get('user_role') == 'administrator':
-        # 注销管理员的会话，让管理员飞起来
         print("Admin is attempting to delete their own account. Deletion not allowed.")
         flash("You cannot delete your own account.", "danger")
-        return jsonify({'error': "You cannot delete your own account."}), 403  # 返回403 Forbidden
+        return jsonify({'error': "You cannot delete your own account."}), 403
 
     try:
-        # 尝试删除用户
         print(f"Attempting to delete user from DB: {user.id}")
         db.session.delete(user)
         db.session.commit()
         print(f"User with ID {user.id} deleted successfully.")
 
-        # 返回一个空的 JSON 响应，避免前端解析错误
-        return jsonify({'message': 'User deleted successfully'}), 200  # 返回一个有效的 JSON 响应
+        # Return an empty JSON response to avoid front-end parsing errors
+        return jsonify({'message': 'User deleted successfully'}), 200
 
     except Exception as e:
         db.session.rollback()

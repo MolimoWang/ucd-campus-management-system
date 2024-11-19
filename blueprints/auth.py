@@ -1,20 +1,41 @@
+"""
+Blueprint for authentication and authorization management.
+This file:
+1. Handles user login and registration.
+2. Manages session data for user roles and authentication.
+3. Provides routes for guest login and logout.
+
+Modules imported:
+- flask: For routing, templates, session management, and request handling.
+- werkzeug.security: For secure password hashing and validation.
+- blueprints.forms: Custom forms for login and registration.
+- models: ORM models for database operations.
+"""
 from flask import Blueprint, flash, session, redirect, url_for, render_template, request
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from blueprints.forms import LoginForm, RegisterForm
 from models import *
 
-# 这个页面用来管理授权
+# This page is used to manage authorization
 bp = Blueprint("auth", __name__, url_prefix="/")
 
+
+"""
+Redirects to the login page as the default route.
+Clears any flash messages stored in the session.
+"""
 @bp.route('/')
 def base():
     session.pop('_flashes', None)
     return redirect(url_for('auth.login'))
 
-# GET: 从服务器上获取数据
-# POST: 向服务器提交数据
 
+"""
+Login route.
+- Handles GET requests to display the login form.
+- Handles POST requests to authenticate the user and set session data.
+"""
 @bp.route("/login", methods=['GET', 'POST'])
 def login():
     form = LoginForm()
@@ -52,6 +73,12 @@ def login():
     return render_template('login.html', form=form)
 
 
+
+"""
+Registration route.
+- Handles GET requests to display the registration form.
+- Handles POST requests to create a new user in the database.
+"""
 @bp.route("/register", methods=['GET', 'POST'])
 def register():
     form = RegisterForm(request.form)  # 创建表单实例
@@ -103,6 +130,14 @@ def register():
 
             print(form.errors)
             return render_template('register.html', form=form)
+
+
+
+"""
+Guest login route.
+- Sets session data for a guest user.
+- Redirects to the student main page.
+"""
 @bp.route("/guest_login")
 def guest_login():
     # 设置游客身份
@@ -111,6 +146,13 @@ def guest_login():
     flash('You are now logged in as a Guest.')
     return redirect(url_for('student.student_main'))  # 重用学生主页面
 
+
+
+"""
+Logout route.
+- Clears the session data for the user.
+- Redirects to the login page.
+"""
 @bp.route("/logout")
 def logout():
     session.pop('user_id', None)  # 移除用户会话
