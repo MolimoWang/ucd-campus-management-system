@@ -23,9 +23,11 @@ User model:
   - role: Role of the user (e.g., student, teacher, librarian).
   - created_at: Timestamp when the user was created.
 """
+
+
 class User(db.Model):
     id = db.Column(db.Integer, primary_key=True)
-    username = db.Column(db.String(150), nullable=False)  # 去掉 unique=True
+    username = db.Column(db.String(150), nullable=False)
     email = db.Column(db.String(150), unique=True, nullable=False)
     password_hash = db.Column(db.String(200), nullable=False)
     role = db.Column(db.String(50), nullable=False)
@@ -41,9 +43,11 @@ Student model:
   - dorm: Dormitory information (default: "null").
   - department: Department of the student (default: "null").
 """
+
+
 class Student(db.Model):
     id = db.Column(db.Integer, db.ForeignKey('user.id', ondelete='CASCADE'), primary_key=True)
-    timetable = db.Column(db.String(200), default='')  # 默认值为空字符串
+    timetable = db.Column(db.String(200), default='')  # The default value is an empty string
     dorm = db.Column(db.String(100), default="null")
     department = db.Column(db.String(100), default="null")
 
@@ -57,6 +61,8 @@ Student model:
   - dorm: Dormitory information (default: "null").
   - department: Department of the student (default: "null").
 """
+
+
 class Teacher(db.Model):
     id = db.Column(db.Integer, db.ForeignKey('user.id', ondelete='CASCADE'), primary_key=True)
     office_location = db.Column(db.String(100))
@@ -74,6 +80,8 @@ CafeteriaMenu model:
   - dishes: Textual description of the dishes.
   - staff_id: Foreign key referencing User (canteen staff).
 """
+
+
 class CafeteriaMenu(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     date = db.Column(db.Date, nullable=False)
@@ -93,6 +101,8 @@ Event model:
   - description: Optional description of the event.
   - created_by: Foreign key referencing User (event creator).
 """
+
+
 class Event(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     title = db.Column(db.String(200), nullable=False)
@@ -110,6 +120,8 @@ EventParticipants model:
   - event_id: Foreign key referencing Event.
   - participant_id: Foreign key referencing User.
 """
+
+
 class EventParticipants(db.Model):
     event_id = db.Column(db.Integer, db.ForeignKey('event.id'), primary_key=True)
     participant_id = db.Column(db.Integer, db.ForeignKey('user.id'), primary_key=True)
@@ -125,6 +137,8 @@ Book model:
   - author: Author of the book.
   - published_year: Year the book was published.
 """
+
+
 class Book(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     title = db.Column(db.String(200), nullable=False)
@@ -143,6 +157,8 @@ Book model:
   - author: Author of the book.
   - published_year: Year the book was published.
 """
+
+
 class BookType(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     type_name = db.Column(db.String(100), nullable=False)
@@ -155,6 +171,8 @@ BookToType model:
   - book_id: Foreign key referencing Book.
   - type_id: Foreign key referencing BookType.
 """
+
+
 class BookToType(db.Model):
     book_id = db.Column(db.Integer, db.ForeignKey('book.id'), primary_key=True)
     type_id = db.Column(db.Integer, db.ForeignKey('book_type.id'), primary_key=True)
@@ -169,6 +187,8 @@ BorrowingRecord model:
   - book_id: Foreign key referencing Book.
   - borrowed_at: Timestamp when the book was borrowed.
 """
+
+
 class BorrowingRecord(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
@@ -185,6 +205,8 @@ BorrowingRecord model:
   - book_id: Foreign key referencing Book.
   - borrowed_at: Timestamp when the book was borrowed.
 """
+
+
 class ReturningRecord(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)

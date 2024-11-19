@@ -1,5 +1,5 @@
-let slideIndex = 0; // 将索引初始化为0
-let timer = null; // 存储定时器
+let slideIndex = 0; // Initialize the index to 0
+let timer = null; // Storage timer
 
 let images = [
     "../static/images/food1.png",
@@ -17,12 +17,12 @@ function showSlides() {
     let slide = document.getElementById("food-image");
     let food_slide = document.getElementById("food-description")
     slideIndex++
-    if (slideIndex >= images.length) { // 使用 >= 确保索引不超过数组长度
-        slideIndex = 0 // 重置为0，而非1
+    if (slideIndex >= images.length) { // Use>=to ensure that the index does not exceed the length of the array
+        slideIndex = 0 // Reset to 0 instead of 1
     }
     slide.src = images[slideIndex];
     food_slide.textContent = description[slideIndex]
-    resetTimer(); // 重置并重新启动定时器
+    resetTimer(); // Reset and restart the timer
 }
 
 function plusSlides(n) {
@@ -31,9 +31,9 @@ function plusSlides(n) {
 
 function showSlidesManual(n) {
     if (n >= images.length) {
-        slideIndex = 0 // 如果超过数组长度，重置为0
+        slideIndex = 0 // If the array length is exceeded, reset to 0
     } else if (n < 0) {
-        slideIndex = images.length - 1 // 如果小于0，设置为最后一张图片
+        slideIndex = images.length - 1 // If less than 0, set as the last image
     } else {
         slideIndex = n
     }
@@ -41,15 +41,15 @@ function showSlidesManual(n) {
     let food_slide = document.getElementById("food-description")
     slide.src = images[slideIndex]
     food_slide.textContent = description[slideIndex]
-    resetTimer(); // 重置并重新启动定时器
+    resetTimer(); // Reset and restart the timer
 }
 
 function resetTimer() {
-    clearTimeout(timer) // 清除之前的定时器
-    timer = setTimeout(showSlides, 3000) // 设置新的定时器
+    clearTimeout(timer) // Clear the previous timer
+    timer = setTimeout(showSlides, 3000) // Set a new timer
 }
 
-// 启动自动轮播
+// Activate automatic carousel
 window.onload = function () {
     showSlidesManual(slideIndex)
     resetTimer()
