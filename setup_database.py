@@ -1,41 +1,70 @@
+"""
+Database management script for Flask application.
+This file:
+1. Checks if the database exists; if not, creates it.
+2. Resets the database structure and data using an SQL file.
+3. Utilizes SQLAlchemy utilities and subprocess for database operations.
+
+Modules imported:
+- sqlalchemy_utils: Provides functions to check and create databases.
+- sqlalchemy: Used to create an engine for database connections.
+- config: Custom configuration module containing database connection details.
+- os: For handling file paths.
+- subprocess: For executing SQL files via command-line.
+
+Note:
+- The `stage3.sql` file should contain the SQL script to set up the database schema and initial data.
+"""
 from sqlalchemy_utils import database_exists, create_database
 from sqlalchemy import create_engine
-import config  # 确保 config 模块中定义了 SQLALCHEMY_DATABASE_URI 和其他数据库连接变量
+import config
 import os
 import subprocess
 
-# 从 config 中获取数据库 URI
+# Retrieve database URI from config
 DATABASE_URI = config.SQLALCHEMY_DATABASE_URI
 SQL_FILE_PATH = os.path.join(os.path.dirname(__file__), 'stage3.sql')  # sql 文件的路径
 
 
+
+"""
+Function to create the database if it does not exist.
+- Uses SQLAlchemy utilities to check and create the database.
+- Calls `reset_database` to apply the schema and initial data.
+"""
 def create_database_if_not_exists():
     engine = create_engine(DATABASE_URI)
     # 检查数据库是否存在
     if not database_exists(engine.url):
-        print(f"数据库 '{config.DATABASE}' 不存在，正在创建数据库...")
+        print(f"Database '{config.DATABASE}' does not exist. Creating the database...")
         create_database(engine.url)
-        print(f"数据库 '{config.DATABASE}' 创建成功。")
+        print(f"Database '{config.DATABASE}' does not exist. Creating the database...")
         reset_database()
     else:
-        print(f"数据库 '{config.DATABASE}' 已存在，正在重置数据库结构和数据...")
+        print(f"Database '{config.DATABASE}' already exists. Resetting database structure and data...")
         reset_database()
 
 
+
+
+"""
+Function to reset the database.
+- Executes an SQL file to set up the schema and populate initial data.
+- Uses `subprocess` to run the SQL script via a MySQL command.
+"""
 def reset_database():
-    # 通过执行 SQL 文件重置数据库
     if os.path.exists(SQL_FILE_PATH):
-        print("正在通过 SQL 文件重置数据库结构和数据...")
+        print("Resetting database structure and data using the SQL file...")
         command = f'mysql -u {config.USERNAME} -p{config.PASSWORD} -h {config.HOSTNAME} {config.DATABASE} < "{SQL_FILE_PATH}"'
         result = subprocess.run(command, shell=True, capture_output=True, text=True)
         if result.returncode == 0:
-            print("数据库重置成功。")
+            print("Database reset successfully.")
         else:
-            print(f"重置数据库时出错：{result.stderr}")
+            print(f"Error occurred while resetting the database: {result.stderr}")
     else:
-        print(f"找不到 SQL 文件 '{SQL_FILE_PATH}'，请确保该文件存在于项目根目录中。")
+        print(f"SQL file '{SQL_FILE_PATH}'not found. Ensure the file exists in the project root directory.")
 
 
-# 执行数据库创建或重置
+# Execute database creation or reset
 if __name__ == "__main__":
     create_database_if_not_exists()
