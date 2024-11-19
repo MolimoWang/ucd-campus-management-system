@@ -1,11 +1,22 @@
-import os
+"""
+Main Flask application file for managing the entire project.
+This file:
+1. Initializes the Flask app and configures it with the required settings.
+2. Registers blueprints for different modules (authentication, administration, etc.).
+3. Sets up database integration and migration.
+4. Provides context processors and before-request hooks for user session handling.
+
+Modules imported:
+- config: Custom configuration for the Flask app.
+- flask: Flask framework for routing, templates, sessions, and more.
+- exts: External extensions such as the database.
+- models: ORM models representing database tables.
+- werkzeug.security: Functions for secure password handling.
+- blueprints: Modular blueprints for different application roles and features.
+"""
 import config
 from flask import Flask, render_template, request, redirect, url_for, flash, session, jsonify, g
-from functools import wraps
-from exts import db
 from models import *
-from werkzeug.security import generate_password_hash, check_password_hash
-from blueprints.forms import RegisterForm, LoginForm
 from flask_migrate import Migrate
 
 from blueprints.auth import bp as auth_bp
@@ -17,7 +28,7 @@ from blueprints.teacher import bp as teacher_bp
 
 app = Flask(__name__)
 
-# 绑定配置文件
+# Binding profile
 app.config.from_object(config)
 
 db.init_app(app)
@@ -31,7 +42,11 @@ app.register_blueprint(librarian_bp)
 app.register_blueprint(student_bp)
 app.register_blueprint(teacher_bp)
 
-
+"""
+    Hook executed before every request.
+    Checks if the user is logged in by retrieving their user ID from the session.
+    If the user is logged in, the user object is stored in Flask's 'g' global variable.
+    """
 @app.before_request
 def my_before_request():
     user_id = session.get("user_id")
@@ -41,11 +56,17 @@ def my_before_request():
     else:
         setattr(g, "user", None)
 
+
+
+"""
+Context processor to make the user object globally available in templates.
+Returns the current user stored in Flask's 'g' global variable.
+"""
 @app.context_processor
 def my_context_processor():
     return {"user": g.user}
 
 if __name__ == '__main__':
     with app.app_context():
-        db.create_all()  # 确保创建所有表
+        db.create_all()  # Ensure that all tables are created
     app.run(debug=True)
