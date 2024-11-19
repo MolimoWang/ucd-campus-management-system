@@ -1,4 +1,4 @@
-/* 全局样式 */
+
 * {
     margin: 0;
     padding: 0;
@@ -20,12 +20,12 @@ a {
     padding: 20px;
 }
 
-/* 页头样式 */
+
 .header {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    background-image: url('../images/background-login.png'); /* 添加背景图片 */
+    background-image: url('../images/background-login.png');
     padding: 10px 60px;
     border-bottom: 2px solid #ccc;
     background-size: cover;
@@ -33,21 +33,21 @@ a {
     height: 150px;
     position: fixed;
     top: 0;
-    left: 80px; /* 确保页头和左侧导航栏无缝衔接 */
-    width: calc(100% - 80px); /* 留出导航栏宽度 */
+    left: 80px;
+    width: calc(100% - 80px);
     z-index: 10;
 
 }
 
 .logo-container {
     display: flex;
-    align-items: flex-start; /* 确保 logo 和名称向上对齐 */
+    align-items: flex-start;
 }
 
 .logo {
     width: 100px;
     height: auto;
-    margin-top: 0; /* 恢复默认 */
+    margin-top: 0;
 }
 
 .uni-name {
@@ -55,7 +55,7 @@ a {
     font-weight: bold;
     margin-left: 10px;
     color: #003366;
-    margin-top: 40px; /* 调整向上移动的距离 */
+    margin-top: 40px;
     line-height: 1;
 }
 
@@ -88,10 +88,10 @@ a {
     font-size: 16px;
 }
 
-/* 左侧导航栏样式 */
+
 .sidebar {
  width: 120px;
-     background: linear-gradient(to bottom, #003366, #66a3cc); /* 从深蓝到浅蓝的渐变 */
+     background: linear-gradient(to bottom, #003366, #66a3cc);
     position: fixed;
     top: 0;
     left: 0;
@@ -104,14 +104,14 @@ a {
     z-index: 11;
 }
 .sidebar img {
-    width: 120px;  /* 调整logo的宽度 */
-    height: auto; /* 保持比例 */
+    width: 120px;
+    height: auto;
     margin-bottom: 20px;
 }
 
-/* 导航栏中的按钮 */
+
 .nav-button {
-    width: 120px; /* 调整宽度以适应更宽的导航栏 */
+    width: 120px;
     height: 120px;
     background-color: transparent;
     border: none;
@@ -123,19 +123,19 @@ a {
     justify-content: center;
 }
 
-/* 导航栏 logo 的样式 */
+
 .sidebar-logo {
-    width: 100px; /* 调整 logo 的宽度 */
-    height: 100px; /* 调整 logo 的高度 */
+    width: 100px;
+    height: 100px;
     margin-bottom: 20px;
 }
 
-/* 导航按钮图标的样式 */
+
 .nav-button img {
     width: 60px;
     height: 60px;
     margin-bottom: 5px;
-    filter: brightness(0) invert(1); /* 将黑色图标变为白色 */
+    filter: brightness(0) invert(1);
 }
 
 
@@ -153,17 +153,17 @@ a {
     font-size: 14px;
 }
 
-/* 搜索食物 */
+
 .restaurant_display{
     width: 100%;
      background-image: url('../images/background-res.jpg');
-     background-size: cover; /* 确保背景图片不拉伸 */
+     background-size: cover;
     background-repeat: no-repeat;
     color: #fff;
     padding: 20px;
     margin-right: 40px;
     border-radius: 8px;
-    margin-left: 60px; /* 调整主内容位置以适应导航栏宽度 */
+    margin-left: 60px;
     margin-top: 150px;
     padding: 20px
 
@@ -196,15 +196,14 @@ a {
     background-color: #1a73b8;
 }
 
-/* 食物的图片和描述 */
 
 .restaurant_display{
     text-align: center;
 }
 
 .restaurant_food_display{
-    display: flex; /* 启用Flexbox布局 */
-    justify-content: center; /* 两个子元素之间保留一些空间 */
+    display: flex;
+    justify-content: center;
 }
 
 .food_display, .today_display{
@@ -219,29 +218,29 @@ a {
 }
 
 .prev, .next {
-    font-size: 24px; /* 设置图标的大小 */
-    cursor: pointer; /* 鼠标悬浮时显示指针形状 */
-    user-select: none; /* 防止文字被选中 */
+    font-size: 24px;
+    cursor: pointer;
+    user-select: none;
 }
 
 .center-image, .today-center-image{
-    width: 300px; /* 限制图片的最大宽度为容器宽度 */
-    height: 250px; /* 自动调整高度，保持宽高比 */
-    max-height: 300px; /* 限制图片的最大高度 */
-    margin: 20px 20px; /* 增加水平居中 */
-    display: block; /* 确保图片不显示为行内元素 */
+    width: 300px;
+    height: 250px;
+    max-height: 300px;
+    margin: 20px 20px;
+    display: block;
 
 }
 
 .recommendation, .today_dishes{
-    color: #fff; /* 文本颜色 */
-    font-size: 20px; /* 文本大小 */
+    color: #fff;
+    font-size: 20px;
     text-align: center;
 }
 
 .image-description, .today-image-description {
-    color: #fff; /* 文本颜色 */
-    font-size: 20px; /* 文本大小 */
+    color: #fff;
+    font-size: 20px;
     text-align: center;
 }
 
@@ -255,10 +254,10 @@ a {
     border-radius: 5px;
     cursor: pointer;
     margin: 10px;
-    position: fixed; /* 固定位置 */
+    position: fixed;
     top: 180px;
-    left: 120px; /* 距离左侧 20px */
-    z-index: 100; /* 确保按钮在其他元素之上 */
+    left: 120px;
+    z-index: 100;
 }
 
 .back-button:hover {

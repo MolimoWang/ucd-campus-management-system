@@ -94,8 +94,8 @@ def dining():
 @bp.route('/events')
 @teacher_check
 def events():
-    all_events = Event.query.order_by(Event.start_time).all()  # 查询所有事件
-    now = datetime.utcnow()  # 获取当前时间
+    all_events = Event.query.order_by(Event.start_time).all()
+    now = datetime.utcnow()
     return render_template('event.html', user=User.query.get(session['user_id']), events=all_events, now=now)
 
 
