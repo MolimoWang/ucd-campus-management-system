@@ -23,18 +23,18 @@ import subprocess
 
 # Retrieve database URI from config
 DATABASE_URI = config.SQLALCHEMY_DATABASE_URI
-SQL_FILE_PATH = os.path.join(os.path.dirname(__file__), 'stage3.sql')  # sql 文件的路径
-
-
+SQL_FILE_PATH = os.path.join(os.path.dirname(__file__), 'stage3.sql')  # Path to SQL file
 
 """
 Function to create the database if it does not exist.
 - Uses SQLAlchemy utilities to check and create the database.
 - Calls `reset_database` to apply the schema and initial data.
 """
+
+
 def create_database_if_not_exists():
     engine = create_engine(DATABASE_URI)
-    # 检查数据库是否存在
+    # Check if the database exists
     if not database_exists(engine.url):
         print(f"Database '{config.DATABASE}' does not exist. Creating the database...")
         create_database(engine.url)
@@ -45,13 +45,13 @@ def create_database_if_not_exists():
         reset_database()
 
 
-
-
 """
 Function to reset the database.
 - Executes an SQL file to set up the schema and populate initial data.
 - Uses `subprocess` to run the SQL script via a MySQL command.
 """
+
+
 def reset_database():
     if os.path.exists(SQL_FILE_PATH):
         print("Resetting database structure and data using the SQL file...")

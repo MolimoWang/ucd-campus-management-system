@@ -47,6 +47,8 @@ app.register_blueprint(teacher_bp)
     Checks if the user is logged in by retrieving their user ID from the session.
     If the user is logged in, the user object is stored in Flask's 'g' global variable.
     """
+
+
 @app.before_request
 def my_before_request():
     user_id = session.get("user_id")
@@ -57,14 +59,16 @@ def my_before_request():
         setattr(g, "user", None)
 
 
-
 """
 Context processor to make the user object globally available in templates.
 Returns the current user stored in Flask's 'g' global variable.
 """
+
+
 @app.context_processor
 def my_context_processor():
     return {"user": g.user}
+
 
 if __name__ == '__main__':
     with app.app_context():

@@ -23,6 +23,8 @@ Main page for teachers.
 - Restricted to users with the "teacher" role.
 - Displays the main dashboard for teachers.
 """
+
+
 @bp.route('/', endpoint='teacher_main')
 @teacher_check
 def teacher_main():
@@ -38,6 +40,8 @@ Teacher app dashboard.
 - Restricted to users with the "teacher" role.
 - Displays the app dashboard specific to teachers.
 """
+
+
 @bp.route('/app', endpoint='teacher_app')
 @teacher_check
 def teacher_app():
@@ -45,12 +49,13 @@ def teacher_app():
     return render_template('teacherapp.html', user=user)
 
 
-
 """
 Personal center page for teachers.
 - Restricted to users with the "teacher" role.
 - Displays personal details and role-specific actions.
 """
+
+
 @bp.route('/center', endpoint='teacher_center')
 @teacher_check
 def teacher_center():
@@ -58,12 +63,13 @@ def teacher_center():
     return render_template('teacher_personal_center.html', user=user)
 
 
-
 """
 Library page for teachers.
 - Restricted to users with the "teacher" role.
 - Displays library information.
 """
+
+
 @bp.route('/library')
 @teacher_check
 def library():
@@ -71,17 +77,19 @@ def library():
     return render_template('library.html', user=user)
 
 
-
 """
 Dining page for teachers.
 - Restricted to users with the "teacher" role.
 - Displays dining-related information.
 """
+
+
 @bp.route('/dining')
 @teacher_check
 def dining():
     user = User.query.get(session['user_id'])
     return render_template('restaurant.html', user=user)
+
 
 @bp.route('/events')
 @teacher_check
@@ -96,10 +104,12 @@ Event management page for teachers.
 - Restricted to users with the "teacher" role.
 - Displays all events sorted by start time and highlights the current time.
 """
+
+
 @bp.route('/add_event', methods=['GET', 'POST'])
 @teacher_check
 def add_event():
-    if request.method == 'POST':  # 确保这里使用 Flask 的 request
+    if request.method == 'POST':
         title = request.form['title']
         location = request.form['location']
         start_time = request.form['start_time']
@@ -120,4 +130,3 @@ def add_event():
         return redirect(url_for('teacher.events'))
 
     return render_template('add_event.html', user=User.query.get(session['user_id']))
-

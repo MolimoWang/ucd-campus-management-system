@@ -8,15 +8,15 @@ document.addEventListener('DOMContentLoaded', function () {
             right: 'dayGridMonth,timeGridWeek,timeGridDay'
         },
         dayCellDidMount: function (args) {
-            // 获取今天的日期，格式化为 'YYYY-MM-DD'
+            // Retrieve today's date and format it as' YYYY-MM-DD '
             let today = new Date();
             let todayStr = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
 
-            // 获取单元格的日期，也格式化为 'YYYY-MM-DD'
+            // Retrieve the date of the cell, also formatted as' YYYY-MM-DD '
             let cellDate = args.date;
             let cellDateStr = cellDate.getFullYear() + '-' + String(cellDate.getMonth() + 1).padStart(2, '0') + '-' + String(cellDate.getDate()).padStart(2, '0');
 
-            // 比较两个格式化后的日期字符串
+            // Compare two formatted date strings
             if (cellDateStr === todayStr) {
                 args.el.style.backgroundImage = 'linear-gradient(to right, red, pink)';
                 args.el.style.color = 'white';
