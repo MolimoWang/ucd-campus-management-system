@@ -46,7 +46,7 @@ a {
 .logo {
     width: 100px;
     height: auto;
-    margin-top: 0; /* 恢复默认 */
+    margin-top: 0;
 }
 
 .uni-name {

@@ -24,8 +24,8 @@
 
 .modal-content {
     margin: auto;
-    width: 80%; /* 可根据需要调整 */
-    max-width: 500px; /* 限制最大宽度 */
+    width: 80%;
+    max-width: 500px;
 }
 
 .modal-body {

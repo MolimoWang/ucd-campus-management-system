@@ -70,8 +70,8 @@ a {
 }
 
 h2 {
-       margin-top: 0px; /* 减少与 logo-container 之间的距离 */
-    margin-bottom: 0px; /* 保持 h2 和表单之间的距离 */
+       margin-top: 0; /* 减少与 logo-container 之间的距离 */
+    margin-bottom: 0; /* 保持 h2 和表单之间的距离 */
     text-align: center;
 }
 
