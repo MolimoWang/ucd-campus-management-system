@@ -1,0 +1,166 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #e8f5f8;
+}
+
+a {
+    text-decoration: none;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* 页头样式 */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    background-image: url('../images/background-login.png');
+    padding: 10px 60px;
+    border-bottom: 2px solid #ccc;
+    background-size: cover;
+    background-position: center;
+    height: 150px;
+    position: fixed;
+    top: 0;
+    left: 120px;
+    width: calc(100% - 120px);
+    z-index: 10;
+}
+
+.logo-container {
+    display: flex;
+    align-items: flex-start;
+}
+
+.logo {
+    width: 100px;
+    height: auto;
+    margin-top: 0;
+}
+
+.uni-name {
+    font-size: 30px;
+    font-weight: bold;
+    margin-left: 10px;
+    color: #003366;
+    margin-top: 40px;
+    line-height: 1;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    margin-top: 40px;
+}
+
+.search-bar input {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+.user-holder {
+    width: 400px;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin-left: 50px;
+}
+
+.user_state {
+    position: relative;
+    color: #003366;
+    font-size: 25px;
+    margin: 30px 20px 20px;
+    left: -180px;
+}
+
+
+.sidebar {
+    width: 120px;
+    background: linear-gradient(to bottom, #000000, #003366);
+    position: fixed;
+    top: 0px;
+    left: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    z-index: 11;
+}
+
+.sidebar img {
+    width: 120px;
+    height: auto;
+    margin-bottom: 20px;
+}
+
+
+.nav-button {
+    width: 120px;
+    height: 100px;
+    background-color: transparent;
+    border: none;
+    margin-bottom: 20px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+
+.nav-button img {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 5px;
+    filter: brightness(0) invert(1);
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar li {
+    margin: 20px 0;
+}
+
+.sidebar a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+
+.manage_display {
+    display: flex;
+    padding: 30px;
+    margin-left: 80px;
+    margin-right: 10px;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    margin-top: 170px;
+}
+
+.section-title {
+    left: 500px;
+    text-align: center;
+    margin: 0; /* 重置外边距 */
+}
