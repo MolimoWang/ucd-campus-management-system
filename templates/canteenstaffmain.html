@@ -26,15 +26,6 @@
             <a class="user_state" href="{{ url_for('auth.register') }}">Register</a>
         {% endif %}
     </div>
-    <div class="user-holder">
-        {% if user %}
-            <span class="user_state">Hello, {{ user.username }}!</span>
-            <a class="user_state" href="{{ url_for('auth.logout') }}">Log Out</a>
-        {% else %}
-            <a class="user_state" href="{{ url_for('auth.login') }}">Log in</a>
-            <a class="user_state" href="{{ url_for('auth.register') }}">Register</a>
-        {% endif %}
-    </div>
     <div class="search-bar">
         <label>
             <input type="text" placeholder="Search..."/>
@@ -49,13 +40,13 @@
         <li class="nav-button">
             <a href="{{ url_for('canteen.canteen_main') }}">
                 <img src="../static/images/home.png" alt="Comprehensive Icon">
-                <a href="#">Comprehensive</a>
+                Comprehensive
             </a>
         </li>
         <li class="nav-button">
             <a href="{{ url_for('canteen.canteen_app') }}">
                 <img src="../static/images/help.png" alt="Applications Icon">
-                <a href="#">Applications</a>
+             Applications
             </a>
         </li>
         <li class="nav-button">
@@ -66,6 +57,7 @@
         </li>
     </ul>
 </div>
+
 
 <div class="main-container">
     <!-- Canteen Staff main content container -->

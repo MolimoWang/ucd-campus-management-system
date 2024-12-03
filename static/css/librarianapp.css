@@ -1,0 +1,284 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #e8f5f8;
+}
+
+a {
+    text-decoration: none;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    background-image: url('../images/background-login.png');
+    padding: 10px 60px;
+    border-bottom: 2px solid #ccc;
+    background-size: cover;
+    background-position: center;
+    height: 150px;
+    position: fixed;
+    top: 0;
+    left: 80px;
+    width: calc(100% - 80px);
+    z-index: 10;
+    overflow: hidden;
+
+}
+
+.logo-container {
+    display: flex;
+    align-items: flex-start;
+    overflow: hidden;
+}
+
+.logo {
+    width: 100px;
+    height: auto;
+    margin-top: 0;
+}
+
+.uni-name {
+    font-size: 26px;
+    font-weight: bold;
+    margin-left: 10px;
+    color: #003366;
+    margin-top: 40px;
+    line-height: 1;
+
+}
+
+.user-holder {
+    width: 400px;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin-left: 220px;
+}
+
+
+.user_state {
+    color: #003366;
+    font-size: 22px;
+    margin: 50px 10px 20px 40px;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    margin-top: 40px;
+}
+
+.search-bar input {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+
+.main-container {
+    display: flex;
+    margin-left: 220px;
+    margin-top: 170px;
+    padding: 20px;
+}
+
+
+@media (max-width: 768px) {
+    .uni-name {
+        font-size: 20px;
+        margin-top: 20px;
+    }
+
+    .user-holder {
+        width: 200px;
+    }
+
+    .search-bar input {
+        font-size: 14px;
+    }
+}
+
+.sidebar {
+    width: 120px;
+  background: linear-gradient(to bottom, #3e1f14, #f9d71c);
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 20px;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    z-index: 11;
+    overflow: hidden;
+gap: 30px;
+}
+
+.sidebar img {
+    width: 120px;
+    height: auto;
+    margin-bottom: 20px;
+
+}
+
+
+.nav-button {
+    width: 100%;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    white-space: nowrap;
+    margin-bottom: 30px;
+    gap: 30px;
+}
+
+
+.sidebar-logo {
+    width: 100px;
+    height: 100px;
+    margin-bottom: 20px;
+
+}
+
+
+.nav-button img {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 5px;
+    filter: brightness(0) invert(1);
+
+}
+.nav-button a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+      margin-bottom: 35px;
+}
+
+.nav-button img {
+    width: 50px;
+    height: 50px;
+    filter: brightness(0) invert(1);
+
+}
+
+.sidebar ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.sidebar li {
+    margin: 0;
+    padding: 0;
+}
+
+.sidebar a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .nav-button a {
+        font-size: 12px;
+    }
+
+    .nav-button img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .sidebar {
+        width: 80px;
+    }
+}
+
+.apps-section {
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    flex-grow: 1;
+    margin-left: 80px;
+    margin-top: 120px;
+    padding-top: 20px;
+}
+
+
+.apps-title {
+    background-image: url('../images/background-lib-box.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    padding: 10px;
+    font-size: 28px;
+    font-weight: bold;
+    margin: 20px 0;
+    border-radius: 5px;
+}
+
+
+.apps-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: flex-start;
+}
+
+
+.app-box {
+    width: 200px;
+    height: 200px;
+    background-image: url('../images/background-lib-box.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    color: #2c97de;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+
+.app-box img {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 10px;
+    filter: brightness(0) invert(1);
+}
+
+
+.app-box span {
+    font-size: 28px;
+    font-weight: bold;
+    color: #fff;
+}

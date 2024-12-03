@@ -36,12 +36,14 @@ a {
     left: 80px;
     width: calc(100% - 80px);
     z-index: 10;
+    overflow: hidden;
 
 }
 
 .logo-container {
     display: flex;
     align-items: flex-start;
+    overflow: hidden;
 }
 
 .logo {
@@ -51,12 +53,13 @@ a {
 }
 
 .uni-name {
-    font-size: 30px;
+    font-size: 26px;
     font-weight: bold;
     margin-left: 10px;
     color: #003366;
     margin-top: 40px;
     line-height: 1;
+
 }
 
 .user-holder {
@@ -89,6 +92,7 @@ a {
 }
 
 
+
 .main-container {
     display: flex;
     margin-left: 220px;
@@ -97,9 +101,25 @@ a {
 }
 
 
+@media (max-width: 768px) {
+    .uni-name {
+        font-size: 20px;
+        margin-top: 20px;
+    }
+
+    .user-holder {
+        width: 200px;
+    }
+
+    .search-bar input {
+        font-size: 14px;
+    }
+}
+
 .sidebar {
- width: 120px;
-     background: linear-gradient(to bottom, #003366, #66a3cc);
+    width: 120px;
+  background: linear-gradient(to bottom, #4682b4, #3cb371);
+
     position: fixed;
     top: 0;
     left: 0;
@@ -110,25 +130,30 @@ a {
     padding-top: 20px;
     box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
     z-index: 11;
+    overflow: hidden;
+
 }
+
 .sidebar img {
     width: 120px;
     height: auto;
-    margin-bottom: 20px;
+
 }
 
 
 .nav-button {
-    width: 120px;
-    height: 120px;
+    width: 100%;
     background-color: transparent;
     border: none;
-    margin-bottom: 20px;
     cursor: pointer;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    text-align: center;
+    white-space: nowrap;
+    margin-bottom: 30px;
+
 }
 
 
@@ -136,31 +161,65 @@ a {
     width: 100px;
     height: 100px;
     margin-bottom: 20px;
+
 }
 
 
 .nav-button img {
-    width: 60px;
-    height: 60px;
+    width: 50px;
+    height: 50px;
     margin-bottom: 5px;
     filter: brightness(0) invert(1);
+
+}
+.nav-button a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+      margin-bottom: 35px;
 }
 
+.nav-button img {
+    width: 50px;
+    height: 50px;
+    filter: brightness(0) invert(1);
+
+}
 
 .sidebar ul {
     list-style: none;
+    padding-left: 0;
 }
 
 .sidebar li {
-    margin: 40px 0;
+    margin: 0;
+    padding: 0;
 }
 
 .sidebar a {
     color: #fff;
     text-decoration: none;
     font-size: 14px;
+    white-space: nowrap;
 }
 
+@media (max-width: 600px) {
+    .nav-button a {
+        font-size: 12px;
+    }
+
+    .nav-button img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .sidebar {
+        width: 80px;
+    }
+}
 
 
 .apps-section {
@@ -175,7 +234,7 @@ a {
 
 
 .apps-title {
-    background-image: url('../images/background-box.png');
+    background-image: url('../images/background-teacher-box.jpg');
     background-size: cover;
     background-repeat: no-repeat;
     padding: 10px;
@@ -197,7 +256,7 @@ a {
 .app-box {
     width: 200px;
     height: 200px;
-    background-image: url('../images/background-box.png');
+    background-image: url('../images/background-teacher-box.jpg');
     background-size: cover;
     background-repeat: no-repeat;
     color: #2c97de;
