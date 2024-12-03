@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Applications</title>
-    <link rel="stylesheet" href="../static/css/studentapp.css">
+    <link rel="stylesheet" href="../static/css/canteenapp.css">
 </head>
 <body>
 <!-- Insert template for displaying information -->
@@ -64,26 +64,30 @@
             <div class="app-box">
                 <a href="{{ url_for('canteen.library') }}">
                     <img src="../static/images/book.png" alt="Library Icon">
-                    <span>Library</span>
+
                 </a>
+                 <span>Library</span>
             </div>
             <div class="app-box">
                 <a href="https://mail.google.com/" target="_blank">
                     <img src="../static/images/email.png" alt="Email Icon">
-                    <span>Email</span>
+
                 </a>
+                <span>Email</span>
             </div>
             <div class="app-box">
                 <a href="{{ url_for('canteen.dining') }}">
                     <img src="../static/images/dining.png" alt="Dining Icon">
-                    <span>Dining</span>
+
                 </a>
+                 <span>Dining</span>
             </div>
             <div class="app-box">
                 <a href="{{ url_for('canteen.events') }}">
                     <img src="../static/images/event.png" alt="Events Icon">
-                    <span>Events</span>
+
                 </a>
+                  <span>Events</span>
             </div>
         </div>
     </div>
