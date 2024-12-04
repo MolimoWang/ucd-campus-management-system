@@ -11,7 +11,7 @@ Modules imported:
 - blueprints.forms: Custom forms for login and registration.
 - models: ORM models for database operations.
 """
-from flask import Blueprint, flash, session, redirect, url_for, render_template, request
+from flask import Blueprint, flash, session, redirect, url_for, render_template, request, current_app
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from blueprints.forms import LoginForm, RegisterForm
@@ -56,7 +56,12 @@ def login():
             if check_password_hash(user.password_hash, password):
                 session['user_id'] = user.id  # Save login status
                 session['user_role'] = user.role  # Storage role
+                session['user_name'] = user.username  # Storage username
+
                 flash('Login successful!', 'success')  # Login successful, display success message
+
+                # 增加信息
+                current_app.logger.info(f"{user.role} {user.username} logged in.")
 
                 role_redirects = {
                     'student': 'student.student_main',

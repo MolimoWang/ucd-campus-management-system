@@ -10,7 +10,7 @@ Modules imported:
 - models: ORM models for interacting with the database.
 - decorators: Custom decorators, e.g., admin_check, to secure routes.
 """
-from flask import Blueprint, session, flash, redirect, url_for, render_template, jsonify
+from flask import Blueprint, session, flash, render_template, jsonify
 
 from models import *
 from decorators import admin_check

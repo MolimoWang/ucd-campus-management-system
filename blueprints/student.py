@@ -11,7 +11,7 @@ Modules imported:
 - datetime: For handling current date and time in the application.
 - decorators: Custom decorators for role-based access control.
 """
-from flask import Blueprint, session, flash, redirect, url_for, render_template
+from flask import Blueprint, session, render_template
 from models import *
 from datetime import datetime
 from decorators import student_check

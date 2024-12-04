@@ -14,10 +14,12 @@ Modules imported:
 - werkzeug.security: Functions for secure password handling.
 - blueprints: Modular blueprints for different application roles and features.
 """
+
 import config
-from flask import Flask, render_template, request, redirect, url_for, flash, session, jsonify, g
+from flask import Flask, session, g, redirect, url_for, flash, current_app
 from models import *
 from flask_migrate import Migrate
+from util_log import log_config
 
 from blueprints.auth import bp as auth_bp
 from blueprints.administrator import bp as admin_bp
@@ -30,8 +32,10 @@ app = Flask(__name__)
 
 # Binding profile
 app.config.from_object(config)
+log_config(app)
 
 db.init_app(app)
+
 
 migrate = Migrate(app, db)
 
@@ -70,7 +74,20 @@ def my_context_processor():
     return {"user": g.user}
 
 
+@app.errorhandler(404)
+def page_not_found(e):
+    user_id = session.get('user_id')
+    flash("Page not found and jump back to the corresponding main page.")
+
+    if user_id:
+        user_role = session.get('user_role')
+        user_name = session.get('user_name')
+        current_app.logger.error(f"{user_role} {user_name} attempted to access a non-existent page.")
+        return redirect(url_for(f"{user_role}.{user_role}_main"))
+    else:
+        current_app.logger.error("Anonymous guest attempted to access a non-existent page.")
+        return redirect(url_for('auth.login'))
+
+
 if __name__ == '__main__':
-    with app.app_context():
-        db.create_all()  # Ensure that all tables are created
     app.run(debug=True)

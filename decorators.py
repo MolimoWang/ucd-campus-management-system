@@ -11,7 +11,7 @@ Modules imported:
 - flask: Provides `g`, `redirect`, `url_for`, `session`, and `flash` for session management, routing, and user feedback.
 """
 from functools import wraps
-from flask import g, redirect, url_for, session, flash
+from flask import g, redirect, url_for, session, flash, current_app
 
 """
 Decorator to ensure the user is logged in.
@@ -41,8 +41,17 @@ def canteen_check(func):
     def decorated_function(*args, **kwargs):
         if 'user_id' not in session or session.get('user_role') != 'canteen':
             flash("Access restricted to canteen staff only.")
-            return redirect(url_for(f"{session.get('user_role')}.{session.get('user_role')}_main") if session.get(
-                'user_role') else url_for('auth.login'))
+
+            user_role = session.get('user_role')
+            user_name = session.get('user_name')
+
+            if user_role:
+                current_app.logger.warning(f"{user_role} {user_name} wants to access canteen page but be rejected.")
+                return redirect(url_for(f"{user_role}.{user_role}_main"))
+            else:
+                current_app.logger.warning("Guest wants to access canteen page but be rejected.")
+                return redirect(url_for('auth.login'))
+
         return func(*args, **kwargs)
 
     return decorated_function
@@ -59,8 +68,17 @@ def teacher_check(func):
     def decorated_function(*args, **kwargs):
         if 'user_id' not in session or session.get('user_role') != 'teacher':
             flash("Access restricted to teachers only.")
-            return redirect(url_for(f"{session.get('user_role')}.{session.get('user_role')}_main") if session.get(
-                'user_role') else url_for('auth.login'))
+
+            user_role = session.get('user_role')
+            user_name = session.get('user_name')
+
+            if user_role:
+                current_app.logger.warning(f"{user_role} {user_name} wants to access teacher page but be rejected.")
+                return redirect(url_for(f"{user_role}.{user_role}_main"))
+            else:
+                current_app.logger.warning("Guest wants to access teacher page but be rejected.")
+                return redirect(url_for('auth.login'))
+
         return func(*args, **kwargs)
 
     return decorated_function
@@ -77,9 +95,15 @@ def student_check(func):
     def decorated_function(*args, **kwargs):
         if 'user_id' not in session or session.get('user_role') not in ['student', None]:
             flash("Access restricted to students and guests only.")
-            print(session.get('user_role'))
-            return redirect(url_for(f"{session.get('user_role')}.{session.get('user_role')}_main") if session.get(
-                'user_role') else url_for('auth.login'))
+
+            user_role = session.get('user_role')
+            user_name = session.get('user_name')
+
+            if user_role:
+                current_app.logger.warning(f"{user_role} {user_name} wants to access student page but be rejected.")
+                return redirect(url_for(f"{user_role}.{user_role}_main"))
+            else:
+                return redirect(url_for('auth.login'))
         return func(*args, **kwargs)
 
     return decorated_function
@@ -96,8 +120,17 @@ def librarian_check(func):
     def decorated_function(*args, **kwargs):
         if 'user_id' not in session or session.get('user_role') != 'librarian':
             flash("Access restricted to librarians only.")
-            return redirect(url_for(f"{session.get('user_role')}.{session.get('user_role')}_main") if session.get(
-                'user_role') else url_for('auth.login'))
+
+            user_role = session.get('user_role')
+            user_name = session.get('user_name')
+
+            if user_role:
+                current_app.logger.warning(f"{user_role} {user_name} wants to access librarian page but be rejected.")
+                return redirect(url_for(f"{user_role}.{user_role}_main"))
+            else:
+                current_app.logger.warning("Guest wants to access librarian page but be rejected.")
+                return redirect(url_for('auth.login'))
+
         return func(*args, **kwargs)
 
     return decorated_function
@@ -114,8 +147,17 @@ def admin_check(func):
     def decorated_function(*args, **kwargs):
         if 'user_id' not in session or session.get('user_role') != 'administrator':
             flash("Access restricted to administrators only.")
-            return redirect(url_for(f"{session.get('user_role')}.{session.get('user_role')}_main") if session.get(
-                'user_role') else url_for('auth.login'))
+
+            user_role = session.get('user_role')
+            user_name = session.get('user_name')
+
+            if user_role:
+                current_app.logger.warning(f"{user_role} {user_name} wants to access administrator page but be rejected.")
+                return redirect(url_for(f"{user_role}.{user_role}_main"))
+            else:
+                current_app.logger.warning("Guest wants to access administrator page but be rejected.")
+                return redirect(url_for('auth.login'))
+
         return func(*args, **kwargs)
 
     return decorated_function

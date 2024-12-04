@@ -12,7 +12,6 @@ Modules imported:
 - decorators: Custom decorators for role-based access control.
 """
 from flask import Blueprint, session, flash, redirect, url_for, render_template, request
-from datetime import datetime
 from models import *
 from decorators import teacher_check
 
