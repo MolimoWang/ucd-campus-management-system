@@ -4,14 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Library Page</title>
-    <link rel="stylesheet" href="../static/css/library.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/library.css') }}">
 </head>
 <body>
-<!-- Insert template for displaying information -->
-{% include 'show_message.html' %}
 
-<!-- Return button -->
-<button onclick="window.history.back()" class="back-button">Go Back</button>
+
 <!-- Page header -->
 <div class="header">
     <div class="logo-container">
@@ -28,13 +25,19 @@
 </div>
 
 <div class="container">
-    <!-- Search function -->
-    <div class="search-bar">
-        <label>
-            <input type="text" placeholder="Search for books or exams..." class="search-input">
-        </label>
-        <button class="search-btn">Search</button>
-    </div>
+    <!-- Fixed elements (Search and Back button) -->
+
+        <!-- Return button -->
+        <button onclick="window.history.back()" class="back-button">Go Back</button>
+
+        <!-- Search function -->
+        <div class="search-bar">
+            <label>
+                <input type="text" placeholder="Search for books or exams..." class="search-input">
+            </label>
+            <button class="search-btn">Search</button>
+        </div>
+
 
     <!-- Box containing book types and test papers -->
     <div class="category-wrapper">
@@ -43,16 +46,7 @@
             <div class="category books">
                 <h2>Books</h2>
                 <ul>
-                    <li><a href="#">Fiction</a></li>
-                    <li><a href="#">Science</a></li>
-                    <li><a href="#">Mathematics</a></li>
-                    <li><a href="#">History</a></li>
-                    <li><a href="#">Philosophy</a></li>
-                    <li><a href="#">Biography</a></li>
-                    <li><a href="#">Technology</a></li>
-                    <li><a href="#">Art</a></li>
-                    <li><a href="#">Medicine</a></li>
-                    <li><a href="#">Engineering</a></li>
+                    <!-- Books list will be dynamically generated from the database -->
                 </ul>
             </div>
 
@@ -63,9 +57,7 @@
             <div class="category exams">
                 <h2>Past Exam Papers</h2>
                 <ul>
-                    <li><a href="#">COMP3019J - Introduction to Web Application</a></li>
-                    <li><a href="#">COMP3008J - Distributed Systems</a></li>
-                    <li><a href="#">COMP3013J - Object-Oriented Design</a></li>
+                    <!-- Exam papers will be dynamically generated -->
                 </ul>
             </div>
         </div>
@@ -77,16 +69,7 @@
         <div class="book-list">
             <h2>Book List</h2>
             <ul>
-                <li><a href="#">The Great Gatsby</a></li>
-                <li><a href="#">A Brief History of Time</a></li>
-                <li><a href="#">The Art of Computer Programming</a></li>
-                <li><a href="#">To Kill a Mockingbird</a></li>
-                <li><a href="#">The Selfish Gene</a></li>
-                <li><a href="#">Introduction to Algorithms</a></li>
-                <li><a href="#">Pride and Prejudice</a></li>
-                <li><a href="#">The Catcher in the Rye</a></li>
-                <li><a href="#">1984</a></li>
-                <li><a href="#">The Lord of the Rings</a></li>
+                <!-- Book list content will be dynamically generated -->
             </ul>
         </div>
 
@@ -94,19 +77,11 @@
         <div class="exam-list">
             <h2>Exam Papers</h2>
             <ul>
-                <li><a href="#">COMP3019J - Introduction to Web Application 2023-2024 Final Exam</a></li>
-                <li><a href="#">COMP3019J - Introduction to Web Application 2022-2023 Final Exam</a></li>
-                <li><a href="#">COMP3019J - Introduction to Web Application 2021-2022 Final Exam</a></li>
-                <li><a href="#">COMP3019J - Introduction to Web Application 2020-2021 Final Exam</a></li>
-                <li><a href="#">COMP3019J - Introduction to Web Application 2019-2020 Final Exam</a></li>
-                <li><a href="#">COMP3019J - Introduction to Web Application 2018-2019 Final Exam</a></li>
-                <li><a href="#">COMP3019J - Introduction to Web Application 2017-2018 Final Exam</a></li>
-                <li><a href="#">COMP3019J - Introduction to Web Application 2016-2017 Final Exam</a></li>
-                <li><a href="#">COMP3019J - Introduction to Web Application 2015-2016 Final Exam</a></li>
-                <li><a href="#">COMP3019J - Introduction to Web Application 2014-2015 Final Exam</a></li>
+                <!-- Exam list content will be dynamically generated -->
             </ul>
         </div>
     </div>
 </div>
+
 </body>
 </html>

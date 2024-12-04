@@ -50,6 +50,17 @@ CREATE TABLE `book_to_type`  (
 -- ----------------------------
 -- Records of book_to_type
 -- ----------------------------
+-- ----------------------------
+-- Table structure for exampaper
+-- ----------------------------
+DROP TABLE IF EXISTS `exampaper`;
+CREATE TABLE `exampaper`  (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `title` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL,
+  `year` int NOT NULL,
+  `pdf_path` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL,  -- This will store the file path of the PDF
+  PRIMARY KEY (`id`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8mb3 COLLATE = utf8mb3_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Table structure for book_type

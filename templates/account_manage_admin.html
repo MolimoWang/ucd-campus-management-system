@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Management</title>
     <script src="../static/js/admin.js"></script>
-    <link rel="stylesheet" href="../static/css/admin-account.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin-account.css') }}">
 </head>
 <body>
 <!-- Insert template for displaying information -->
@@ -34,20 +34,12 @@
                 <a href="#">Account Management</a>
             </li>
             <li class="nav-button">
-                <img src="../static/images/book.png" alt="Library Management Icon">
-                <a href="#">Library Management</a>
-            </li>
-            <li class="nav-button">
-                <img src="../static/images/event.png" alt="Event Management Icon">
-                <a href="#">Event Management</a>
-            </li>
-            <li class="nav-button">
-                <img src="../static/images/dining.png" alt="Restaurant Management Icon">
-                <a href="#">Restaurant Management</a>
-            </li>
-            <li class="nav-button">
                 <img src="../static/images/information.png" alt="Information Icon">
                 <a href="#">Information Management</a>
+            </li>
+               <li class="nav-button">
+                <img src="../static/images/lock.png" alt="Information Icon">
+                <a href="#">Account Locking Management</a>
             </li>
         </ul>
     </div>

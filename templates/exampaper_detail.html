@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ paper.title }} - Exam Paper</title>
+     <link rel="stylesheet" href="{{ url_for('static', filename='css/library-management.css') }}">
+</head>
+
+<body>
+
+
+<!-- Header -->
+<div class="header">
+    <div class="logo-container">
+        <span class="uni-name">Amazing University College Dublin</span>
+    </div>
+    <div class="user-holder">
+        {% if user %}
+            <span class="user_state">Hello, {{ user.username }}!</span>
+            <a class="user_state" href="{{ url_for('auth.logout') }}">Log Out</a>
+        {% else %}
+            <a class="user_state" href="{{ url_for('auth.login') }}">Log in</a>
+            <a class="user_state" href="{{ url_for('auth.register') }}">Register</a>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Back Button -->
+<div class="title-back-container">
+
+    <button class="back-button" onclick="window.location.href='{{ url_for('librarian.manage_exampapers') }}'">Back to Manage Exampapers</button>
+<h1>{{ paper.title }}</h1>
+</div>
+<embed src="/{{ paper.pdf_path }}" width="100%" height="800px" type="application/pdf">
+
+</body>
+</html>

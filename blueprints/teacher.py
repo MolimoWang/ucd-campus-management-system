@@ -130,3 +130,11 @@ def add_event():
         return redirect(url_for('teacher.events'))
 
     return render_template('add_event.html', user=User.query.get(session['user_id']))
+
+
+@bp.route('/exampaper_detail/<int:paper_id>')
+def exampaper_detail(paper_id):
+    paper = Exampaper.query.get_or_404(paper_id)
+
+    pdf_path = paper.pdf_path.replace("\\", "/")
+    return render_template('exampaper_detail.html', paper=paper, pdf_path=pdf_path)

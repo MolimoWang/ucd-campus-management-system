@@ -131,3 +131,11 @@ def events():
     all_events = Event.query.order_by(Event.start_time).all()
     now = datetime.utcnow()
     return render_template('event.html', user=user, events=all_events, now=now)
+
+
+@bp.route('/exampaper_detail/<int:paper_id>')
+def exampaper_detail(paper_id):
+    paper = Exampaper.query.get_or_404(paper_id)
+
+    pdf_path = paper.pdf_path.replace("\\", "/")
+    return render_template('exampaper_detail.html', paper=paper, pdf_path=pdf_path)

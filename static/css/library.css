@@ -13,14 +13,13 @@ a {
     text-decoration: none;
 }
 
-.container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 20px;
-}
 
 /* 页头样式 */
 .header {
+ position: fixed;
+    top: 0;  /* 确保它固定在页面顶部 */
+    width: 100%;
+    z-index: 10;
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
@@ -75,9 +74,33 @@ a {
 .user_state:last-child {
     margin-right: 250px;
 }
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    margin-top: 170px; /* 使内容开始于 header 下面 */
+}
+
+/* Main container for page content */
+.main-container {
+    display: flex;
+    margin-left: 220px;  /* If you have a sidebar or need extra space on the left */
+    margin-top: 170px;   /* Ensure the content starts below the fixed header and elements */
+    padding: 20px;
+}
+
+/* Adjusted styles for fixed elements like search bar and back button */
+.fixed-elements {
+    position: sticky;
+    top: 150px;  /* Starts below the fixed header */
+    z-index: 999;
+    background-color: white;
+    padding: 10px 0;
+    border-bottom: 1px solid #ddd;
+}
 
 
-
+/* Search bar styles */
 .search-bar {
     display: flex;
     justify-content: center;
@@ -104,7 +127,6 @@ a {
 .search-btn:hover {
     background-color: #1a73b8;
 }
-
 
 .category-section {
     padding: 20px;
@@ -194,21 +216,26 @@ a {
     text-decoration: underline;
 }
 
-
+/* Fixed back button that hides on scroll */
 .back-button {
-    background-color: #007BFF;
+    position: sticky;
+    top: 20px; /* The button will stick 20px from the top */
+    left: 20px;
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #007bff;
     color: white;
     border: none;
-    padding: 10px 20px;
-    text-align: center;
-    font-size: 16px;
     border-radius: 5px;
     cursor: pointer;
-    margin: 10px;
-    position: fixed;
-    top: 150px;
-    left: 50px;
-    z-index: 100;
+    z-index: 1000; /* Ensures the button stays on top of other elements */
+    transition: opacity 0.3s ease-in-out;
+}
+
+/* Make the button fade when scrolling down */
+.back-button.hidden {
+    opacity: 0;
+    pointer-events: none; /* Prevent interaction when hidden */
 }
 
 .back-button:hover {

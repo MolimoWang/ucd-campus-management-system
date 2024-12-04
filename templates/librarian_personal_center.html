@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Librarian Personal Center</title>
-    <link rel="stylesheet" href="../static/css/librarianmain.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/librarianmain.css') }}">
     <link href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.0/main.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.0/main.min.js"></script>
     <style>
@@ -71,8 +71,9 @@
     <div class="user-notification-event-container">
         <!-- User module -->
         <div class="user-module">
-            <button onclick="window.location.href='../library_center.html'" class="library-center-button">Go to Library Center
-            </button>
+            <!-- User module -->
+          <button onclick="window.location.href='{{ url_for('librarian.library_management') }}'" class="library-center-button">Go to Library Center</button>
+
             <img src="../static/images/profile.png" alt="User Icon" class="user-icon">
             <div class="user-info">
                 <p class="user-name">Librarian Name</p>

@@ -212,3 +212,15 @@ class ReturningRecord(db.Model):
     user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
     book_id = db.Column(db.Integer, db.ForeignKey('book.id'), nullable=False)
     returned_at = db.Column(db.DateTime, nullable=False)
+
+
+class Exampaper(db.Model):
+    __tablename__ = 'exampaper'
+
+    id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String(200), nullable=False)
+    year = db.Column(db.Integer, nullable=False)
+    pdf_path = db.Column(db.String(255), nullable=False)
+
+    def __repr__(self):
+        return f'<Exampaper {self.title} ({self.year})>'

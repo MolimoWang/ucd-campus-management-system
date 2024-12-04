@@ -4,11 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Library Management</title>
-    <link rel="stylesheet" href="../static/css/library-management.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/library-management.css') }}">
 </head>
 <body>
-<!-- Insert template for displaying information -->
-{% include 'show_message.html' %}
 
 <!-- Header -->
 <div class="header">
@@ -28,32 +26,13 @@
 
 <!-- Main Container -->
 <div class="container">
-    <!-- Sidebar -->
-    <div class="sidebar">
-        <img src="../static/images/ucd.png" alt="University Logo" class="sidebar-logo">
-        <ul>
-            <li class="nav-button">
-                <img src="../static/images/home.png" alt="Home Icon">
-                <a href="#">Account Management</a>
-            </li>
-            <li class="nav-button">
-                <img src="../static/images/book.png" alt="Library Management Icon">
-                <a href="#">Library Management</a>
-            </li>
-            <li class="nav-button">
-                <img src="../static/images/event.png" alt="Event Management Icon">
-                <a href="#">Event Management</a>
-            </li>
-            <li class="nav-button">
-                <img src="../static/images/dining.png" alt="Restaurant Management Icon">
-                <a href="#">Restaurant Management</a>
-            </li>
-        </ul>
-    </div>
+
 
     <div class="manage_display">
+        <button onclick="window.location.href='{{ url_for('librarian.librarian_center') }}'" class="library-center-button">Back to Personal Center</button>
+
         <div class="greeting-message">
-            <span>Hello, dear Administrator Ruixin!</span>
+            <span>Hello, dear Librarian!</span>
         </div>
         <!-- Manage Book Categories -->
         <div class="management-section">
@@ -82,6 +61,10 @@
             <ul>
                 <li><a href="#">View All Borrow and Return Records</a></li>
             </ul>
+        </div>
+
+          <div class="management-section">
+            <h2><a href="{{ url_for('librarian.manage_exampapers') }}">Manage Exampapers</a></h2>
         </div>
     </div>
 </div>

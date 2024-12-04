@@ -1,8 +1,8 @@
 HOSTNAME = '127.0.0.1'
 PORT = '3306'
-DATABASE = ''
+DATABASE = 'stage3'
 USERNAME = 'root'
-PASSWORD = ''
+PASSWORD = 'qsc135790'
 DB_URI = f'mysql+pymysql://{USERNAME}:{PASSWORD}@{HOSTNAME}:{PORT}/{DATABASE}?charset=utf8mb4'
 SQLALCHEMY_DATABASE_URI = DB_URI
 SQLALCHEMY_TRACK_MODIFICATIONS = False
@@ -10,11 +10,7 @@ SQLALCHEMY_TRACK_MODIFICATIONS = False
 
 SECRET_KEY = "abcdefghigklmnopqrstuvwxyz"
 '''
-Everyone just needs to change their Password and their table name when they log in, 
-which is password and Database, 
-and I use the table name stage3 now if it's local storage, 
-my recommendation is to have a text record every time you add it, 
-so you know what's going on with the database For example, 
-if I add the User, should I have a txt file to let the other two people know what I added, 
-mainly because the database is on my own and no one else can access it
+每个人登录的时候只需要更改一下自己的密码和表名,也就是Password和Database,我自己用的表名是stage3
+现在如果是本地存储,我的建议是每次增加的时候,都有一个文本记录,这样知道都对数据库进行了哪些操作
+比如我在添加了用户User,我应该有个txt文件来让剩下两个人知道我加了什么,主要还是因为数据库在个人本地,其他人无法访问到
 '''
