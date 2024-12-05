@@ -11,10 +11,12 @@ Modules imported:
 - datetime: For handling current date and time in the application.
 - decorators: Custom decorators for role-based access control.
 """
+
 from flask import Blueprint, session, render_template
 from models import *
 from datetime import datetime
 from decorators import student_check
+from flask import flash
 
 bp = Blueprint("student", __name__, url_prefix="/student_main")
 
@@ -131,3 +133,29 @@ def exampaper_detail(paper_id):
 
     pdf_path = paper.pdf_path.replace("\\", "/")
     return render_template('exampaper_detail.html', paper=paper, pdf_path=pdf_path)
+
+@bp.route('/register_event/<int:event_id>', methods=['POST'])
+@student_check
+def register_event(event_id):
+    user, _ = get_user_and_student()
+    event = Event.query.get(event_id)
+
+    if not event:
+        flash("Event not found.")
+        return render_template('event.html', user=user, events=Event.query.order_by(Event.start_time).all(), now=datetime.utcnow())
+
+    # 检查学生是否已报名
+    existing_registration = EventRegistration.query.filter_by(user_id=user.id, event_id=event.id).first()
+    if existing_registration:
+        flash("You have already registered for this event.")
+        return render_template('event.html', user=user, events=Event.query.order_by(Event.start_time).all(), now=datetime.utcnow())
+
+    # 学生报名事件
+    registration = EventRegistration(user_id=user.id, event_id=event.id)
+    db.session.add(registration)
+    db.session.commit()
+
+    flash("You have successfully registered for the event!")
+    return render_template('event.html', user=user, events=Event.query.order_by(Event.start_time).all(), now=datetime.utcnow())
+
+

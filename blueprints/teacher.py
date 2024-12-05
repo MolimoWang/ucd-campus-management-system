@@ -130,6 +130,15 @@ def add_event():
 
     return render_template('add_event.html', user=User.query.get(session['user_id']))
 
+@bp.route('/event/<int:event_id>', methods=['GET'])
+def event_detail(event_id):
+    event = Event.query.get(event_id)
+    if event is None:
+        flash("Event not found.")
+        return redirect(url_for('teacher.events'))
+
+    # Render the event details with registrations if user is teacher
+    return render_template('event_detail.html', event=event)
 
 @bp.route('/exampaper_detail/<int:paper_id>')
 def exampaper_detail(paper_id):
@@ -137,3 +146,4 @@ def exampaper_detail(paper_id):
 
     pdf_path = paper.pdf_path.replace("\\", "/")
     return render_template('exampaper_detail.html', paper=paper, pdf_path=pdf_path)
+

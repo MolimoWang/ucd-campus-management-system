@@ -33,6 +33,9 @@ class User(db.Model):
     role = db.Column(db.String(50), nullable=False)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
+    # 反向关系
+    events_registered = db.relationship('EventRegistration', back_populates='user')
+
 
 """
 Student model:
@@ -105,12 +108,15 @@ Event model:
 
 class Event(db.Model):
     id = db.Column(db.Integer, primary_key=True)
-    title = db.Column(db.String(200), nullable=False)
-    location = db.Column(db.String(200), nullable=False)
-    start_time = db.Column(db.DateTime, nullable=False)
-    end_time = db.Column(db.DateTime, nullable=False)
+    title = db.Column(db.String(255), nullable=False)
+    location = db.Column(db.String(255))
+    start_time = db.Column(db.DateTime)
+    end_time = db.Column(db.DateTime)
     description = db.Column(db.Text)
-    created_by = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
+    created_by = db.Column(db.Integer, db.ForeignKey('user.id'))
+
+    # 这里需要定义注册学生的关系
+    registrations = db.relationship('EventRegistration', back_populates='event')
 
 
 """
@@ -224,3 +230,14 @@ class Exampaper(db.Model):
 
     def __repr__(self):
         return f'<Exampaper {self.title} ({self.year})>'
+
+
+# EventRegistration表用于存储学生报名的事件
+class EventRegistration(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id', ondelete='CASCADE'))
+    event_id = db.Column(db.Integer, db.ForeignKey('event.id', ondelete='CASCADE'))
+
+    # 定义反向关系
+    user = db.relationship('User', back_populates='events_registered')
+    event = db.relationship('Event', back_populates='registrations')

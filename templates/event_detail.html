@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Event Details</title>
+</head>
+<body>
+    <h1>{{ event.title }}</h1>
+    <p><strong>Location:</strong> {{ event.location }}</p>
+    <p><strong>Start Time:</strong> {{ event.start_time }}</p>
+    <p><strong>End Time:</strong> {{ event.end_time }}</p>
+    <p><strong>Description:</strong> {{ event.description }}</p>
+
+    <!-- Back to Events -->
+    {% if user.role == 'teacher' %}
+        <a href="{{ url_for('teacher.events') }}">Back to Events</a>
+    {% elif user.role == 'student' %}
+        <a href="{{ url_for('student.events') }}">Back to Events</a>
+    {% else %}
+        <a href="{{ url_for('index') }}">Back to Home</a>
+    {% endif %}
+
+    <!-- Student Registration Form -->
+    {% if user.role == 'student' %}
+        <form action="{{ url_for('student.register_event', event_id=event.id) }}" method="POST">
+            <button type="submit">Register for Event</button>
+        </form>
+    {% endif %}
+
+    <!-- Teacher Registered Students -->
+    {% if user.role == 'teacher' %}
+        <h3>Registered Students:</h3>
+        <ul>
+            {% for registration in event.registrations %}
+                <li>{{ registration.user.username }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</body>
+</html>

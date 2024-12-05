@@ -6,15 +6,15 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/event.css') }}">
 </head>
 <body>
-<!-- Insert template for displaying information -->
-{% include 'show_message.html' %}
+
 
 
 
 <!-- Page header -->
 <div class="header">
     <div class="logo-container">
-        <img src="../static/images/ucd.png" alt="University Logo" class="logo">
+        <img src="{{ url_for('static', filename='images/ucd.png') }}" alt="University Logo" class="logo">
+
         <span class="uni-name">Amazing University College Dublin</span>
     </div>
     <div class="user-holder">
@@ -39,7 +39,8 @@
 
 <!-- Return button -->
 <button onclick="window.history.back()" class="back-button">Go Back</button>
-
+<!-- Insert template for displaying information -->
+{% include 'show_message.html' %}
 <!-- Add Event Button -->
 {% if user.role == 'teacher' %}
     <button onclick="window.location.href='{{ url_for('teacher.add_event') }}'" class="add-event-button">Add Event
@@ -51,7 +52,8 @@
             <p class="recommendation">Famous Events</p>
             <div class="image-slider">
                 <p class="prev"></p>
-                <img src="../static/images/event01.png" class="center-image" id="event-image">
+                <img src="{{ url_for('static', filename='images/event01.png') }}"class="center-image" id="event-image">
+
                 <p class="next"></p>
             </div>
             <p class="name">Football match</p>
@@ -63,26 +65,28 @@
         </div>
     </div>
 
-    <!-- Upcoming and Past Event -->
-    <div class="content-lists">
-        <div class="Upcoming-list">
-            <h2>Upcoming Events List</h2>
-            <ul>
-                {% for event in events if event.start_time > now %}
-                    <li><a href="#">{{ event.title }} - {{ event.location }}</a></li>
-                {% endfor %}
-            </ul>
-        </div>
-
-        <div class="Past-list">
-            <h2>Past Events List</h2>
-            <ul>
-                {% for event in events if event.start_time <= now %}
-                    <li><a href="#">{{ event.title }} - {{ event.location }}</a></li>
-                {% endfor %}
-            </ul>
-        </div>
+<!-- Upcoming and Past Event -->
+<div class="content-lists">
+    <div class="Upcoming-list">
+        <h2>Upcoming Events List</h2>
+        <ul>
+            {% for event in events if event.start_time > now %}
+                <li><a href="{{ url_for('teacher.event_detail', event_id=event.id) }}">{{ event.title }} - {{ event.location }}</a></li>
+            {% endfor %}
+        </ul>
     </div>
+
+    <div class="Past-list">
+        <h2>Past Events List</h2>
+        <ul>
+            {% for event in events if event.start_time <= now %}
+                <li><a href="{{ url_for('teacher.event_detail', event_id=event.id) }}">{{ event.title }} - {{ event.location }}</a></li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+
+
 
     {#    <div class="content-lists">#}
     {#        <!-- Upcoming Events列表 -->#}
