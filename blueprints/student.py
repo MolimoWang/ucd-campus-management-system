@@ -17,6 +17,7 @@ from models import *
 from datetime import datetime
 from decorators import student_check
 from flask import flash
+from flask import url_for
 
 bp = Blueprint("student", __name__, url_prefix="/student_main")
 
@@ -157,5 +158,14 @@ def register_event(event_id):
 
     flash("You have successfully registered for the event!")
     return render_template('event.html', user=user, events=Event.query.order_by(Event.start_time).all(), now=datetime.utcnow())
+
+
+@bp.route('/some_route', methods=['GET'])
+@student_check
+def some_route():
+    user, _ = get_user_and_student()
+
+    # 判断用户角色并跳转
+    return render_template('event.html', user=user)
 
 

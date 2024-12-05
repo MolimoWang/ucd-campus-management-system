@@ -76,8 +76,14 @@
         <button class="search-btn">Search</button>
     </div>
 
-<!-- Return button -->
-<button onclick="window.history.back()" class="back-button">Go Back</button>
+
+
+
+<a href="{{ url_for('teacher.teacher_main') if user.role == 'teacher' else url_for('student.student_main') }}" class="back-button">Go Back</a>
+
+
+
+
 <!-- Insert template for displaying information -->
 {% include 'show_message.html' %}
 <!-- Add Event Button -->
@@ -129,5 +135,6 @@
 
 
 </div>
+
 </body>
 </html>
