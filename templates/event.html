@@ -8,8 +8,47 @@
 <body>
 
 
+<!-- Flash Message Modal -->
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        <div class="modal" id="flashModal">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="flashModalLabel">Message</h5>
+                    </div>
+                    <div class="modal-body">
+                        {{ messages[0] }}
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn-secondary" id="closeModal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+{% endwith %}
+<script>
+    // JavaScript for handling the modal
+    document.addEventListener('DOMContentLoaded', function() {
+        var modal = document.getElementById("flashModal");
+        var closeModal = document.getElementById("closeModal");
 
+        if (modal) {
+            modal.style.display = "block";
 
+            closeModal.onclick = function() {
+                modal.style.display = "none";
+            };
+
+            window.onclick = function(event) {
+                if (event.target == modal) {
+                    modal.style.display = "none";
+                }
+            };
+        }
+    });
+</script>
 <!-- Page header -->
 <div class="header">
     <div class="logo-container">
@@ -88,41 +127,7 @@
 
 
 
-    {#    <div class="content-lists">#}
-    {#        <!-- Upcoming Events列表 -->#}
-    {#        <div class="Upcoming-list">#}
-    {#            <h2>Upcoming Events List</h2>#}
-    {#            <ul>#}
-    {#                <li><a href="#">Upcoming Event 1</a></li>#}
-    {#                <li><a href="#">Upcoming Event 2</a></li>#}
-    {#                <li><a href="#">Upcoming Event 3</a></li>#}
-    {#                <li><a href="#">Upcoming Event 4</a></li>#}
-    {#                <li><a href="#">Upcoming Event 5</a></li>#}
-    {#                <li><a href="#">Upcoming Event 6</a></li>#}
-    {#                <li><a href="#">Upcoming Event 7</a></li>#}
-    {#                <li><a href="#">Upcoming Event 8</a></li>#}
-    {#                <li><a href="#">Upcoming Event 9</a></li>#}
-    {#                <li><a href="#">Upcoming Event 10</a></li>#}
-    {#            </ul>#}
-    {#        </div>#}
-    {##}
-    {#        <!-- Past Events 列表 -->#}
-    {#        <div class="Past-list">#}
-    {#            <h2>Past Events List</h2>#}
-    {#            <ul>#}
-    {#                <li><a href="#">Past Event 1</a></li>#}
-    {#                <li><a href="#">Past Event 2</a></li>#}
-    {#                <li><a href="#">Past Event 3</a></li>#}
-    {#                <li><a href="#">Past Event 4</a></li>#}
-    {#                <li><a href="#">Past Event 5</a></li>#}
-    {#                <li><a href="#">Past Event 6</a></li>#}
-    {#                <li><a href="#">Past Event 7</a></li>#}
-    {#                <li><a href="#">Past Event 8</a></li>#}
-    {#                <li><a href="#">Past Event 9</a></li>#}
-    {#                <li><a href="#">Past Event 10</a></li>#}
-    {#            </ul>#}
-    {#        </div>#}
-    {#    </div>#}
+
 </div>
 </body>
 </html>
