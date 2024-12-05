@@ -9,14 +9,7 @@
 <!-- Insert template for displaying information -->
 {% include 'show_message.html' %}
 
-<!-- Return button -->
-<button onclick="window.history.back()" class="back-button">Go Back</button>
 
-<!-- Add Event Button -->
-{% if user.role == 'teacher' %}
-    <button onclick="window.location.href='{{ url_for('teacher.add_event') }}'" class="add-event-button">Add Event
-    </button>
-{% endif %}
 
 <!-- Page header -->
 <div class="header">
@@ -43,6 +36,15 @@
         </label>
         <button class="search-btn">Search</button>
     </div>
+
+<!-- Return button -->
+<button onclick="window.history.back()" class="back-button">Go Back</button>
+
+<!-- Add Event Button -->
+{% if user.role == 'teacher' %}
+    <button onclick="window.location.href='{{ url_for('teacher.add_event') }}'" class="add-event-button">Add Event
+    </button>
+{% endif %}
 
     <div class="events-display">
         <div class="famous_events">
