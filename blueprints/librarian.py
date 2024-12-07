@@ -12,7 +12,7 @@ Modules imported:
 """
 import os
 
-from flask import Blueprint, session, flash, redirect, url_for, render_template, request
+from flask import Blueprint, session, flash, redirect, url_for, render_template, request, jsonify
 from werkzeug.utils import secure_filename
 
 from models import *
@@ -46,6 +46,7 @@ Librarian app dashboard.
 
 @bp.route('/app', endpoint='librarian_app')
 def librarian_app():
+    print(f"Session Data: user_id={session.get('user_id')}, user_role={session.get('user_role')}")
     if 'user_id' not in session or session.get('user_role') != 'librarian':
         flash("Access restricted to librarians only.")
         return redirect(url_for('auth.login'))
@@ -162,6 +163,62 @@ def exampaper_detail(paper_id):
 
     pdf_path = paper.pdf_path.replace("\\", "/")
     return render_template('exampaper_detail.html', paper=paper, pdf_path=pdf_path)
+@bp.route('/api/exampapers', methods=['GET'])
+def get_exampapers():
+    filter_type = request.args.get('filter', '')  # Filter type (pre-2015, 2015-2020, etc.)
+    page = int(request.args.get('page', 1))  # Get current page from query params (default is page 1)
+    per_page = 10  # Number of items per page
+
+    if filter_type == 'pre-2015':
+        papers = Exampaper.query.filter(
+            Exampaper.year < 2015
+        ).order_by(
+            Exampaper.title
+        ).paginate(
+            page=page,
+            per_page=per_page,
+            error_out=False
+        )
+    elif filter_type == '2015-2020':
+        papers = Exampaper.query.filter(
+            Exampaper.year >= 2015,
+            Exampaper.year <= 2020
+        ).order_by(
+            Exampaper.title
+        ).paginate(
+            page=page,
+            per_page=per_page,
+            error_out=False
+        )
+    elif filter_type == '2020-2024':
+        papers = Exampaper.query.filter(
+            Exampaper.year >= 2020,
+            Exampaper.year <= 2024
+        ).order_by(
+            Exampaper.title
+        ).paginate(
+            page=page,
+            per_page=per_page,
+            error_out=False
+        )
+    else:
+        papers = Exampaper.query.order_by(
+            Exampaper.title
+        ).paginate(
+            page=page,
+            per_page=per_page,
+            error_out=False
+        )
+    result = [{"id": paper.id, "title": paper.title, "year": paper.year} for paper in papers.items]
+
+    # Return the response as a JSON object
+    return jsonify({
+        "papers": result,
+        "has_next": papers.has_next,  # Whether there is a next page
+        "has_prev": papers.has_prev,  # Whether there is a previous page
+        "next_page": papers.next_num,  # Next page number
+        "prev_page": papers.prev_num,  # Previous page number
+    })
 
 
 # Route to delete a specific exam paper
@@ -213,7 +270,6 @@ def manage_exampapers():
     return render_template('manage_exampapers.html', papers=papers)
 
 
-# 假设你在librarian.py蓝图中
 @bp.route('/library_management')
 def library_management():
     if 'user_id' not in session or session.get('user_role') != 'librarian':

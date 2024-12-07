@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manage Exampapers</title>
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" sizes="16x16">
+    <link rel="icon" href="{{ url_for('static', filename='favicon-32x32.png') }}" sizes="32x32">
      <link rel="stylesheet" href="{{ url_for('static', filename='css/library-management.css') }}">
 </head>
 <body>
@@ -27,10 +29,15 @@
 <!-- Main Container -->
 <div class="container">
     <div class="manage_display">
-        <!-- Back button and Add Exampaper button -->
         <div class="header-buttons">
-            <button onclick="window.location.href='{{ url_for('librarian.library_management') }}'" class="library-center-button">Back to Library Management</button>
-            <a href="{{ url_for('librarian.add_exampaper') }}" class="library-center-button">Add Exampaper</a>
+            <button onclick="window.location.href='{{ url_for('librarian.library_management') }}'" class="library-center-button">
+                Back to Library Management
+            </button>
+            <div class="add-exampaper-container">
+                <a href="{{ url_for('librarian.add_exampaper') }}" class="library-center-button">
+                    Add Exampaper
+                </a>
+            </div>
         </div>
 
         <!-- Table for managing exam papers -->

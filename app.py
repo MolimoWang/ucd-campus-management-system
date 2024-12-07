@@ -16,7 +16,7 @@ Modules imported:
 """
 
 import config
-from flask import Flask, session, g, redirect, url_for, flash, current_app
+from flask import Flask, session, g, redirect, url_for, flash, current_app, request
 from models import *
 from flask_migrate import Migrate
 from util_log import log_config
@@ -77,12 +77,13 @@ def my_context_processor():
 @app.errorhandler(404)
 def page_not_found(e):
     user_id = session.get('user_id')
+    requested_url = request.path
     flash("Page not found and jump back to the corresponding main page.")
 
     if user_id:
         user_role = session.get('user_role')
         user_name = session.get('user_name')
-        current_app.logger.error(f"{user_role} {user_name} attempted to access a non-existent page.")
+        current_app.logger.error(f"{user_role} {user_name} attempted to access a non-existent page: {requested_url}")
         return redirect(url_for(f"{user_role}.{user_role}_main"))
     else:
         current_app.logger.error("Anonymous guest attempted to access a non-existent page.")

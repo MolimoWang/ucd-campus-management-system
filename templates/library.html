@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Library Page</title>
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" sizes="16x16">
+    <link rel="icon" href="{{ url_for('static', filename='favicon-32x32.png') }}" sizes="32x32">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/library.css') }}">
 </head>
 <body>
@@ -54,10 +56,13 @@
             <div class="divider"></div>
 
             <!-- Exam papers from previous years -->
+          <!-- Exam papers from previous years -->
             <div class="category exams">
                 <h2>Past Exam Papers</h2>
-                <ul>
-                    <!-- Exam papers will be dynamically generated -->
+                <ul class="exam-filters">
+                    <li><a href="javascript:void(0);" class="filter-link" data-filter="pre-2015">Before 2015</a></li>
+                    <li><a href="javascript:void(0);" class="filter-link" data-filter="2015-2020">2015 - 2020</a></li>
+                    <li><a href="javascript:void(0);" class="filter-link" data-filter="2020-2024">2020 - 2024</a></li>
                 </ul>
             </div>
         </div>
@@ -74,14 +79,18 @@
         </div>
 
         <!-- List of all subject test papers -->
-        <div class="exam-list">
+      <div class="exam-list">
             <h2>Exam Papers</h2>
-            <ul>
+            <ul id="exam-paper-list">
                 <!-- Exam list content will be dynamically generated -->
             </ul>
+
+            <!-- Pagination buttons will be displayed here -->
+            <div id="pagination"></div>
         </div>
+
     </div>
 </div>
-
+<script src="{{ url_for('static', filename='js/library.js') }}"></script>
 </body>
 </html>

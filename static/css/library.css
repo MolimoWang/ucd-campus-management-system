@@ -241,3 +241,44 @@ a {
 .back-button:hover {
     background-color: #0056b3;
 }
+/* Category section for Books and Exams */
+.category-wrapper {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+}
+
+.category-section {
+    width: 48%;
+}
+
+/* Exam filters as clickable links */
+.exam-filters {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    padding-left: 0;
+}
+
+.filter-link {
+    text-decoration: none;
+    color: #007bff;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.filter-link:hover {
+    text-decoration: underline;
+}
+
+/* Content lists for books and exams */
+.content-lists {
+    display: flex;
+    margin-top: 30px;
+}
+
+.book-list,
+.exam-list {
+    width: 50%;
+    margin-right: 20px;
+}
