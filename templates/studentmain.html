@@ -115,14 +115,14 @@
                 </li>
             {% endfor %}
         {% else %}
-            <li><strong>No upcoming events available.</strong></li>
+            <li><strong>No notifications available.</strong></li>
         {% endif %}
     </ul>
 </div>
 
             <!-- Activity Bar -->
             <div class="event-module">
-                <h2>Campus Events <a href="#">(More >)</a></h2>
+                <h2>Campus Events <a href="{{ url_for('student.events') }}">(More >)</a></h2>
                 <ul>
                     <li><strong>Sports Day:</strong> 2024-11-01 10:00 AM</li>
                     <li><strong>Music Festival:</strong> 2024-11-05 18:00 PM</li>

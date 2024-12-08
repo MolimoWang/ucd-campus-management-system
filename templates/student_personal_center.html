@@ -84,16 +84,12 @@
         <div class="participated-events-module">
     <h2>Participated Activities <a href="{{ url_for('student.events') }}">(More >)</a></h2>
     <ul>
-        {% if participated_events %}
-            {% for event in participated_events %}
-                <li>
-                    <strong>{{ event.title }}:</strong>
-                    {{ event.end_time.strftime('%Y-%m-%d %I:%M %p') }}
-                </li>
-            {% endfor %}
-        {% else %}
-            <li><strong>No participated activities yet.</strong></li>
-        {% endif %}
+        {% for event in participated_events %}
+            <li>
+                <strong>{{ event.title }}:</strong>
+                Ended on: {{ event.end_time.strftime('%Y-%m-%d %I:%M %p') }}
+            </li>
+        {% endfor %}
     </ul>
 </div>
 
