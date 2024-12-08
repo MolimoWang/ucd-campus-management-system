@@ -45,7 +45,7 @@ a {
 }
 
 .uni-name {
-    font-size: 28px;
+    font-size: inherit; /* 自动继承父级字体大小 */
     font-weight: bold;
     margin-left: 10px;
     color: #2c97de;
@@ -64,7 +64,7 @@ a {
 .user_state {
     position: relative;
     color: #003366;
-    font-size: 25px;
+    font-size: inherit; /* 自动继承父级字体大小 */
     margin: 20px;
     left: -180px;
 }
@@ -131,7 +131,7 @@ a {
 .event-description {
     width: 60%;
     height: auto;
-    font-size: 20px;
+    font-size: inherit; /* 自动继承父级字体大小 */
     text-align: center;
     margin-top: 100px;
     margin-bottom: 85px;
@@ -141,7 +141,7 @@ a {
 
 .recommendation, .name, .context {
     color: #fff;
-    font-size: 20px;
+    font-size: inherit; /* 自动继承父级字体大小 */
     text-align: center;
 }
 
@@ -217,6 +217,7 @@ a {
 /*}*/
 /* CSS for buttons */
 .back-button, .add-event-button {
+    font-size: inherit; /* 自动继承父级字体大小 */
     position: relative; /* Ensure the buttons move with the page */
     margin: 10px; /* Add some margin for spacing */
     padding: 10px 20px; /* Add some padding to make buttons bigger */
@@ -385,3 +386,32 @@ button {
 button:hover {
     background-color: #0056b3;
 }
+
+
+    .font-size-controls {
+        position: fixed; /* 固定在页面右上角 */
+        top: 10px;
+        right: 10px;
+        z-index: 1000; /* 确保浮在其他元素之上 */
+        background-color: #f9f9f9;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        padding: 10px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .font-button {
+        margin: 5px;
+        padding: 5px 10px;
+        font-size: 14px;
+        cursor: pointer;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 3px;
+        transition: background-color 0.2s;
+    }
+
+    .font-button:hover {
+        background-color: #0056b3;
+    }

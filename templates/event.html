@@ -94,6 +94,44 @@
     </button>
 {% endif %}
 
+<div class="font-size-controls">
+    <button id="increase-font" class="font-button">A+</button>
+    <button id="decrease-font" class="font-button">A-</button>
+    <button id="reset-font" class="font-button">Reset</button>
+</div>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // 默认字体大小
+        const defaultFontSize = 16; // 默认字体大小为16px
+        let currentFontSize = defaultFontSize;
+
+        // 获取按钮和页面主体
+        const increaseFontButton = document.getElementById('increase-font');
+        const decreaseFontButton = document.getElementById('decrease-font');
+        const resetFontButton = document.getElementById('reset-font');
+        const pageContent = document.querySelector('body'); // 目标调整字体的区域
+
+        // 增加字体大小
+        increaseFontButton.addEventListener('click', function () {
+            currentFontSize += 2; // 每次字体增加2px
+            pageContent.style.fontSize = `${currentFontSize}px`;
+        });
+
+        // 减小字体大小
+        decreaseFontButton.addEventListener('click', function () {
+            if (currentFontSize > 10) { // 防止字体过小
+                currentFontSize -= 2; // 每次字体减少2px
+                pageContent.style.fontSize = `${currentFontSize}px`;
+            }
+        });
+
+        // 重置字体大小
+        resetFontButton.addEventListener('click', function () {
+            currentFontSize = defaultFontSize; // 恢复到默认字体大小
+            pageContent.style.fontSize = `${defaultFontSize}px`;
+        });
+    });
+</script>
     <div class="events-display">
         <div class="famous_events">
             <p class="recommendation">Famous Events</p>
