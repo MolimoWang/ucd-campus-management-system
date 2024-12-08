@@ -82,21 +82,37 @@
 
         <!-- List of Participating Activities -->
         <div class="participated-events-module">
-            <h2>Participated Activities <a href="#">(More >)</a></h2>
-            <ul>
-                <li><strong>Programming Workshop:</strong> 2024-09-15 10:00 AM</li>
-                <li><strong>Mathematics Seminar:</strong> 2024-09-20 14:00 PM</li>
-            </ul>
-        </div>
+    <h2>Participated Activities <a href="{{ url_for('student.events') }}">(More >)</a></h2>
+    <ul>
+        {% if participated_events %}
+            {% for event in participated_events %}
+                <li>
+                    <strong>{{ event.title }}:</strong>
+                    {{ event.end_time.strftime('%Y-%m-%d %I:%M %p') }}
+                </li>
+            {% endfor %}
+        {% else %}
+            <li><strong>No participated activities yet.</strong></li>
+        {% endif %}
+    </ul>
+</div>
 
         <!-- List of borrowed books -->
         <div class="borrowed-books-module">
-            <h2>Borrowed Books <a href="#">(More >)</a></h2>
-            <ul>
-                <li><strong>Data Structures and Algorithms:</strong> Due Date: 2024-11-20</li>
-                <li><strong>Introduction to Machine Learning:</strong> Due Date: 2024-11-25</li>
-            </ul>
-        </div>
+    <h2>Borrowed Books <a href="#">(More >)</a></h2>
+    <ul>
+        {% if borrowed_books %}
+            {% for record in borrowed_books %}
+                <li>
+                    <strong>{{ record.book.title }}:</strong>
+                    Due Date: {{ (record.borrowed_at + timedelta(days=30)).strftime('%Y-%m-%d') }}
+                </li>
+            {% endfor %}
+        {% else %}
+            <li><strong>No borrowed books.</strong></li>
+        {% endif %}
+    </ul>
+</div>
     </div>
 </div>
 <!-- Script for adding calendar function -->

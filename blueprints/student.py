@@ -53,8 +53,29 @@ Main page for students.
 @student_check
 def student_main():
     user, student = get_user_and_student()
-    return render_template('studentmain.html', user=user, student=student)
 
+    # 查询所有活动
+    all_events = Event.query.order_by(Event.start_time).all()
+
+    # 动态生成通知数据
+    notifications = []
+    now = datetime.utcnow()
+
+    for event in all_events:
+        if event.start_time > now:  # 仅显示未开始的活动
+            notifications.append({
+                "title": f"Upcoming Event: {event.title}",
+                "description": f"Location: {event.location}, Start Time: {event.start_time.strftime('%Y-%m-%d %I:%M %p')}",
+                "created_at": event.start_time
+            })
+
+    # 将通知数据传递给模板
+    return render_template(
+        'studentmain.html',
+        user=user,
+        student=student,
+        notifications=notifications
+    )
 
 """
 Personal center page for students.
@@ -67,8 +88,27 @@ Personal center page for students.
 @student_check
 def center():
     user, student = get_user_and_student()
-    return render_template('student_personal_center.html', user=user, student=student)
 
+    # 查询学生参加过的活动
+    now = datetime.utcnow()
+    if user:
+        participated_events = Event.query.join(EventRegistration).filter(
+            EventRegistration.user_id == user.id,
+            Event.end_time < now  # 过滤已结束的活动
+        ).order_by(Event.end_time.desc()).all()
+    else:
+        participated_events = []
+
+    # 查询借阅的书籍
+    borrowed_books = BorrowingRecord.query.filter_by(user_id=user.id).all() if user else []
+
+    return render_template(
+        'student_personal_center.html',
+        user=user,
+        student=student,
+        participated_events=participated_events,
+        borrowed_books=borrowed_books
+    )
 
 """
 Student app dashboard.

@@ -105,12 +105,20 @@
         <div class="notification-event-container">
             <!-- Notification bar -->
             <div class="notification-module">
-                <h2>Notifications <a href="#">(More >)</a></h2>
-                <ul>
-                    <li><strong>System Maintenance:</strong> 2024-10-22 09:00 AM</li>
-                    <li><strong>Course Registration:</strong> 2024-10-25 14:00 PM</li>
-                </ul>
-            </div>
+    <h2>Notifications <a href="{{ url_for('student.events') }}">(More >)</a></h2>
+    <ul>
+        {% if notifications %}
+            {% for notification in notifications %}
+                <li>
+                    <strong>{{ notification.title }}:</strong>
+                    {{ notification.description }}
+                </li>
+            {% endfor %}
+        {% else %}
+            <li><strong>No upcoming events available.</strong></li>
+        {% endif %}
+    </ul>
+</div>
 
             <!-- Activity Bar -->
             <div class="event-module">

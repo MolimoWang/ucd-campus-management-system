@@ -1,0 +1,130 @@
+/* styles.css */
+
+/* 通用样式 */
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    background-color: #f9f9f9;
+    color: #333;
+    text-align: center; /* 页面内容居中显示 */
+}
+
+/* 标题样式 */
+h1 {
+    color: #333;
+    text-align: center; /* 居中对齐 */
+    margin-top: 20px;
+    font-size: 3rem; /* 字体变大 */
+}
+
+/* 段落样式 */
+p {
+    margin: 10px 0;
+    padding: 0 20px;
+    font-size: 1.2rem; /* 字体变大 */
+}
+
+/* 加粗文本 */
+strong {
+    color: #555;
+    font-size: 1.2rem; /* 字体变大 */
+}
+
+/* 链接样式 */
+a {
+    text-decoration: none;
+    color: #007BFF;
+    font-weight: bold;
+    font-size: 1.2rem; /* 字体变大 */
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* 左上角的 Back to Events 链接 */
+a.back-to-events {
+    position: absolute; /* 绝对定位 */
+    top: 20px; /* 距离顶部 20px */
+    left: 20px; /* 距离左侧 20px */
+    font-size: 1rem; /* 字体大小 */
+    color: #007BFF;
+    background-color: #f9f9f9;
+    padding: 10px 15px; /* 添加内边距 */
+    border: 1px solid #ddd; /* 添加边框 */
+    border-radius: 4px; /* 圆角效果 */
+    text-align: center;
+    transition: background-color 0.3s ease; /* 悬停效果 */
+}
+
+a.back-to-events:hover {
+    background-color: #007BFF;
+    color: #fff; /* 悬停时文字颜色变白 */
+}
+
+/* 按钮样式 */
+button {
+    display: block;
+    margin: 20px auto;
+    padding: 15px 30px; /* 按钮更大 */
+    font-size: 1.2rem; /* 字体变大 */
+    color: #fff;
+    background-color: #007BFF;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+/* 列表样式 */
+ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 20px auto; /* 列表居中 */
+    max-width: 600px; /* 设置最大宽度，避免过宽 */
+}
+
+ul li {
+    background-color: #fff;
+    margin: 5px 0;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1.1rem; /* 字体变大 */
+}
+
+/* 响应式设计 */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    p, a, button {
+        font-size: 1rem;
+    }
+
+    button {
+        padding: 10px 20px;
+    }
+}
+
+button[type="submit"] {
+    font-size: 1rem;
+    background-color: red;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+button[type="submit"]:hover {
+    background-color: darkred;
+}

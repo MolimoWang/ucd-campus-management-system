@@ -27,12 +27,12 @@ Main page for teachers.
 @bp.route('/', endpoint='teacher_main')
 @teacher_check
 def teacher_main():
-    # if 'user_id' not in session or session.get('user_role') != 'teacher':
-    #     flash("Access restricted to teachers only.")
-    #     return redirect(url_for(f"{session['user_role']}.{session['user_role']}_main") if session.get('user_role') else url_for('auth.login'))
     user = User.query.get(session['user_id'])
-    return render_template('teachermain.html', user=user)
 
+    # 查询当前教师发布的活动
+    published_events = Event.query.filter_by(created_by=user.id).order_by(Event.start_time.desc()).all()
+
+    return render_template('teachermain.html', user=user, published_events=published_events)
 
 """
 Teacher app dashboard.
@@ -59,8 +59,11 @@ Personal center page for teachers.
 @teacher_check
 def teacher_center():
     user = User.query.get(session['user_id'])
-    return render_template('teacher_personal_center.html', user=user)
 
+    # 查询当前教师发布的活动
+    published_events = Event.query.filter_by(created_by=user.id).order_by(Event.start_time.desc()).all()
+
+    return render_template('teacher_personal_center.html', user=user, published_events=published_events)
 
 """
 Library page for teachers.
@@ -139,6 +142,21 @@ def event_detail(event_id):
 
     # Render the event details with registrations if user is teacher
     return render_template('event_detail.html', event=event)
+
+@bp.route('/delete_event/<int:event_id>', methods=['POST'])
+@teacher_check
+def delete_event(event_id):
+    # 查询事件
+    event = Event.query.get(event_id)
+    if not event:
+        flash("Event not found.")
+        return redirect(url_for('teacher.events'))
+
+    # 删除事件
+    db.session.delete(event)
+    db.session.commit()
+    flash("Event deleted successfully!")
+    return redirect(url_for('teacher.events'))
 
 @bp.route('/exampaper_detail/<int:paper_id>')
 def exampaper_detail(paper_id):
