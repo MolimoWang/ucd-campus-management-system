@@ -56,12 +56,11 @@
             <li class="nav-button">
                 <a href="{{ url_for('teacher.teacher_center') }}">
                     <img src="{{ url_for('static', filename='images/center.png') }}" alt="Personal Center Icon">
-                     Personal Center
+                    Personal Center
                 </a>
             </li>
         </ul>
     </div>
-
 
     <!-- User and notification bar, activity bar container -->
     <div class="user-notification-event-container">
@@ -95,22 +94,21 @@
         <div class="notification-event-container">
             <!-- Notification bar -->
             <!-- Notification bar -->
-<div class="notification-module">
-    <h2>Notifications <a href="{{ url_for('teacher.events') }}">(More >)</a></h2>
-    <ul>
-        {% if published_events %}
-            {% for event in published_events %}
-                <li>
-                    <strong>{{ event.title }}:</strong>
-                    {{ event.start_time.strftime('%Y-%m-%d %I:%M %p') }}
-                </li>
-            {% endfor %}
-        {% else %}
-            <li>No notifications yet.</li>
-        {% endif %}
-    </ul>
-</div>
-
+            <div class="notification-module">
+                <h2>Notifications <a href="{{ url_for('teacher.events') }}">(More >)</a></h2>
+                <ul>
+                    {% if published_events %}
+                        {% for event in published_events %}
+                            <li>
+                                <strong>{{ event.title }}:</strong>
+                                {{ event.start_time.strftime('%Y-%m-%d %I:%M %p') }}
+                            </li>
+                        {% endfor %}
+                    {% else %}
+                        <li>No notifications yet.</li>
+                    {% endif %}
+                </ul>
+            </div>
             <!-- Activity Bar -->
             <div class="event-module">
                 <h2>Campus Events <a href="#">(More >)</a></h2>

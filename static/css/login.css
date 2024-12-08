@@ -14,7 +14,7 @@ a {
 }
 
 .container {
-     position: absolute;
+    position: absolute;
     top: 0;
     right: 0;
     height: 100%;
@@ -70,7 +70,7 @@ a {
 }
 
 h2 {
-       margin-top: 0;
+    margin-top: 0;
     margin-bottom: 0;
     text-align: center;
 }
@@ -152,6 +152,7 @@ h2 {
 .flash-messages {
     margin-bottom: 20px;
 }
+
 .flash-messages .flash {
     opacity: 1;
     transition: opacity 1s ease-out;
@@ -160,10 +161,12 @@ h2 {
 .flash-messages .flash.hide {
     opacity: 0;
 }
+
 .error {
     color: red;
     font-size: 0.9em;
 }
+
 .btn {
     display: inline-block;
     padding: 10px 15px;
@@ -183,7 +186,7 @@ h2 {
 }
 
 .btn-secondary {
- font-size: 0.8em;
+    font-size: 0.8em;
     background-color: #6c757d;
 }
 

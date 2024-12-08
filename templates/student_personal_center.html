@@ -34,13 +34,13 @@
             <a href="{{ url_for('student.student_main') }}">
                 <img src="{{ url_for('static', filename='images/home.png') }}" alt="Comprehensive Icon">
             </a>
-          Comprehensive
+            Comprehensive
         </li>
         <li class="nav-button">
             <a href="{{ url_for('student.app') }}">
                 <img src="{{ url_for('static', filename='images/help.png') }}" alt="Applications Icon">
             </a>
-          Applications
+            Applications
         </li>
         <li class="nav-button">
             <a href="{{ url_for('student.center') }}">
@@ -82,33 +82,33 @@
 
         <!-- List of Participating Activities -->
         <div class="participated-events-module">
-    <h2>Participated Activities <a href="{{ url_for('student.events') }}">(More >)</a></h2>
-    <ul>
-        {% for event in participated_events %}
-            <li>
-                <strong>{{ event.title }}:</strong>
-                Ended on: {{ event.end_time.strftime('%Y-%m-%d %I:%M %p') }}
-            </li>
-        {% endfor %}
-    </ul>
-</div>
+            <h2>Participated Activities <a href="{{ url_for('student.events') }}">(More >)</a></h2>
+            <ul>
+                {% for event in participated_events %}
+                    <li>
+                        <strong>{{ event.title }}:</strong>
+                        Ended on: {{ event.end_time.strftime('%Y-%m-%d %I:%M %p') }}
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
 
         <!-- List of borrowed books -->
         <div class="borrowed-books-module">
-    <h2>Borrowed Books <a href="#">(More >)</a></h2>
-    <ul>
-        {% if borrowed_books %}
-            {% for record in borrowed_books %}
-                <li>
-                    <strong>{{ record.book.title }}:</strong>
-                    Due Date: {{ (record.borrowed_at + timedelta(days=30)).strftime('%Y-%m-%d') }}
-                </li>
-            {% endfor %}
-        {% else %}
-            <li><strong>No borrowed books.</strong></li>
-        {% endif %}
-    </ul>
-</div>
+            <h2>Borrowed Books <a href="#">(More >)</a></h2>
+            <ul>
+                {% if borrowed_books %}
+                    {% for record in borrowed_books %}
+                        <li>
+                            <strong>{{ record.book.title }}:</strong>
+                            Due Date: {{ (record.borrowed_at + timedelta(days=30)).strftime('%Y-%m-%d') }}
+                        </li>
+                    {% endfor %}
+                {% else %}
+                    <li><strong>No borrowed books.</strong></li>
+                {% endif %}
+            </ul>
+        </div>
     </div>
 </div>
 <!-- Script for adding calendar function -->

@@ -20,7 +20,6 @@ a {
     padding: 20px;
 }
 
-
 .header {
     display: flex;
     justify-content: space-between;
@@ -37,7 +36,6 @@ a {
     width: calc(100% - 80px);
     z-index: 10;
     overflow: hidden;
-
 }
 
 .logo-container {
@@ -98,6 +96,7 @@ a {
     margin-top: 170px;
     padding: 20px;
 }
+
 @media (max-width: 768px) {
     .uni-name {
         font-size: 20px;
@@ -127,16 +126,14 @@ a {
     box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
     z-index: 11;
     overflow: hidden;
-gap: 30px;
+    gap: 30px;
 }
 
 .sidebar img {
     width: 120px;
     height: auto;
     margin-bottom: 20px;
-
 }
-
 
 .nav-button {
     width: 100%;
@@ -153,22 +150,19 @@ gap: 30px;
     gap: 30px;
 }
 
-
 .sidebar-logo {
     width: 100px;
     height: 100px;
     margin-bottom: 20px;
-
 }
-
 
 .nav-button img {
     width: 50px;
     height: 50px;
     margin-bottom: 5px;
     filter: brightness(0) invert(1);
-
 }
+
 .nav-button a {
     color: #fff;
     text-decoration: none;
@@ -176,7 +170,7 @@ gap: 30px;
     display: flex;
     flex-direction: column;
     align-items: center;
-      margin-bottom: 35px;
+    margin-bottom: 35px;
 }
 
 .nav-button img {
@@ -224,12 +218,10 @@ gap: 30px;
     width: 100%;
 }
 
-
 .user-notification-event-container {
     display: flex;
     width: 100%;
 }
-
 
 .user-module {
     background-image: url('../images/background-canteen.jpg');
@@ -294,14 +286,12 @@ gap: 30px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
-
 .calendar h3 {
     font-size: 24px;
     margin-bottom: 20px;
     color: #333;
     text-align: center;
 }
-
 
 #calendar-container .fc-button {
     padding: 3px 8px;
@@ -317,18 +307,15 @@ gap: 30px;
     background-color: #1c6b8e;
 }
 
-
 #calendar-container .fc-toolbar .fc-button-group {
     margin-bottom: 10px;
     display: flex;
     flex-wrap: wrap;
 }
 
-
 #calendar-container .fc {
     font-size: 14px;
 }
-
 
 #calendar-container .fc-daygrid-day {
     background-color: rgba(255, 255, 255, 0.8);
@@ -339,11 +326,9 @@ gap: 30px;
     background-color: rgba(45, 140, 174, 0.2);
 }
 
-
 #calendar-container .fc-toolbar h2 {
     color: #2c3e50; /* 深绿色 */
 }
-
 
 .notification-event-container {
     display: flex;
@@ -353,7 +338,7 @@ gap: 30px;
 }
 
 /* 待准备菜品和借阅的图书主样式 */
-.dishes-to-prepare-module, .borrowed-books-module,.menu-management-module, .feedback-module {
+.dishes-to-prepare-module, .borrowed-books-module, .menu-management-module, .feedback-module {
     background-color: #e0e0e0; /* 灰色主色调 */
     padding: 20px;
     border-radius: 10px;
@@ -362,7 +347,7 @@ gap: 30px;
 }
 
 /* 表头样式 */
-.dishes-to-prepare-module h2, .borrowed-books-module h2,.menu-management-module h2, .feedback-module h2 {
+.dishes-to-prepare-module h2, .borrowed-books-module h2, .menu-management-module h2, .feedback-module h2 {
     font-size: 18px;
     margin-bottom: 10px;
     background-color: #c4c4c4; /* 浅灰色表头 */
@@ -379,14 +364,13 @@ gap: 30px;
     border-top: 1px solid #c0c0c0; /* 顶部边框，封闭表格 */
 }
 
-.dishes-to-prepare-module li, .borrowed-books-module li,.menu-management-module li, .feedback-module li {
+.dishes-to-prepare-module li, .borrowed-books-module li, .menu-management-module li, .feedback-module li {
     font-size: 14px;
     padding: 10px;
     border-bottom: 1px solid #c0c0c0; /* 下方边框，形成表格行 */
 }
 
-
 .dishes-to-prepare-module li:nth-child(even),
-.borrowed-books-module li:nth-child(even),.menu-management-module li, .feedback-module li {
+.borrowed-books-module li:nth-child(even), .menu-management-module li, .feedback-module li {
     background-color: #f3f3f3;
 }

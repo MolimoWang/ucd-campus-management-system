@@ -77,6 +77,7 @@ def student_main():
         notifications=notifications
     )
 
+
 """
 Personal center page for students.
 - Restricted to users with the "student" role.
@@ -109,6 +110,7 @@ def center():
         participated_events=participated_events,
         borrowed_books=borrowed_books
     )
+
 
 """
 Student app dashboard.
@@ -175,6 +177,7 @@ def exampaper_detail(paper_id):
     pdf_path = paper.pdf_path.replace("\\", "/")
     return render_template('exampaper_detail.html', paper=paper, pdf_path=pdf_path)
 
+
 @bp.route('/register_event/<int:event_id>', methods=['POST'])
 @student_check
 def register_event(event_id):
@@ -183,13 +186,15 @@ def register_event(event_id):
 
     if not event:
         flash("Event not found.")
-        return render_template('event.html', user=user, events=Event.query.order_by(Event.start_time).all(), now=datetime.utcnow())
+        return render_template('event.html', user=user, events=Event.query.order_by(Event.start_time).all(),
+                               now=datetime.utcnow())
 
     # 检查学生是否已报名
     existing_registration = EventRegistration.query.filter_by(user_id=user.id, event_id=event.id).first()
     if existing_registration:
         flash("You have already registered for this event.")
-        return render_template('event.html', user=user, events=Event.query.order_by(Event.start_time).all(), now=datetime.utcnow())
+        return render_template('event.html', user=user, events=Event.query.order_by(Event.start_time).all(),
+                               now=datetime.utcnow())
 
     # 学生报名事件
     registration = EventRegistration(user_id=user.id, event_id=event.id)
@@ -197,7 +202,8 @@ def register_event(event_id):
     db.session.commit()
 
     flash("You have successfully registered for the event!")
-    return render_template('event.html', user=user, events=Event.query.order_by(Event.start_time).all(), now=datetime.utcnow())
+    return render_template('event.html', user=user, events=Event.query.order_by(Event.start_time).all(),
+                           now=datetime.utcnow())
 
 
 @bp.route('/some_route', methods=['GET'])
@@ -207,5 +213,3 @@ def some_route():
 
     # 判断用户角色并跳转
     return render_template('event.html', user=user)
-
-

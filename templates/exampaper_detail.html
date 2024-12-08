@@ -6,11 +6,10 @@
     <title>{{ paper.title }} - Exam Paper</title>
     <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" sizes="16x16">
     <link rel="icon" href="{{ url_for('static', filename='favicon-32x32.png') }}" sizes="32x32">
-     <link rel="stylesheet" href="{{ url_for('static', filename='css/library-management.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/library-management.css') }}">
 </head>
 
 <body>
-
 
 <!-- Header -->
 <div class="header">
@@ -32,7 +31,7 @@
 <div class="title-back-container">
 
     <button class="back-button" onclick="window.history.back()">Back</button>
-<h1>{{ paper.title }}</h1>
+    <h1>{{ paper.title }}</h1>
 </div>
 <embed src="/{{ paper.pdf_path }}" width="100%" height="800px" type="application/pdf">
 

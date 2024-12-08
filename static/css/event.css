@@ -19,7 +19,6 @@ a {
     padding: 20px;
 }
 
-
 .header {
     display: flex;
     justify-content: space-between;
@@ -31,7 +30,6 @@ a {
     background-position: center;
     height: 150px;
 }
-
 
 .logo-container {
     display: flex;
@@ -69,7 +67,6 @@ a {
     left: -180px;
 }
 
-
 .search-bar {
     display: flex;
     justify-content: center;
@@ -96,7 +93,6 @@ a {
 .search-btn:hover {
     background-color: #1a73b8;
 }
-
 
 .events-display {
     display: flex;
@@ -144,7 +140,6 @@ a {
     font-size: inherit; /* 自动继承父级字体大小 */
     text-align: center;
 }
-
 
 .content-lists {
     display: flex;

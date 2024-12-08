@@ -204,6 +204,7 @@ a {
     color: red;
     text-decoration: none;
 }
+
 .modal {
     display: none; /* Initially hidden */
     position: fixed;

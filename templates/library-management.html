@@ -28,10 +28,10 @@
 
 <!-- Main Container -->
 <div class="container">
-
-
     <div class="manage_display">
-        <button onclick="window.location.href='{{ url_for('librarian.librarian_center') }}'" class="library-center-button">Back to Personal Center</button>
+        <button onclick="window.location.href='{{ url_for('librarian.librarian_center') }}'"
+                class="library-center-button">Back to Personal Center
+        </button>
 
         <div class="greeting-message">
             <span>Hello, dear Librarian!</span>
@@ -65,7 +65,7 @@
             </ul>
         </div>
 
-          <div class="management-section">
+        <div class="management-section">
             <h2><a href="{{ url_for('librarian.manage_exampapers') }}">Manage Exampapers</a></h2>
         </div>
     </div>

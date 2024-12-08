@@ -33,13 +33,13 @@
         <li class="nav-button">
             <a href="{{ url_for('teacher.teacher_main') }}">
                 <img src="{{ url_for('static', filename='images/home.png') }}" alt="Comprehensive Icon">
-              Comprehensive
+                Comprehensive
             </a>
         </li>
         <li class="nav-button">
             <a href="{{ url_for('teacher.teacher_app') }}">
                 <img src="{{ url_for('static', filename='images/help.png') }}" alt="Applications Icon">
-             Applications
+                Applications
             </a>
         </li>
         <li class="nav-button">
@@ -82,20 +82,20 @@
 
         <!-- List of published activities -->
         <div class="published-events-module">
-    <h2>Published Activities <a href="{{ url_for('teacher.events') }}">(More >)</a></h2>
-    <ul>
-        {% if published_events %}
-            {% for event in published_events %}
-                <li>
-                    <strong>{{ event.title }}:</strong>
-                    {{ event.start_time.strftime('%Y-%m-%d %I:%M %p') }}
-                </li>
-            {% endfor %}
-        {% else %}
-            <li>No activities published yet.</li>
-        {% endif %}
-    </ul>
-</div>
+            <h2>Published Activities <a href="{{ url_for('teacher.events') }}">(More >)</a></h2>
+            <ul>
+                {% if published_events %}
+                    {% for event in published_events %}
+                        <li>
+                            <strong>{{ event.title }}:</strong>
+                            {{ event.start_time.strftime('%Y-%m-%d %I:%M %p') }}
+                        </li>
+                    {% endfor %}
+                {% else %}
+                    <li>No activities published yet.</li>
+                {% endif %}
+            </ul>
+        </div>
 
         <!-- List of borrowed books -->
         <div class="borrowed-books-module">
@@ -107,7 +107,6 @@
         </div>
     </div>
 </div>
-
 <!-- Script for adding calendar function -->
 <script src="../static/js/calendar.js"></script>
 </body>

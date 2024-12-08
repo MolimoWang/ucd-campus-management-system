@@ -70,7 +70,7 @@ a {
 /* Fixed elements like back button and search bar */
 .fixed-elements {
     position: sticky;
-    top: 150px;  /* Start below the header */
+    top: 150px; /* Start below the header */
     z-index: 999; /* Ensure they stay on top */
     background-color: white;
     padding: 10px 0;
@@ -206,7 +206,7 @@ a {
 /* Fixed back button style */
 .back-button {
     position: absolute;
-    top: 10px;  /* Ensure it's below header */
+    top: 10px; /* Ensure it's below header */
     left: 20px;
     padding: 10px 20px;
     font-size: 16px;

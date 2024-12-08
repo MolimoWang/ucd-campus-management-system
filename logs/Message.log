@@ -15,3 +15,4 @@
 2024-12-05 01:42:25,217 INFO: administrator 66666 logged in. [in E:\Stage3\Gitweb\blueprints\auth.py:64]
 2024-12-05 01:42:43,093 ERROR: administrator 66666 attempted to access a non-existent page. [in E:\Stage3\Gitweb\app.py:85]
 2024-12-05 01:42:54,561 WARNING: administrator 66666 wants to access teacher page but be rejected. [in E:\Stage3\Gitweb\decorators.py:103]
+2024-12-09 02:09:41,063 INFO: student 7777 logged in. [in E:\Stage3\Gitweb\blueprints\auth.py:64]

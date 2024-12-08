@@ -34,6 +34,7 @@ def teacher_main():
 
     return render_template('teachermain.html', user=user, published_events=published_events)
 
+
 """
 Teacher app dashboard.
 - Restricted to users with the "teacher" role.
@@ -64,6 +65,7 @@ def teacher_center():
     published_events = Event.query.filter_by(created_by=user.id).order_by(Event.start_time.desc()).all()
 
     return render_template('teacher_personal_center.html', user=user, published_events=published_events)
+
 
 """
 Library page for teachers.
@@ -133,6 +135,7 @@ def add_event():
 
     return render_template('add_event.html', user=User.query.get(session['user_id']))
 
+
 @bp.route('/event/<int:event_id>', methods=['GET'])
 def event_detail(event_id):
     event = Event.query.get(event_id)
@@ -142,6 +145,7 @@ def event_detail(event_id):
 
     # Render the event details with registrations if user is teacher
     return render_template('event_detail.html', event=event)
+
 
 @bp.route('/delete_event/<int:event_id>', methods=['POST'])
 @teacher_check
@@ -158,10 +162,10 @@ def delete_event(event_id):
     flash("Event deleted successfully!")
     return redirect(url_for('teacher.events'))
 
+
 @bp.route('/exampaper_detail/<int:paper_id>')
 def exampaper_detail(paper_id):
     paper = Exampaper.query.get_or_404(paper_id)
 
     pdf_path = paper.pdf_path.replace("\\", "/")
     return render_template('exampaper_detail.html', paper=paper, pdf_path=pdf_path)
-

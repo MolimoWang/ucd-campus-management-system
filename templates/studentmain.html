@@ -53,18 +53,18 @@
             Applications
         </li>
         <li class="nav-button">
-    {% if session.get('user_id') %}  <!-- 检查用户是否已登录 -->
-        <a href="{{ url_for('student.center') }}">
-            <img src="{{ url_for('static', filename='images/center.png') }}" alt="Personal Center Icon">
-        </a>
-        Personal Center
-    {% else %}
-        <a href="{{ url_for('auth.login') }}"> <!-- 未登录时跳转到登录页面 -->
-            <img src="{{ url_for('static', filename='images/center.png') }}" alt="Login Icon">
-        </a>
-        Login
-    {% endif %}
-</li>
+            {% if session.get('user_id') %}  <!-- 检查用户是否已登录 -->
+                <a href="{{ url_for('student.center') }}">
+                    <img src="{{ url_for('static', filename='images/center.png') }}" alt="Personal Center Icon">
+                </a>
+                Personal Center
+            {% else %}
+                <a href="{{ url_for('auth.login') }}"> <!-- 未登录时跳转到登录页面 -->
+                    <img src="{{ url_for('static', filename='images/center.png') }}" alt="Login Icon">
+                </a>
+                Login
+            {% endif %}
+        </li>
     </ul>
 </div>
 
@@ -76,19 +76,19 @@
             <img src="{{ url_for('static', filename='images/profile.png') }}" alt="User Icon" class="user-icon">
             <div class="user-info">
                 {% if user %}
-            <p class="user-name">{{ user.username }}</p>
-            <p class="user-department">
-                {% if student %}
-                    Department: {{ student.department or 'Not specified' }}
+                    <p class="user-name">{{ user.username }}</p>
+                    <p class="user-department">
+                        {% if student %}
+                            Department: {{ student.department or 'Not specified' }}
+                        {% else %}
+                            Department: Not available for guests
+                        {% endif %}
+                    </p>
+                    <p class="last-login">Last login: {{ user.last_login_time }}</p>
                 {% else %}
-                    Department: Not available for guests
+                    <h2>Welcome, Guest!</h2>
+                    <p>You are viewing this page as a guest. Some features may be unavailable.</p>
                 {% endif %}
-            </p>
-            <p class="last-login">Last login: {{ user.last_login_time }}</p>
-        {% else %}
-            <h2>Welcome, Guest!</h2>
-            <p>You are viewing this page as a guest. Some features may be unavailable.</p>
-        {% endif %}
 
             </div>
             <div class="user-stats">
@@ -112,20 +112,20 @@
         <div class="notification-event-container">
             <!-- Notification bar -->
             <div class="notification-module">
-    <h2>Notifications <a href="{{ url_for('student.events') }}">(More >)</a></h2>
-    <ul>
-        {% if notifications %}
-            {% for notification in notifications %}
-                <li>
-                    <strong>{{ notification.title }}:</strong>
-                    {{ notification.description }}
-                </li>
-            {% endfor %}
-        {% else %}
-            <li><strong>No notifications available.</strong></li>
-        {% endif %}
-    </ul>
-</div>
+                <h2>Notifications <a href="{{ url_for('student.events') }}">(More >)</a></h2>
+                <ul>
+                    {% if notifications %}
+                        {% for notification in notifications %}
+                            <li>
+                                <strong>{{ notification.title }}:</strong>
+                                {{ notification.description }}
+                            </li>
+                        {% endfor %}
+                    {% else %}
+                        <li><strong>No notifications available.</strong></li>
+                    {% endif %}
+                </ul>
+            </div>
 
             <!-- Activity Bar -->
             <div class="event-module">
@@ -141,7 +141,6 @@
         </div>
     </div>
 </div>
-
 <!-- Script for adding calendar function -->
 <script src="../static/js/calendar.js"></script>
 </body>

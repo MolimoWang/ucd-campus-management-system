@@ -19,7 +19,6 @@ a {
     padding: 20px;
 }
 
-
 .header {
     display: flex;
     justify-content: space-between;
@@ -62,7 +61,6 @@ a {
     margin: 20px;
     left: -180px;
 }
-
 
 .sidebar {
     width: 120px;
@@ -120,7 +118,6 @@ a {
     font-size: 14px;
 }
 
-
 .manage_display {
     padding: 30px;
     margin-left: 80px;
@@ -130,7 +127,6 @@ a {
     box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
     margin-top: 170px;
 }
-
 
 .search-bar input {
     width: 100%;
@@ -143,7 +139,6 @@ a {
     font-size: 14px;
     color: gray;
 }
-
 
 .event-types {
     display: flex;
@@ -159,7 +154,6 @@ a {
 .event-types li.selected {
     border-bottom: 2px solid #0000ff;
 }
-
 
 .event-table {
     width: 100%;

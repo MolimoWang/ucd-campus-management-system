@@ -163,6 +163,8 @@ def exampaper_detail(paper_id):
 
     pdf_path = paper.pdf_path.replace("\\", "/")
     return render_template('exampaper_detail.html', paper=paper, pdf_path=pdf_path)
+
+
 @bp.route('/api/exampapers', methods=['GET'])
 def get_exampapers():
     filter_type = request.args.get('filter', '')  # Filter type (pre-2015, 2015-2020, etc.)
