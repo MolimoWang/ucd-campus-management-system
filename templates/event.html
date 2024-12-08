@@ -115,22 +115,42 @@
 <!-- Upcoming and Past Event -->
 <div class="content-lists">
     <div class="Upcoming-list">
-        <h2>Upcoming Events List</h2>
-        <ul>
-            {% for event in events if event.start_time > now %}
-                <li><a href="{{ url_for('teacher.event_detail', event_id=event.id) }}">{{ event.title }} - {{ event.location }}</a></li>
-            {% endfor %}
-        </ul>
-    </div>
+    <h2>Upcoming Events List</h2>
+    <ul>
+        {% for event in events if event.start_time > now %}
+            <li>
+                {% if user %}
+                    <!-- 如果用户已登录，显示事件详情链接 -->
+                    <a href="{{ url_for('teacher.event_detail', event_id=event.id) }}">{{ event.title }} - {{ event.location }}</a>
+                {% else %}
+                    <!-- 如果用户未登录，跳转到登录页面 -->
+                    <a href="{{ url_for('auth.login') }}" onclick="alert('Please log in to view event details.')">
+                        {{ event.title }} - {{ event.location }}
+                    </a>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+</div>
 
-    <div class="Past-list">
-        <h2>Past Events List</h2>
-        <ul>
-            {% for event in events if event.start_time <= now %}
-                <li><a href="{{ url_for('teacher.event_detail', event_id=event.id) }}">{{ event.title }} - {{ event.location }}</a></li>
-            {% endfor %}
-        </ul>
-    </div>
+<div class="Past-list">
+    <h2>Past Events List</h2>
+    <ul>
+        {% for event in events if event.start_time <= now %}
+            <li>
+                {% if user %}
+                    <!-- 如果用户已登录，显示事件详情链接 -->
+                    <a href="{{ url_for('teacher.event_detail', event_id=event.id) }}">{{ event.title }} - {{ event.location }}</a>
+                {% else %}
+                    <!-- 如果用户未登录，跳转到登录页面 -->
+                    <a href="{{ url_for('auth.login') }}" onclick="alert('Please log in to view event details.')">
+                        {{ event.title }} - {{ event.location }}
+                    </a>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+</div>
 </div>
 
 

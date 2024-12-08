@@ -53,11 +53,18 @@
             Applications
         </li>
         <li class="nav-button">
-            <a href="{{ url_for('student.center') }}">
-                <img src="{{ url_for('static', filename='images/center.png') }}" alt="Personal Center Icon">
-            </a>
-            Personal Center
-        </li>
+    {% if session.get('user_id') %}  <!-- 检查用户是否已登录 -->
+        <a href="{{ url_for('student.center') }}">
+            <img src="{{ url_for('static', filename='images/center.png') }}" alt="Personal Center Icon">
+        </a>
+        Personal Center
+    {% else %}
+        <a href="{{ url_for('auth.login') }}"> <!-- 未登录时跳转到登录页面 -->
+            <img src="{{ url_for('static', filename='images/center.png') }}" alt="Login Icon">
+        </a>
+        Login
+    {% endif %}
+</li>
     </ul>
 </div>
 
