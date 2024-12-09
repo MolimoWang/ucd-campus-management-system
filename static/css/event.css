@@ -4,53 +4,21 @@
     box-sizing: border-box;
 }
 
-
 body {
     font-family: Arial, sans-serif;
     background-color: #e8f5f8;
 }
-.font-size-controls {
-    position: absolute; /* 改为绝对定位 */
-    top: 10px; /* 距离页面顶部 10px */
-    right: 10px; /* 距离页面右侧 10px */
-    z-index: 1000; /* 确保浮在其他元素之上 */
-    background-color: #f9f9f9;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    padding: 10px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-}
 
-.font-button {
-    margin: 5px;
-    padding: 5px 10px;
-    font-size: 14px;
-    cursor: pointer;
-    background-color: #007bff;
-    color: white;
-    border: none;
-    border-radius: 3px;
-    transition: background-color 0.2s;
-}
-
-.font-button:hover {
-    background-color: #0056b3;
-}
-
-#font-color-picker {
-    margin-left: 5px;
-    cursor: pointer;
-}
 a {
     text-decoration: none;
 }
 
 .container {
-    position: relative; /* 作为父容器的定位参考 */
     max-width: 1200px;
     margin: 0 auto;
     padding: 20px;
 }
+
 
 .header {
     display: flex;
@@ -64,6 +32,7 @@ a {
     height: 150px;
 }
 
+
 .logo-container {
     display: flex;
     align-items: center;
@@ -76,10 +45,10 @@ a {
 }
 
 .uni-name {
-    font-size: inherit; /* 自动继承父级字体大小 */
+    font-size: 28px;
     font-weight: bold;
     margin-left: 10px;
-    color: inherit;
+    color: #2c97de;
 }
 
 .user-holder {
@@ -94,11 +63,12 @@ a {
 
 .user_state {
     position: relative;
-    color: inherit;
-    font-size: inherit; /* 自动继承父级字体大小 */
+    color: #003366;
+    font-size: 25px;
     margin: 20px;
     left: -180px;
 }
+
 
 .search-bar {
     display: flex;
@@ -116,7 +86,7 @@ a {
 .search-btn {
     padding: 10px 20px;
     background-color: #2c97de;
-    color: inherit;
+    color: #fff;
     border: none;
     border-radius: 5px;
     cursor: pointer;
@@ -127,6 +97,7 @@ a {
     background-color: #1a73b8;
 }
 
+
 .events-display {
     display: flex;
     flex-direction: row;
@@ -135,7 +106,7 @@ a {
     background-color: #8ABAD3;
     background-size: cover;
     background-repeat: no-repeat;
-    color: inherit;
+    color: #fff;
     padding: 20px;
     margin-right: 40px;
     border-radius: 10px;
@@ -160,7 +131,7 @@ a {
 .event-description {
     width: 60%;
     height: auto;
-    font-size: inherit; /* 自动继承父级字体大小 */
+    font-size: 20px;
     text-align: center;
     margin-top: 100px;
     margin-bottom: 85px;
@@ -169,10 +140,11 @@ a {
 }
 
 .recommendation, .name, .context {
-    color: inherit;
-    font-size: inherit; /* 自动继承父级字体大小 */
+    color: #fff;
+    font-size: 20px;
     text-align: center;
 }
+
 
 .content-lists {
     display: flex;
@@ -190,7 +162,7 @@ a {
 
 .Upcoming-list h2, .Past-list h2 {
     margin-bottom: 10px;
-    color: inherit;
+    color: #34a853;
 }
 
 .Upcoming-list ul, .Past-list ul {
@@ -202,7 +174,7 @@ a {
 }
 
 .Upcoming-list a, .Past-list a {
-    color: inherit;
+    color: #1a73b8;
     text-decoration: none;
 }
 
@@ -245,7 +217,6 @@ a {
 /*}*/
 /* CSS for buttons */
 .back-button, .add-event-button {
-    font-size: inherit; /* 自动继承父级字体大小 */
     position: relative; /* Ensure the buttons move with the page */
     margin: 10px; /* Add some margin for spacing */
     padding: 10px 20px; /* Add some padding to make buttons bigger */
@@ -414,32 +385,3 @@ button {
 button:hover {
     background-color: #0056b3;
 }
-
-
-    .font-size-controls {
-        position: fixed; /* 固定在页面右上角 */
-        top: 10px;
-        right: 10px;
-        z-index: 1000; /* 确保浮在其他元素之上 */
-        background-color: #f9f9f9;
-        border: 1px solid #ccc;
-        border-radius: 5px;
-        padding: 10px;
-        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-    }
-
-    .font-button {
-        margin: 5px;
-        padding: 5px 10px;
-        font-size: 14px;
-        cursor: pointer;
-        background-color: #007bff;
-        color: white;
-        border: none;
-        border-radius: 3px;
-        transition: background-color 0.2s;
-    }
-
-    .font-button:hover {
-        background-color: #0056b3;
-    }

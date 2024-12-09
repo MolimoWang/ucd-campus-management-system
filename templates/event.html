@@ -3,21 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <title>Event Page</title>
-    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" sizes="16x16">
+       <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" sizes="16x16">
     <link rel="icon" href="{{ url_for('static', filename='favicon-32x32.png') }}" sizes="32x32">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/event.css') }}">
 </head>
 <body>
-<div class="font-size-controls">
-    <button id="increase-font" class="font-button">A+</button>
-    <button id="decrease-font" class="font-button">A-</button>
-    <button id="reset-font" class="font-button">Reset</button>
-    <div style="margin-top: 10px;">
-        <label for="font-color-picker">Change Font Color:</label>
-        <input type="color" id="font-color-picker" value="#000000">
-        <button id="apply-color" class="font-button">Apply</button>
-    </div>
-</div>
 
 
 <!-- Flash Message Modal -->
@@ -41,69 +31,25 @@
     {% endif %}
 {% endwith %}
 <script>
-    document.addEventListener('DOMContentLoaded', function () {
-    const defaultFontSize = 16; // 默认字体大小
-    const rootElement = document.documentElement; // 根元素
-    const increaseFontButton = document.getElementById('increase-font');
-    const decreaseFontButton = document.getElementById('decrease-font');
-    const resetFontButton = document.getElementById('reset-font');
-    const fontColorPicker = document.getElementById('font-color-picker');
-    const applyColorButton = document.getElementById('apply-color');
+    // JavaScript for handling the modal
+    document.addEventListener('DOMContentLoaded', function() {
+        var modal = document.getElementById("flashModal");
+        var closeModal = document.getElementById("closeModal");
 
-    // 检查 LocalStorage，获取保存的字体大小和颜色
-    let currentFontSize = parseInt(localStorage.getItem('fontSize')) || defaultFontSize;
-    let currentFontColor = localStorage.getItem('fontColor') || '#000000';
+        if (modal) {
+            modal.style.display = "block";
 
-    // 更新字体大小
-    function updateFontSize() {
-        rootElement.style.fontSize = `${currentFontSize}px`; // 设置根元素字体大小
-        localStorage.setItem('fontSize', currentFontSize); // 保存到 LocalStorage
-    }
+            closeModal.onclick = function() {
+                modal.style.display = "none";
+            };
 
-    // 更新字体颜色
-    function updateFontColor(color) {
-        document.body.style.color = color; // 将颜色应用到整个页面
-        localStorage.setItem('fontColor', color); // 保存颜色到 LocalStorage
-    }
-
-    // 增加字体大小
-    increaseFontButton.addEventListener('click', function () {
-        currentFontSize += 2;
-        updateFontSize();
-    });
-
-    // 减小字体大小
-    decreaseFontButton.addEventListener('click', function () {
-        if (currentFontSize > 10) { // 限制最小字体大小
-            currentFontSize -= 2;
-            updateFontSize();
+            window.onclick = function(event) {
+                if (event.target == modal) {
+                    modal.style.display = "none";
+                }
+            };
         }
     });
-
-    // 重置字体大小和颜色
-    resetFontButton.addEventListener('click', function () {
-        currentFontSize = defaultFontSize; // 恢复默认字体大小
-        currentFontColor = '#000000'; // 恢复默认字体颜色
-        updateFontSize();
-        updateFontColor(currentFontColor);
-        fontColorPicker.value = currentFontColor; // 同步颜色选择器的值
-    });
-
-    // 应用字体颜色
-    applyColorButton.addEventListener('click', function () {
-        const selectedColor = fontColorPicker.value; // 获取选择的颜色
-        updateFontColor(selectedColor);
-    });
-
-    // 初始化字体大小和颜色
-    function initializeSettings() {
-        rootElement.style.fontSize = `${currentFontSize}px`;
-        document.body.style.color = currentFontColor; // 应用保存的颜色到整个页面
-        fontColorPicker.value = currentFontColor; // 同步颜色选择器的值
-    }
-
-    initializeSettings();
-});
 </script>
 <!-- Page header -->
 <div class="header">
@@ -132,61 +78,28 @@
         <button class="search-btn">Search</button>
     </div>
 
-    <a href="{{ url_for('teacher.teacher_main') if user.role == 'teacher' else url_for('student.student_main') }}"
-       class="back-button">Go Back</a>
 
-    <!-- Insert template for displaying information -->
-    {% include 'show_message.html' %}
-    <!-- Add Event Button -->
-    {% if user.role == 'teacher' %}
-        <button onclick="window.location.href='{{ url_for('teacher.add_event') }}'" class="add-event-button">Add Event
-        </button>
-    {% endif %}
 
-{#    <div class="font-size-controls">#}
-{#        <button id="increase-font" class="font-button">A+</button>#}
-{#        <button id="decrease-font" class="font-button">A-</button>#}
-{#        <button id="reset-font" class="font-button">Reset</button>#}
-{#    </div>#}
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            // 默认字体大小
-            const defaultFontSize = 16; // 默认字体大小为16px
-            let currentFontSize = defaultFontSize;
 
-            // 获取按钮和页面主体
-            const increaseFontButton = document.getElementById('increase-font');
-            const decreaseFontButton = document.getElementById('decrease-font');
-            const resetFontButton = document.getElementById('reset-font');
-            const pageContent = document.querySelector('body'); // 目标调整字体的区域
+<a href="{{ url_for('teacher.teacher_main') if user.role == 'teacher' else url_for('student.student_main') }}" class="back-button">Go Back</a>
 
-            // 增加字体大小
-            increaseFontButton.addEventListener('click', function () {
-                currentFontSize += 2; // 每次字体增加2px
-                pageContent.style.fontSize = `${currentFontSize}px`;
-            });
 
-            // 减小字体大小
-            decreaseFontButton.addEventListener('click', function () {
-                if (currentFontSize > 10) { // 防止字体过小
-                    currentFontSize -= 2; // 每次字体减少2px
-                    pageContent.style.fontSize = `${currentFontSize}px`;
-                }
-            });
 
-            // 重置字体大小
-            resetFontButton.addEventListener('click', function () {
-                currentFontSize = defaultFontSize; // 恢复到默认字体大小
-                pageContent.style.fontSize = `${defaultFontSize}px`;
-            });
-        });
-    </script>
+
+<!-- Insert template for displaying information -->
+{% include 'show_message.html' %}
+<!-- Add Event Button -->
+{% if user.role == 'teacher' %}
+    <button onclick="window.location.href='{{ url_for('teacher.add_event') }}'" class="add-event-button">Add Event
+    </button>
+{% endif %}
+
     <div class="events-display">
         <div class="famous_events">
             <p class="recommendation">Famous Events</p>
             <div class="image-slider">
                 <p class="prev"></p>
-                <img src="{{ url_for('static', filename='images/event01.png') }}" class="center-image" id="event-image">
+                <img src="{{ url_for('static', filename='images/event01.png') }}"class="center-image" id="event-image">
 
                 <p class="next"></p>
             </div>
@@ -199,50 +112,51 @@
         </div>
     </div>
 
-    <!-- Upcoming and Past Event -->
-    <div class="content-lists">
-        <div class="Upcoming-list">
-            <h2>Upcoming Events List</h2>
-            <ul>
-                {% for event in events if event.start_time > now %}
-                    <li>
-                        {% if user %}
-                            <!-- 如果用户已登录，显示事件详情链接 -->
-                            <a href="{{ url_for('teacher.event_detail', event_id=event.id) }}">{{ event.title }}
-                                - {{ event.location }}</a>
-                        {% else %}
-                            <!-- 如果用户未登录，跳转到登录页面 -->
-                            <a href="{{ url_for('auth.login') }}"
-                               onclick="alert('Please log in to view event details.')">
-                                {{ event.title }} - {{ event.location }}
-                            </a>
-                        {% endif %}
-                    </li>
-                {% endfor %}
-            </ul>
-        </div>
-
-        <div class="Past-list">
-            <h2>Past Events List</h2>
-            <ul>
-                {% for event in events if event.start_time <= now %}
-                    <li>
-                        {% if user %}
-                            <!-- 如果用户已登录，显示事件详情链接 -->
-                            <a href="{{ url_for('teacher.event_detail', event_id=event.id) }}">{{ event.title }}
-                                - {{ event.location }}</a>
-                        {% else %}
-                            <!-- 如果用户未登录，跳转到登录页面 -->
-                            <a href="{{ url_for('auth.login') }}"
-                               onclick="alert('Please log in to view event details.')">
-                                {{ event.title }} - {{ event.location }}
-                            </a>
-                        {% endif %}
-                    </li>
-                {% endfor %}
-            </ul>
-        </div>
-    </div>
+<!-- Upcoming and Past Event -->
+<div class="content-lists">
+    <div class="Upcoming-list">
+    <h2>Upcoming Events List</h2>
+    <ul>
+        {% for event in events if event.start_time > now %}
+            <li>
+                {% if user %}
+                    <!-- 如果用户已登录，显示事件详情链接 -->
+                    <a href="{{ url_for('teacher.event_detail', event_id=event.id) }}">{{ event.title }} - {{ event.location }}</a>
+                {% else %}
+                    <!-- 如果用户未登录，跳转到登录页面 -->
+                    <a href="{{ url_for('auth.login') }}" onclick="alert('Please log in to view event details.')">
+                        {{ event.title }} - {{ event.location }}
+                    </a>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
 </div>
+
+<div class="Past-list">
+    <h2>Past Events List</h2>
+    <ul>
+        {% for event in events if event.start_time <= now %}
+            <li>
+                {% if user %}
+                    <!-- 如果用户已登录，显示事件详情链接 -->
+                    <a href="{{ url_for('teacher.event_detail', event_id=event.id) }}">{{ event.title }} - {{ event.location }}</a>
+                {% else %}
+                    <!-- 如果用户未登录，跳转到登录页面 -->
+                    <a href="{{ url_for('auth.login') }}" onclick="alert('Please log in to view event details.')">
+                        {{ event.title }} - {{ event.location }}
+                    </a>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+</div>
+</div>
+
+
+
+
+</div>
+
 </body>
 </html>
