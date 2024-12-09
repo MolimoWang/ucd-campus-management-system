@@ -13,10 +13,11 @@ a {
     text-decoration: none;
 }
 
+
 /* 页头样式 */
 .header {
-    position: fixed;
-    top: 0; /* 确保它固定在页面顶部 */
+ position: fixed;
+    top: 0;  /* 确保它固定在页面顶部 */
     width: 100%;
     z-index: 10;
     display: flex;
@@ -33,6 +34,7 @@ a {
     z-index: 10;
     place-items: center;
 }
+
 
 .logo-container {
     display: flex;
@@ -69,35 +71,34 @@ a {
     margin: 20px;
     left: 80px;
 }
-
 .user_state:last-child {
     margin-right: 250px;
 }
-
 .container {
     max-width: 1200px;
     margin: 0 auto;
     padding: 20px;
-    margin-top: 170px; /* 使内容开始于 header 下面 */
+    margin-top: 170px;
 }
 
 /* Main container for page content */
 .main-container {
     display: flex;
-    margin-left: 220px; /* If you have a sidebar or need extra space on the left */
-    margin-top: 170px; /* Ensure the content starts below the fixed header and elements */
+    margin-left: 220px;  /* If you have a sidebar or need extra space on the left */
+    margin-top: 170px;   /* Ensure the content starts below the fixed header and elements */
     padding: 20px;
 }
 
 /* Adjusted styles for fixed elements like search bar and back button */
 .fixed-elements {
     position: sticky;
-    top: 150px; /* Starts below the fixed header */
+    top: 150px;  /* Starts below the fixed header */
     z-index: 999;
     background-color: white;
     padding: 10px 0;
     border-bottom: 1px solid #ddd;
 }
+
 
 /* Search bar styles */
 .search-bar {
@@ -127,13 +128,6 @@ a {
     background-color: #1a73b8;
 }
 
-.category-section {
-    padding: 20px;
-    background-color: #d1f0e0;
-    border-radius: 8px;
-    margin-bottom: 20px;
-}
-
 .category {
     margin-bottom: 20px;
 }
@@ -159,15 +153,6 @@ a {
     color: #2c97de;
 }
 
-.category a {
-    color: #2c97de;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-.category a:hover {
-    text-decoration: underline;
-}
 
 .divider {
     width: 100%;
@@ -175,6 +160,7 @@ a {
     background-color: #a1d1ca;
     margin: 20px 0;
 }
+
 
 .content-lists {
     display: flex;
@@ -192,11 +178,12 @@ a {
 
 .book-list h2, .exam-list h2 {
     margin-bottom: 10px;
-    color: #34a853;
+    color: #34a853;  /* Green color for headers */
 }
 
-.book-list ul, .exam-list ul {
+.book-list ul, .exam-list ult {
     list-style: none;
+    padding-left: 0;  /* Remove default list padding */
 }
 
 .book-list li, .exam-list li {
@@ -237,16 +224,30 @@ a {
 .back-button:hover {
     background-color: #0056b3;
 }
-
 /* Category section for Books and Exams */
 .category-wrapper {
     display: flex;
     justify-content: space-between;
     margin-top: 30px;
+    gap: 20px;
+    width: 100%; /* Ensures the container takes full width */
+    box-sizing: border-box;  /* Ensure padding does not affect width */
 }
 
 .category-section {
-    width: 48%;
+    flex: 1;
+    padding: 20px;
+    background-color: #d1f0e0;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+
+}
+
+
+/* Optional: you can set a minimum width for the section */
+.category-wrapper .category-section {
+    min-width: 45%;  /* Prevent it from becoming too narrow */
 }
 
 /* Exam filters as clickable links */
@@ -278,4 +279,30 @@ a {
 .exam-list {
     width: 50%;
     margin-right: 20px;
+}
+
+/* Horizontal list of book types */
+#book-types-list {
+    list-style: none;
+    padding-left: 0;
+    display: flex;  /* Use flexbox to make the items inline */
+    flex-wrap: wrap;  /* Allow items to wrap to next line if there's not enough space */
+    gap: 10px;  /* Add some space between the items */
+}
+
+#book-types-list li {
+    list-style: none;
+}
+
+#book-types-list a {  /* Change from button to link */
+    padding: 10px;
+    color: #4CAF50;  /* Set the text color */
+    text-decoration: none;  /* Remove the underline from the link */
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#book-types-list a:hover {
+    text-decoration: underline;  /* Underline the text when hovered */
+    color: #45a049;  /* Change color when hovered */
 }

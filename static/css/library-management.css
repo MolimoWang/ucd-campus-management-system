@@ -1,3 +1,4 @@
+
 * {
     margin: 0;
     padding: 0;
@@ -7,12 +8,13 @@
 body {
     font-family: Arial, sans-serif;
     background-color: #e8f5f8;
-    padding-top: 170px;
+     padding-top: 170px;
 }
 
 a {
     text-decoration: none;
 }
+
 
 .header {
     display: flex;
@@ -48,9 +50,8 @@ a {
     font-size: 18px;
     margin-left: 20px;
 }
-
 .manage_display {
-    margin-top: 170px; /* Make space for the fixed header */
+    margin-top: 170px;  /* Make space for the fixed header */
     padding: 20px;
     background-color: #fff;
     border-radius: 8px;
@@ -58,6 +59,7 @@ a {
     max-width: 800px;
     margin: 0 auto;
 }
+
 
 .greeting-message span {
     font-size: 20px;
@@ -101,7 +103,6 @@ a {
 .management-section a:hover {
     text-decoration: underline;
 }
-
 table {
     width: 100%;
     border-collapse: collapse;
@@ -129,7 +130,6 @@ th {
 .delete-button:hover {
     background-color: darkred;
 }
-
 /* Back button styling */
 .back-button {
     margin-top: 0px;
@@ -166,7 +166,6 @@ embed {
     margin-top: 0px;
     width: 100%;
 }
-
 /* General button styling */
 .library-center-button {
     display: inline-flex; /* Ensure consistent rendering for button and a */
@@ -228,11 +227,10 @@ embed {
 .library-center-button:active {
     transform: translateY(1px); /* Slight dip effect when clicked */
 }
-
 /* Title styling */
 .form-title {
-    text-align: center; /* Center the title */
-    color: #2c97de; /* Blue color */
+    text-align: center;  /* Center the title */
+    color: #2c97de;      /* Blue color */
     font-size: 24px;
     margin-bottom: 30px; /* Space below title */
 }
@@ -241,7 +239,7 @@ embed {
 form {
     display: flex;
     flex-direction: column;
-    gap: 20px; /* Add space between form elements */
+    gap: 20px;  /* Add space between form elements */
     padding: 20px;
     max-width: 600px;
     margin: 0 auto;
@@ -251,13 +249,13 @@ form {
 .form-group {
     display: flex;
     flex-direction: column;
-    gap: 10px; /* Space between label and input */
+    gap: 10px;  /* Space between label and input */
 }
 
 /* Label styling */
 label {
     font-size: 16px;
-    color: #333; /* Dark color for label */
+    color: #333;  /* Dark color for label */
 }
 
 /* Input fields styling */
@@ -269,7 +267,7 @@ input[type="file"] {
     border: 1px solid #ddd;
     border-radius: 5px;
     margin-top: 5px;
-    width: 100%; /* Make inputs fill the container */
+    width: 100%;  /* Make inputs fill the container */
 }
 
 input[type="text"]:focus,
@@ -282,7 +280,7 @@ input[type="file"]:focus {
 /* Styling for the file input button */
 input[type="file"]::file-selector-button {
     font-size: 16px;
-    line-height: normal; /* Adjust line-height */
+    line-height: normal;  /* Adjust line-height */
     background-color: #2c97de;
     color: white;
     border: none;
@@ -305,7 +303,7 @@ input[type="file"]::file-selector-button:hover {
     font-size: 16px;
     cursor: pointer;
     transition: background-color 0.3s ease, transform 0.2s ease;
-    width: 100%; /* Make submit button take full width */
+    width: 100%;  /* Make submit button take full width */
     text-align: center;
 }
 
@@ -322,4 +320,192 @@ input[type="file"]::file-selector-button:hover {
     display: flex;
     justify-content: flex-start;
     gap: 20px; /* Add space between buttons */
+}
+/*       For Book Types      */
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgb(0,0,0);
+    background-color: rgba(0,0,0,0.4);
+    padding-top: 60px;
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 5% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+/*     for book to type     */
+/* Style for flash messages */
+.flashed-messages {
+    list-style-type: none;
+    padding: 0;
+}
+
+.flashed-messages li {
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 5px;
+}
+
+.flashed-messages .error {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.flashed-messages .success {
+    background-color: #d4edda;
+    color: #155724;
+}
+/* book-detail */
+.book-detail {
+    margin: 20px;
+    padding: 20px;
+    background-color: white;  /* Set background to white */
+    border: 1px solid #ddd;  /* Light gray border */
+    border-radius: 12px;  /* Rounded corners */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);  /* Optional: add a subtle shadow for better visibility */
+}
+
+.book-detail h2 {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.book-detail p {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.borrow-button {
+    padding: 10px 20px;
+    font-size: 16px;
+    color: white;
+    background-color: #4CAF50;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.borrow-button:hover {
+    background-color: #45a049;
+}
+
+
+/*    Records    */
+
+/* General Table Styling */
+.records-table-container {
+    width: 100%;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    background-color: #fff;  /* White background for the table */
+    border-radius: 10px;  /* Rounded corners */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);  /* Subtle shadow for better separation */
+    padding: 20px;
+}
+
+/* Table Styling */
+.records-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: Arial, sans-serif;
+}
+
+.records-table th, .records-table td {
+    padding: 12px;
+    text-align: left;
+    border: 1px solid #ddd;
+}
+
+/* Header Styling */
+.records-table th {
+    background-color: #f4f4f4;
+    font-size: 1.1em;
+    color: #333;
+}
+
+/* Row Styling */
+.records-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.records-table tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* Status Column Styling */
+.status-not-returned {
+    color: red;  /* Red color for not returned books */
+    font-weight: bold;
+}
+
+.status-returned {
+    color: green;  /* Green color for returned books */
+    font-weight: bold;
+}
+
+/* No records message styling */
+.records-table td[colspan="4"] {
+    text-align: center;
+    font-style: italic;
+    color: #777;
+}
+
+/* Button and link styling */
+.library-center-button {
+    display: block;
+    margin: 20px auto;
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    text-align: center;
+}
+
+.library-center-button:hover {
+    background-color: #0056b3;
+}
+
+/* Record Selection Links Styling */
+.record-selection {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.record-selection-button {
+    font-size: 1.1rem;
+    color: #007bff;
+    text-decoration: none;
+    margin: 0 10px;
+}
+
+.record-selection-button:hover {
+    text-decoration: underline;
 }

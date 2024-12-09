@@ -10,6 +10,7 @@
 </head>
 <body>
 
+
 <!-- Page header -->
 <div class="header">
     <div class="logo-container">
@@ -39,14 +40,15 @@
             <button class="search-btn">Search</button>
         </div>
 
+
     <!-- Box containing book types and test papers -->
     <div class="category-wrapper">
         <div class="category-section">
             <!-- Book category -->
             <div class="category books">
-                <h2>Books</h2>
-                <ul>
-                    <!-- Books list will be dynamically generated from the database -->
+                <h2>Book Types</h2>
+               <ul id="book-types-list">
+                    <!-- Book types will be dynamically generated -->
                 </ul>
             </div>
 
@@ -69,12 +71,14 @@
     <!-- List of all books and exam lists -->
     <div class="content-lists">
         <!-- List of all books -->
-        <div class="book-list">
-            <h2>Book List</h2>
-            <ul>
-                <!-- Book list content will be dynamically generated -->
-            </ul>
-        </div>
+       <!-- List of all books -->
+            <div class="book-list">
+                <h2>Book List</h2>
+                <ul id="book-list">  <!-- Ensure this id exists -->
+                    <!-- Book list content will be dynamically generated -->
+                </ul>
+            </div>
+
 
         <!-- List of all subject test papers -->
       <div class="exam-list">
@@ -86,6 +90,7 @@
             <!-- Pagination buttons will be displayed here -->
             <div id="pagination"></div>
         </div>
+
     </div>
 </div>
 <script src="{{ url_for('static', filename='js/library.js') }}"></script>

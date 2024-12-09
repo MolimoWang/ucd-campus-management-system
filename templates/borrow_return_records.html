@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Borrow & Return Records</title>
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" sizes="16x16">
+    <link rel="icon" href="{{ url_for('static', filename='favicon-32x32.png') }}" sizes="32x32">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/library-management.css') }}">
+</head>
+<body>
+
+
+<!-- Header -->
+<div class="header">
+    <div class="logo-container">
+        <span class="uni-name">Amazing University College Dublin</span>
+    </div>
+    <div class="user-holder">
+        {% if user %}
+            <span class="user_state">Hello, {{ user.username }}!</span>
+            <a class="user_state" href="{{ url_for('auth.logout') }}">Log Out</a>
+        {% else %}
+            <a class="user_state" href="{{ url_for('auth.login') }}">Log in</a>
+            <a class="user_state" href="{{ url_for('auth.register') }}">Register</a>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Back to Library Management Button -->
+<button onclick="window.location.href='{{ url_for('librarian.library_management') }}'" class="library-center-button">
+    Back to Library Management
+</button>
+
+<!-- Record Selection -->
+<div class="record-selection">
+    <a href="{{ url_for('librarian.borrow_return_records', type='borrow') }}" class="record-selection-button">Borrow Records</a>
+    |
+    <a href="{{ url_for('librarian.borrow_return_records', type='return') }}" class="record-selection-button">Return Records</a>
+</div>
+
+<!-- Table of Records -->
+<div class="records-table-container">
+    <table class="records-table">
+        <thead>
+            <tr>
+                <th>User</th>
+                <th>Book</th>
+                <th>Date</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for record in records %}
+                <tr>
+                    <td>{{ record.user }}</td>
+                    <td>{{ record.book }}</td>
+                    <td>{{ record.date }}</td>
+                    <td class="{% if record.status == 'Not Returned' %}status-not-returned{% elif record.status == 'Returned' %}status-returned{% endif %}">
+                        {{ record.status if record.status else 'Returned' }}
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="4">No records found.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

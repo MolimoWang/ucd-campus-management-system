@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if book %}Edit Book{% else %}Add New Book{% endif %}</title>
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" sizes="16x16">
+    <link rel="icon" href="{{ url_for('static', filename='favicon-32x32.png') }}" sizes="32x32">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/library-management.css') }}">
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+    <div class="logo-container">
+        <span class="uni-name">Amazing University College Dublin</span>
+    </div>
+    <div class="user-holder">
+        {% if user %}
+            <span class="user_state">Hello, {{ user.username }}!</span>
+            <a class="user_state" href="{{ url_for('auth.logout') }}">Log Out</a>
+        {% else %}
+            <a class="user_state" href="{{ url_for('auth.login') }}">Log in</a>
+            <a class="user_state" href="{{ url_for('auth.register') }}">Register</a>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Main Container -->
+<div class="container">
+    <div class="manage_display">
+        <div class="header-buttons">
+            <button onclick="window.location.href='{{ url_for('librarian.manage_books') }}'" class="library-center-button">
+                Back to Manage Books
+            </button>
+        </div>
+
+        <!-- Form for Adding or Editing a Book -->
+        <div class="management-section">
+            <h2>{% if book %}Edit Book{% else %}Add New Book{% endif %}</h2>
+            <form method="POST">
+                {% if book %}
+                    <input type="hidden" name="book_id" value="{{ book.id }}">
+                {% endif %}
+
+                <label for="title">Title:</label>
+                <input type="text" id="title" name="title" value="{{ book.title if book else '' }}" required>
+
+                <label for="description">Description:</label>
+                <textarea id="description" name="description">{{ book.description if book else '' }}</textarea>
+
+                <label for="author">Author:</label>
+                <input type="text" id="author" name="author" value="{{ book.author if book else '' }}" required>
+
+                <label for="published_year">Published Year:</label>
+                <input type="number" id="published_year" name="published_year" value="{{ book.published_year if book else '' }}" required>
+
+                <button type="submit" class="library-center-button">
+                    {% if book %}Update Book{% else %}Add Book{% endif %}
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

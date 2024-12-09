@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Books to Types</title>
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" sizes="16x16">
+    <link rel="icon" href="{{ url_for('static', filename='favicon-32x32.png') }}" sizes="32x32">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/library-management.css') }}">
+</head>
+<body>
+<!-- Header -->
+<div class="header">
+    <div class="logo-container">
+        <span class="uni-name">Amazing University College Dublin</span>
+    </div>
+    <div class="user-holder">
+        {% if user %}
+            <span class="user_state">Hello, {{ user.username }}!</span>
+            <a class="user_state" href="{{ url_for('auth.logout') }}">Log Out</a>
+        {% else %}
+            <a class="user_state" href="{{ url_for('auth.login') }}">Log in</a>
+            <a class="user_state" href="{{ url_for('auth.register') }}">Register</a>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Main Container -->
+<div class="container">
+    <div class="manage_display">
+        <div class="header-buttons">
+            <button onclick="window.location.href='{{ url_for('librarian.library_management') }}'" class="library-center-button">
+                Back to Library Management
+            </button>
+        </div>
+
+        <h2>Manage Books to Types</h2>
+
+        <!-- Table for managing books and their types -->
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Types</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for entry in books_with_types %}
+                <tr>
+                    <td>{{ entry.book.title }}</td>
+                    <td>
+                        {% for type in entry.types %}
+                            <span>{{ type }}</span>
+                        {% endfor %}
+                    </td>
+                    <td>
+                        <button onclick="window.location.href='{{ url_for('librarian.edit_book_types', book_id=entry.book.id) }}'" class="edit-button">Edit</button>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Detail</title>
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" sizes="16x16">
+    <link rel="icon" href="{{ url_for('static', filename='favicon-32x32.png') }}" sizes="32x32">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/library-management.css') }}">
+</head>
+<body>
+
+<!-- Page header -->
+<div class="header">
+    <div class="logo-container">
+        <img src="../static/images/ucd.png" alt="University Logo" class="logo">
+        <span class="uni-name">Amazing University College Dublin</span>
+    </div>
+    {% if user %}
+        <span class="user_state">Hello, {{ user.username }}!</span>
+        <a class="user_state" href="{{ url_for('auth.logout') }}">Log Out</a>
+    {% else %}
+        <a class="user_state" href="{{ url_for('auth.login') }}">Log in</a>
+        <a class="user_state" href="{{ url_for('auth.register') }}">Register</a>
+    {% endif %}
+</div>
+
+<!-- Book Detail Container -->
+<div class="container">
+    <!-- Return button -->
+    <button onclick="window.history.back()" class="back-button">Go Back</button>
+
+    <!-- Book Detail Section -->
+    <div class="book-detail">
+        <h2>Book Details</h2>
+
+        <!-- Book Title and Author -->
+        <p><strong>Title:</strong> {{ book.title }}</p>
+        <p><strong>Author:</strong> {{ book.author }}</p>
+
+        <!-- Book Types -->
+        <p><strong>Types:</strong>
+            {% for type in book_types %}
+                {{ type }}{% if not loop.last %}, {% endif %}
+            {% endfor %}
+        </p>
+
+        <!-- Book Description -->
+        <p><strong>Description:</strong> {{ book.description }}</p>
+
+        <!-- Borrow Status -->
+        {% if book.is_borrowed %}
+            <p><strong>Status:</strong> This book has been borrowed.</p>
+        {% else %}
+            <p><strong>Status:</strong> Available for borrowing.</p>
+            <!-- Borrow Button -->
+            <form action="{{ url_for('librarian.borrow_book', book_id=book.id) }}" method="POST">
+                <button type="submit" class="borrow-button">Borrow this Book</button>
+            </form>
+        {% endif %}
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/library.js') }}"></script>
+</body>
+</html>

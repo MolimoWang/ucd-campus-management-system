@@ -115,7 +115,6 @@ class Event(db.Model):
     description = db.Column(db.Text)
     created_by = db.Column(db.Integer, db.ForeignKey('user.id'))
 
-    # 这里需要定义注册学生的关系
     registrations = db.relationship('EventRegistration', back_populates='event')
 
 
@@ -151,7 +150,7 @@ class Book(db.Model):
     description = db.Column(db.Text)
     author = db.Column(db.String(100), nullable=False)
     published_year = db.Column(db.Integer)
-
+    is_borrowed = db.Column(db.Boolean, default=False)  # New field to track borrowing status
 
 """
 Book model:
@@ -183,6 +182,8 @@ class BookToType(db.Model):
     book_id = db.Column(db.Integer, db.ForeignKey('book.id'), primary_key=True)
     type_id = db.Column(db.Integer, db.ForeignKey('book_type.id'), primary_key=True)
 
+    __table_args__ = (db.UniqueConstraint('book_id', 'type_id', name='_book_type_uc'),)
+
 
 """
 BorrowingRecord model:
@@ -200,7 +201,9 @@ class BorrowingRecord(db.Model):
     user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
     book_id = db.Column(db.Integer, db.ForeignKey('book.id'), nullable=False)
     borrowed_at = db.Column(db.DateTime, default=datetime.utcnow)
-
+  # Relationships
+    user = db.relationship('User', backref='borrow_records')
+    book = db.relationship('Book', backref='borrow_records')
 
 """
 BorrowingRecord model:
@@ -218,7 +221,9 @@ class ReturningRecord(db.Model):
     user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
     book_id = db.Column(db.Integer, db.ForeignKey('book.id'), nullable=False)
     returned_at = db.Column(db.DateTime, nullable=False)
-
+ # Relationships
+    user = db.relationship('User', backref='return_records')
+    book = db.relationship('Book', backref='return_records')
 
 class Exampaper(db.Model):
     __tablename__ = 'exampaper'
@@ -232,12 +237,12 @@ class Exampaper(db.Model):
         return f'<Exampaper {self.title} ({self.year})>'
 
 
-# EventRegistration表用于存储学生报名的事件
+# The EventRegistration table is used to store events for which students register
 class EventRegistration(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     user_id = db.Column(db.Integer, db.ForeignKey('user.id', ondelete='CASCADE'))
     event_id = db.Column(db.Integer, db.ForeignKey('event.id', ondelete='CASCADE'))
 
-    # 定义反向关系
+    # Define inverse relation
     user = db.relationship('User', back_populates='events_registered')
     event = db.relationship('Event', back_populates='registrations')

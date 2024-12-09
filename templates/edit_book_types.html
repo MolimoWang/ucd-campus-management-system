@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Book Types</title>
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" sizes="16x16">
+    <link rel="icon" href="{{ url_for('static', filename='favicon-32x32.png') }}" sizes="32x32">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/library-management.css') }}">
+</head>
+<script>
+    document.querySelectorAll('.remove-type').forEach(function(button) {
+        button.addEventListener('click', function() {
+            var typeId = this.getAttribute('data-id');
+            var formData = new FormData();
+            formData.append('remove_type', typeId);
+
+            fetch('{{ url_for("librarian.edit_book_types", book_id=book.id) }}', {
+                method: 'POST',
+                body: formData
+            }).then(response => response.json())
+              .then(data => {
+                  if (data.success) {
+                      location.reload();  // Refresh the page to reflect changes
+                  } else {
+                      alert('Error removing type');
+                  }
+              });
+        });
+    });
+</script>
+
+<body>
+<!-- Header -->
+<div class="header">
+    <div class="logo-container">
+        <span class="uni-name">Amazing University College Dublin</span>
+    </div>
+    <div class="user-holder">
+        {% if user %}
+            <span class="user_state">Hello, {{ user.username }}!</span>
+            <a class="user_state" href="{{ url_for('auth.logout') }}">Log Out</a>
+        {% else %}
+            <a class="user_state" href="{{ url_for('auth.login') }}">Log in</a>
+            <a class="user_state" href="{{ url_for('auth.register') }}">Register</a>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Main Container -->
+<div class="container">
+    <div class="manage_display">
+        <div class="header-buttons">
+            <button onclick="window.location.href='{{ url_for('librarian.manage_books_types') }}'" class="library-center-button">
+                Back to Manage Books to Types
+            </button>
+        </div>
+
+        <h2>Edit Types for: {{ book.title }}</h2>
+
+        <form method="POST" action="{{ url_for('librarian.edit_book_types', book_id=book.id) }}">
+           <!-- Display current types -->
+                <div class="current-types">
+                    <h3>Current Types</h3>
+                    {% for type_id in current_types %}
+                        <div class="type-item">
+                            <!-- Find the type using type_id directly -->
+                            {% set type = all_types | selectattr("id", "equalto", type_id) | first %}
+                            <span>{{ type.type_name }}</span>
+                            <input type="checkbox" name="selected_types" value="{{ type_id }}" checked>
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Display available types to add -->
+                <div class="available-types">
+                    <h3>Available Types</h3>
+                    {% for type in available_types %}
+                        <div class="type-item">
+                            <input type="checkbox" name="selected_types" value="{{ type.id }}"> {{ type.type_name }}
+                        </div>
+                    {% endfor %}
+                </div>
+
+
+            <!-- Submit Button -->
+            <button type="submit" class="library-center-button">Update Types</button>
+        </form>
+
+</div>
+</div>
+</body>
+</html>
+

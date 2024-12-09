@@ -11,7 +11,7 @@
  Target Server Version : 80036 (8.0.36)
  File Encoding         : 65001
 
- Date: 18/11/2024 23:33:13
+ Date: 09/12/2024 02:14:19
 */
 
 SET NAMES utf8mb4;
@@ -21,60 +21,58 @@ SET FOREIGN_KEY_CHECKS = 0;
 -- Table structure for book
 -- ----------------------------
 DROP TABLE IF EXISTS `book`;
-CREATE TABLE `book`  (
+CREATE TABLE `book` (
   `id` int NOT NULL AUTO_INCREMENT,
   `title` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL,
   `description` text CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NULL,
   `author` varchar(100) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL,
   `published_year` int NULL DEFAULT NULL,
+  `is_borrowed` boolean NOT NULL DEFAULT false,  -- New field to track borrowing status
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb3 COLLATE = utf8mb3_general_ci ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 3 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of book
 -- ----------------------------
+INSERT INTO `book` VALUES (1, '32232332', '124142123', '233', 2323, false);
+INSERT INTO `book` VALUES (2, '2324', '3434', '3434', 4343434, false);
+
 
 -- ----------------------------
 -- Table structure for book_to_type
 -- ----------------------------
+
 DROP TABLE IF EXISTS `book_to_type`;
-CREATE TABLE `book_to_type`  (
+CREATE TABLE `book_to_type` (
   `book_id` int NOT NULL,
   `type_id` int NOT NULL,
-  PRIMARY KEY (`book_id`, `type_id`) USING BTREE,
+  CONSTRAINT `book_to_type_uc` UNIQUE (`book_id`, `type_id`),
   INDEX `type_id`(`type_id` ASC) USING BTREE,
-  CONSTRAINT `book_to_type_ibfk_1` FOREIGN KEY (`book_id`) REFERENCES `book` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
-  CONSTRAINT `book_to_type_ibfk_2` FOREIGN KEY (`type_id`) REFERENCES `book_type` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT
-) ENGINE = InnoDB CHARACTER SET = utf8mb3 COLLATE = utf8mb3_general_ci ROW_FORMAT = DYNAMIC;
+  CONSTRAINT `book_to_type_ibfk_1` FOREIGN KEY (`book_id`) REFERENCES `book` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `book_to_type_ibfk_2` FOREIGN KEY (`type_id`) REFERENCES `book_type` (`id`) ON DELETE CASCADE
+) ENGINE = InnoDB CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of book_to_type
 -- ----------------------------
--- ----------------------------
--- Table structure for exampaper
--- ----------------------------
-DROP TABLE IF EXISTS `exampaper`;
-CREATE TABLE `exampaper`  (
-  `id` int NOT NULL AUTO_INCREMENT,
-  `title` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL,
-  `year` int NOT NULL,
-  `pdf_path` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL,  -- This will store the file path of the PDF
-  PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb3 COLLATE = utf8mb3_general_ci ROW_FORMAT = DYNAMIC;
+INSERT INTO `book_to_type` VALUES (1, 3);
 
 -- ----------------------------
 -- Table structure for book_type
 -- ----------------------------
 DROP TABLE IF EXISTS `book_type`;
-CREATE TABLE `book_type`  (
+CREATE TABLE `book_type` (
   `id` int NOT NULL AUTO_INCREMENT,
   `type_name` varchar(100) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL,
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb3 COLLATE = utf8mb3_general_ci ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 6 CHARACTER SET = utf8mb3 COLLATE utf8mb3_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of book_type
 -- ----------------------------
+INSERT INTO `book_type` VALUES (3, '1233231');
+INSERT INTO `book_type` VALUES (4, 'art');
+INSERT INTO `book_type` VALUES (5, 'dont');
 
 -- ----------------------------
 -- Table structure for borrowing_record
@@ -90,7 +88,7 @@ CREATE TABLE `borrowing_record`  (
   INDEX `book_id`(`book_id` ASC) USING BTREE,
   CONSTRAINT `borrowing_record_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `user` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
   CONSTRAINT `borrowing_record_ibfk_2` FOREIGN KEY (`book_id`) REFERENCES `book` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT
-) ENGINE = InnoDB CHARACTER SET = utf8mb3 COLLATE = utf8mb3_general_ci ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of borrowing_record
@@ -108,7 +106,7 @@ CREATE TABLE `cafeteria_menu`  (
   PRIMARY KEY (`id`) USING BTREE,
   INDEX `staff_id`(`staff_id` ASC) USING BTREE,
   CONSTRAINT `cafeteria_menu_ibfk_1` FOREIGN KEY (`staff_id`) REFERENCES `user` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT
-) ENGINE = InnoDB CHARACTER SET = utf8mb3 COLLATE = utf8mb3_general_ci ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of cafeteria_menu
@@ -156,6 +154,25 @@ CREATE TABLE `event_participants`  (
 -- ----------------------------
 
 -- ----------------------------
+-- Table structure for exampaper
+-- ----------------------------
+DROP TABLE IF EXISTS `exampaper`;
+CREATE TABLE `exampaper`  (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `title` varchar(200) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL,
+  `year` int NOT NULL,
+  `pdf_path` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL,
+  PRIMARY KEY (`id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 13 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_general_ci ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of exampaper
+-- ----------------------------
+INSERT INTO `exampaper` VALUES (10, 'ACK spoofing', 2004, 'static\\pdf\\Software_Methodology_-_Project_1.pdf');
+INSERT INTO `exampaper` VALUES (11, 'COMPEE', 2016, 'static\\pdf\\Grading_Criteria_for_Project_Milestone-1.pdf');
+INSERT INTO `exampaper` VALUES (12, 'COMP66', 2022, 'static\\pdf\\COMP3008J___Tutorial_2-6.pdf');
+
+-- ----------------------------
 -- Table structure for returning_record
 -- ----------------------------
 DROP TABLE IF EXISTS `returning_record`;
@@ -169,7 +186,7 @@ CREATE TABLE `returning_record`  (
   INDEX `book_id`(`book_id` ASC) USING BTREE,
   CONSTRAINT `returning_record_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `user` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
   CONSTRAINT `returning_record_ibfk_2` FOREIGN KEY (`book_id`) REFERENCES `book` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT
-) ENGINE = InnoDB CHARACTER SET = utf8mb3 COLLATE = utf8mb3_general_ci ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of returning_record
@@ -192,6 +209,8 @@ CREATE TABLE `student`  (
 -- Records of student
 -- ----------------------------
 INSERT INTO `student` VALUES (11, '', '', 'null');
+INSERT INTO `student` VALUES (25, '', '', 'null');
+INSERT INTO `student` VALUES (26, '', '', 'null');
 
 -- ----------------------------
 -- Table structure for teacher
@@ -230,7 +249,7 @@ CREATE TABLE `user`  (
   `created_at` datetime NULL DEFAULT NULL,
   PRIMARY KEY (`id`) USING BTREE,
   UNIQUE INDEX `email`(`email` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 24 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_general_ci ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 28 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_general_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of user
@@ -251,5 +270,9 @@ INSERT INTO `user` VALUES (20, 'wangzitong', 'wangzitong@163.com', 'scrypt:32768
 INSERT INTO `user` VALUES (21, 'guruxin', 'guruxin@163.com', 'scrypt:32768:8:1$49H83EHZOl3jFT9L$cc30e059c793c1fa1887b8d4ec8a21128a85c9192ad7954e4b303bad02a84d50323135794180e49a9d04622bf8c7e6f418d9fec9f3fc409cdbdc628892964862', 'librarian', '2024-11-18 15:24:32');
 INSERT INTO `user` VALUES (22, 'qinshihuang', 'qinshihuang@163.com', 'scrypt:32768:8:1$YkX6IbHxoFkvymdb$dabc9ab67504fb50d8972d8dfb8510b7d097c50b4c6252eaaa39ca3661e3bf263e884565e9e1b029591c9795d6c933b9e2e357c14e8344f7eb8220dadc3a7579', 'teacher', '2024-11-18 15:28:25');
 INSERT INTO `user` VALUES (23, 'yingzheng', 'yingzheng@163.com', 'scrypt:32768:8:1$3XitUptyiPWwEMD3$11fb3e52a8a8ecfc9cf5601e4952d68a6da57455c3ead9fbb722012941432cadac599c79c3da197b601f8730d33a041b1dafe8634dd28dad43186382c161a2bf', 'teacher', '2024-11-18 15:31:03');
+INSERT INTO `user` VALUES (24, '4444@163.com', '4444@163.com', 'scrypt:32768:8:1$bWMVqOICgsmiZMMK$abdb19517df260593fde38e2eaadc54a0e475d9b13214be6b6c6105d181b993626dcfd57aae1014dd9cc12ceb47b1e72d65da0731d9d3a381a5154fd96a193a2', 'librarian', '2024-12-04 08:08:46');
+INSERT INTO `user` VALUES (25, 'a111', '777@gmail.com', 'scrypt:32768:8:1$BausPbENmxE9ImNI$d8fdf89ea94d2ac1b8cba5c6feac782d2914b20aecf04e9277530ba57548aea1726ed591fff4af86eabdc951390ff0a67848e2f91c94838b0a1dc2ea6d699465', 'student', '2024-12-05 05:35:38');
+INSERT INTO `user` VALUES (26, '4444', '666@163.com', 'scrypt:32768:8:1$j7o6H0jloJ9OLBg7$383d095941e7cc7a70f1573db9f928807edc2fd6331d623a4b68f602d2126aed2bc5c2e237e65634989e7cc3e97ee44230f365d45e31c192319fe39809afb88e', 'student', '2024-12-05 05:36:00');
+INSERT INTO `user` VALUES (27, '234@163.com', '234@163.com', 'scrypt:32768:8:1$2nZi1qyV8tPkKs3y$2184e764f80cfbcf6897d73c13f8d3860f16ace029b7f5758bb60b7f7bbf653f0ff1ac361770792866b2748704189f2178ef02eaf16ad4f9b35c8101ae41a465', 'librarian', '2024-12-07 06:58:08');
 
 SET FOREIGN_KEY_CHECKS = 1;

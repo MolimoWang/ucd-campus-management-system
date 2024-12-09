@@ -28,44 +28,35 @@
 
 <!-- Main Container -->
 <div class="container">
+
+
     <div class="manage_display">
-        <button onclick="window.location.href='{{ url_for('librarian.librarian_center') }}'"
-                class="library-center-button">Back to Personal Center
-        </button>
+        <button onclick="window.location.href='{{ url_for('librarian.librarian_center') }}'" class="library-center-button">Back to Personal Center</button>
 
         <div class="greeting-message">
             <span>Hello, dear Librarian!</span>
         </div>
         <!-- Manage Book Categories -->
         <div class="management-section">
-            <h2>Manage Book Categories</h2>
-            <ul>
-                <li><a href="#">Add Book Category</a></li>
-                <li><a href="#">Delete Book Category</a></li>
-                <li><a href="#">Update Book Category</a></li>
-            </ul>
+            <h2><a href="{{ url_for('librarian.bookTypes') }}">Manage Book Types</a></h2>
         </div>
 
         <!-- Manage Books -->
         <div class="management-section">
-            <h2>Manage Books</h2>
-            <ul>
-                <li><a href="#">Add Book</a></li>
-                <li><a href="#">Delete Book</a></li>
-                <li><a href="#">Update Book Information</a></li>
-                <li><a href="#">Change Book Category</a></li>
-            </ul>
-        </div>
+            <h2><a href="{{ url_for('librarian.manage_books') }}">Manage Books</a></h2>
+            </div>
+
+               <!-- Manage Books To Types -->
+        <div class="management-section">
+            <h2><a href="{{ url_for('librarian.manage_books_types') }}">Manage Books to Types</a></h2>
+            </div>
 
         <!-- View Borrow/Return Records -->
         <div class="management-section">
-            <h2>View Borrow/Return Records</h2>
-            <ul>
-                <li><a href="#">View All Borrow and Return Records</a></li>
-            </ul>
+            <h2><a href="{{ url_for('librarian.borrow_return_records') }}">View Borrow/Return Records</a>></h2>
         </div>
 
-        <div class="management-section">
+          <div class="management-section">
             <h2><a href="{{ url_for('librarian.manage_exampapers') }}">Manage Exampapers</a></h2>
         </div>
     </div>
