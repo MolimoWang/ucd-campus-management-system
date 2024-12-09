@@ -8,6 +8,17 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/event.css') }}">
 </head>
 <body>
+<div class="font-size-controls">
+    <button id="increase-font" class="font-button">A+</button>
+    <button id="decrease-font" class="font-button">A-</button>
+    <button id="reset-font" class="font-button">Reset</button>
+    <div style="margin-top: 10px;">
+        <label for="font-color-picker">Change Font Color:</label>
+        <input type="color" id="font-color-picker" value="#000000">
+        <button id="apply-color" class="font-button">Apply</button>
+    </div>
+</div>
+
 
 <!-- Flash Message Modal -->
 {% with messages = get_flashed_messages() %}
@@ -30,25 +41,69 @@
     {% endif %}
 {% endwith %}
 <script>
-    // JavaScript for handling the modal
     document.addEventListener('DOMContentLoaded', function () {
-        var modal = document.getElementById("flashModal");
-        var closeModal = document.getElementById("closeModal");
+    const defaultFontSize = 16; // 默认字体大小
+    const rootElement = document.documentElement; // 根元素
+    const increaseFontButton = document.getElementById('increase-font');
+    const decreaseFontButton = document.getElementById('decrease-font');
+    const resetFontButton = document.getElementById('reset-font');
+    const fontColorPicker = document.getElementById('font-color-picker');
+    const applyColorButton = document.getElementById('apply-color');
 
-        if (modal) {
-            modal.style.display = "block";
+    // 检查 LocalStorage，获取保存的字体大小和颜色
+    let currentFontSize = parseInt(localStorage.getItem('fontSize')) || defaultFontSize;
+    let currentFontColor = localStorage.getItem('fontColor') || '#000000';
 
-            closeModal.onclick = function () {
-                modal.style.display = "none";
-            };
+    // 更新字体大小
+    function updateFontSize() {
+        rootElement.style.fontSize = `${currentFontSize}px`; // 设置根元素字体大小
+        localStorage.setItem('fontSize', currentFontSize); // 保存到 LocalStorage
+    }
 
-            window.onclick = function (event) {
-                if (event.target == modal) {
-                    modal.style.display = "none";
-                }
-            };
+    // 更新字体颜色
+    function updateFontColor(color) {
+        document.body.style.color = color; // 将颜色应用到整个页面
+        localStorage.setItem('fontColor', color); // 保存颜色到 LocalStorage
+    }
+
+    // 增加字体大小
+    increaseFontButton.addEventListener('click', function () {
+        currentFontSize += 2;
+        updateFontSize();
+    });
+
+    // 减小字体大小
+    decreaseFontButton.addEventListener('click', function () {
+        if (currentFontSize > 10) { // 限制最小字体大小
+            currentFontSize -= 2;
+            updateFontSize();
         }
     });
+
+    // 重置字体大小和颜色
+    resetFontButton.addEventListener('click', function () {
+        currentFontSize = defaultFontSize; // 恢复默认字体大小
+        currentFontColor = '#000000'; // 恢复默认字体颜色
+        updateFontSize();
+        updateFontColor(currentFontColor);
+        fontColorPicker.value = currentFontColor; // 同步颜色选择器的值
+    });
+
+    // 应用字体颜色
+    applyColorButton.addEventListener('click', function () {
+        const selectedColor = fontColorPicker.value; // 获取选择的颜色
+        updateFontColor(selectedColor);
+    });
+
+    // 初始化字体大小和颜色
+    function initializeSettings() {
+        rootElement.style.fontSize = `${currentFontSize}px`;
+        document.body.style.color = currentFontColor; // 应用保存的颜色到整个页面
+        fontColorPicker.value = currentFontColor; // 同步颜色选择器的值
+    }
+
+    initializeSettings();
+});
 </script>
 <!-- Page header -->
 <div class="header">
@@ -88,11 +143,11 @@
         </button>
     {% endif %}
 
-    <div class="font-size-controls">
-        <button id="increase-font" class="font-button">A+</button>
-        <button id="decrease-font" class="font-button">A-</button>
-        <button id="reset-font" class="font-button">Reset</button>
-    </div>
+{#    <div class="font-size-controls">#}
+{#        <button id="increase-font" class="font-button">A+</button>#}
+{#        <button id="decrease-font" class="font-button">A-</button>#}
+{#        <button id="reset-font" class="font-button">Reset</button>#}
+{#    </div>#}
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             // 默认字体大小
